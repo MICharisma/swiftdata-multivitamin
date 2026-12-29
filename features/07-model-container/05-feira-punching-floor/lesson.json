@@ -1,0 +1,72 @@
+{
+  "title": "Feira punching floor",
+  "source": "PunchRun.swift",
+  "steps": [
+    {
+      "label": "Collect individual shelf configurations",
+      "api": "@resultBuilder",
+      "regions": [
+        {
+          "name": "resultbuilder",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the punch runs and rejects different schemas and files",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        },
+        {
+          "name": "resultbuilder",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open the factory floor over both shelves",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Commit the paired records through one context",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify each shelf through its own container",
+      "api": "ModelContext",
+      "regions": [
+        {
+          "name": "modelcontext",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

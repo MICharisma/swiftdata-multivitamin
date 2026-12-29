@@ -12,7 +12,10 @@ final class WaxCook {
     var lotCode: String
     var waxerName: String
     var cookedOn: Date
+    // region: transient
+    // focus: @Transient
     @Transient var whisper: String?
+    // endregion: transient
 
     init(lotCode: String, waxerName: String, cookedOn: Date, whisper: String? = nil) {
         self.lotCode = lotCode
@@ -31,6 +34,7 @@ struct WaxCookScreen: View {
 
 private struct WaxCookEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var cook: WaxCook?
     @State private var liveWhisper = ""
     @State private var filedLot = ""
@@ -46,7 +50,9 @@ private struct WaxCookEditor: View {
                 "A new context reads nil. The wax lot is filed."
             ]
         ) {
-            if let cook {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let cook {
                 CookFields(cook: cook, liveWhisper: liveWhisper, filedLot: filedLot, filedWhisper: filedWhisper)
                 if filedLot.isEmpty {
                     Button("File the wax lot") {
@@ -73,11 +79,24 @@ private struct WaxCookEditor: View {
     }
 
     private func file(_ cook: WaxCook) {
-        try? modelContext.save()
-        liveWhisper = cook.whisper ?? "Unspoken"
-        let filed = try? modelContext.freshFirst(WaxCook.self)
-        filedLot = filed?.lotCode ?? "Missing"
-        filedWhisper = filed?.whisper ?? "Unspoken"
+        do {
+            // region: nil-coalescing
+            // focus: cook.whisper
+            try modelContext.save()
+            liveWhisper = cook.whisper ?? "Unspoken"
+            let filed = try modelContext.freshFirst(WaxCook.self)
+            // endregion: nil-coalescing
+            filedLot = filed?.lotCode ?? "Missing"
+            // region: switch
+            // focus: case let phrase?
+            filedWhisper = switch filed?.whisper {
+            case let phrase?: phrase
+            case nil: "Unspoken"
+            }
+            // endregion: switch
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 }
 

@@ -50,37 +50,64 @@ private struct RoastCardDesk: View {
                     LabeledContent("hasChanges", value: String(modelContext.hasChanges))
                     LabeledContent("Filed minutes", value: filedMinutes)
                     Button("Roll back the context", role: .destructive) {
+                        // region: modelcontext-rollback
+                        // focus: modelContext.rollback
                         modelContext.rollback()
                         refreshFiled()
+                        // endregion: modelcontext-rollback
                     }
                     Button("Keep the new minutes") {
-                        try? modelContext.save()
-                        refreshFiled()
+                        keepMinutes()
                     }
                 }
             } else {
                 Button("File Khadija's roast") {
                     modelContext.insert(KernelRoast(roastCode: "TF-0412-R", roasterName: "Khadija Oubella", panMinutes: 12, forCulinaryOil: true))
-                    try? modelContext.save()
-                    refreshFiled()
+                    keepMinutes()
                 }
             }
         }
     }
 
+    private func keepMinutes() {
+        do {
+            // region: modelcontext-save
+            // focus: modelContext.save
+            try modelContext.save()
+            refreshFiled()
+            // endregion: modelcontext-save
+        } catch {
+            filedMinutes = "Save failed · \(error.localizedDescription)"
+        }
+    }
+
     private func refreshFiled() {
-        filedMinutes = (try? modelContext.freshFirst(KernelRoast.self)).map { "\($0.panMinutes)" } ?? "—"
+        do {
+            // region: freshfirst
+            // focus: freshFirst
+            let card = try modelContext.freshFirst(KernelRoast.self)
+            filedMinutes = card.map { String($0.panMinutes) } ?? "—"
+            // endregion: freshfirst
+        } catch {
+            filedMinutes = "Read failed · \(error.localizedDescription)"
+        }
     }
 }
 
 private struct RoastFields: View {
+    // region: bindable
+    // focus: @Bindable
     @Bindable var roast: KernelRoast
+    // endregion: bindable
 
     var body: some View {
         Section(roast.roastCode) {
             LabeledContent("Roaster", value: roast.roasterName)
+            // region: stepper
+            // focus: $roast.panMinutes
             Stepper("Pan minutes: \(roast.panMinutes)", value: $roast.panMinutes, in: 0...30)
             Toggle("For culinary oil", isOn: $roast.forCulinaryOil)
+            // endregion: stepper
         }
     }
 }

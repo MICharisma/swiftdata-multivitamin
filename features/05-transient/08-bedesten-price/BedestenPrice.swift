@@ -33,6 +33,7 @@ private enum Filing {
 
 private struct BedestenPriceEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var openingError: String?
     @State private var card: BedestenCard?
     @State private var filing = Filing.drafting
 
@@ -51,9 +52,12 @@ private struct BedestenPriceEditor: View {
                 switch filing {
                 case .drafting:
                     Button("Rewrite the price") { rewrite(card) }
+                // region: switch
+                // focus: case let .filed
                 case let .filed(open, fresh):
                     ReadingGrid(open: open, fresh: fresh)
                 case .failed(let reason):
+                // endregion: switch
                     Label(reason, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.red)
                 }
@@ -62,6 +66,7 @@ private struct BedestenPriceEditor: View {
                         .foregroundStyle(.secondary)
                 }
             } else {
+                if let openingError { Text(openingError).foregroundStyle(.red) }
                 Button("Open the counter card") { open() }
             }
         }
@@ -75,22 +80,36 @@ private struct BedestenPriceEditor: View {
             openedOn: GregorianDay.date(year: 2026, month: 4, day: 9, timeZoneIdentifier: "Europe/Istanbul")
         )
         modelContext.insert(card)
-        try? modelContext.save()
-        self.card = card
+        do {
+            try modelContext.save()
+            self.card = card
+        } catch {
+            modelContext.rollback()
+            openingError = error.localizedDescription
+        }
     }
 
     private func rewrite(_ card: BedestenCard) {
+        // region: transient
+        // focus: card.aside
         card.aside = "Hold it for Emre"
         if card.priceLira == 4000 {
             card.priceLira = 4500
         }
+        // endregion: transient
         do {
+            // region: modelcontext-save
+            // focus: modelContext.save
             try modelContext.save()
             guard let fresh = try modelContext.freshFirst(BedestenCard.self) else {
                 filing = .failed("The book has no card for \(card.pipeCode).")
                 return
             }
+            // endregion: modelcontext-save
+            // region: cardreading
+            // focus: .filed(open:
             filing = .filed(open: CardReading(card), fresh: CardReading(fresh))
+            // endregion: cardreading
         } catch {
             filing = .failed(error.localizedDescription)
         }

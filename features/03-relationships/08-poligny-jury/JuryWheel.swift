@@ -11,8 +11,11 @@ import SwiftUI
 final class JuryWheel {
     var code: String
     // The inverse is declared here, on the wheel. The taster's list needs no macro.
+    // region: relationship
+    // focus: inverse:
     @Relationship(inverse: \JuryTaster.wheels)
     var tasters: [JuryTaster] = []
+    // endregion: relationship
 
     init(code: String) {
         self.code = code
@@ -38,6 +41,7 @@ struct JuryWheelScreen: View {
 
 private struct JuryWheelEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @Query(sort: [SortDescriptor(\JuryTaster.tasterName, comparator: .localizedStandard)])
     private var tasters: [JuryTaster]
     @State private var chosenTaster = ""
@@ -52,7 +56,9 @@ private struct JuryWheelEditor: View {
                 "Linking from either side fills the other side."
             ]
         ) {
-            if tasters.isEmpty {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if tasters.isEmpty {
                 Button("Seat the jury", action: seatJury)
             } else {
                 Section("Maison du Comté, Poligny") {
@@ -84,10 +90,18 @@ private struct JuryWheelEditor: View {
         modelContext.insert(wheel)
         modelContext.insert(ines)
         modelContext.insert(paul)
+        // region: array-append
+        // focus: paul.wheels.append
         wheel.tasters.append(ines)
         paul.wheels.append(wheel)
-        try? modelContext.save()
-        chosenTaster = ines.tasterName
+        // endregion: array-append
+        do {
+            try modelContext.save()
+            chosenTaster = ines.tasterName
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -98,12 +112,15 @@ private struct WheelsTasted: View {
 
     init(by tasterName: String) {
         self.tasterName = tasterName
+        // region: predicate
+        // focus: wheel.tasters.contains
         _wheels = Query(
             filter: #Predicate<JuryWheel> { wheel in
                 wheel.tasters.contains { taster in taster.tasterName == tasterName }
             },
             sort: \.code
         )
+        // endregion: predicate
     }
 
     var body: some View {

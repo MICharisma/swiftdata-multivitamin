@@ -9,7 +9,10 @@ import SwiftUI
 
 @Model
 final class BalePlate {
+    // region: attribute
+    // focus: .unique, .spotlight
     @Attribute(.unique, .spotlight) var baleCode: String
+    // endregion: attribute
     var clerkName: String
     var destination: String
     var sealedOn: Date
@@ -69,17 +72,23 @@ private struct PlateFields: View {
     let plate: BalePlate
     let schema: Schema
 
+    // region: schema-attribute
+    // focus: StoredAttribute.named
     private var attribute: Schema.Attribute? {
         StoredAttribute.named("baleCode", on: "BalePlate", in: schema)
     }
+    // endregion: schema-attribute
 
     var body: some View {
         Section("Condori road desk") {
             LabeledContent("Clerk", value: plate.clerkName)
             LabeledContent("Bale", value: plate.baleCode)
             LabeledContent("Destination", value: plate.destination)
+            // region: schema-attribute-isunique
+            // focus: attribute?.isUnique
             LabeledContent("Unique", value: attribute?.isUnique == true ? "Yes" : "No")
             LabeledContent("Spotlight", value: attribute?.options.contains(.spotlight) == true ? "Marked" : "Unmarked")
+            // endregion: schema-attribute-isunique
         }
     }
 }

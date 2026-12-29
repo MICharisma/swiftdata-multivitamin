@@ -1,0 +1,54 @@
+{
+  "title": "Amazir press transaction",
+  "source": "OilDrum.swift",
+  "steps": [
+    {
+      "label": "File a drum and the press cake together",
+      "api": "ModelContext.transaction",
+      "regions": [
+        {
+          "name": "modelcontext-transaction",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Interrupt a second run at the scale",
+      "api": "throw",
+      "regions": [
+        {
+          "name": "throw",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count committed drums and cakes after either outcome",
+      "api": "freshCount",
+      "regions": [
+        {
+          "name": "freshcount",
+          "role": "primary"
+        },
+        {
+          "name": "throw",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear any unfinished run before the next drain",
+      "api": "ModelContext.rollback",
+      "regions": [
+        {
+          "name": "modelcontext-rollback",
+          "role": "primary"
+        },
+        {
+          "name": "freshcount",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

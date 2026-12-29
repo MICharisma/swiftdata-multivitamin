@@ -7,6 +7,8 @@
 import SwiftData
 import SwiftUI
 
+// region: persistentmodel-type
+// focus: PersistentModel.Type
 enum MorningFolder {
     static let types: [any PersistentModel.Type] = [
         QuinceCommission.self,
@@ -14,12 +16,16 @@ enum MorningFolder {
         PlateJob.self,
         ShelfCard.self
     ]
+// endregion: persistentmodel-type
 }
 
 struct MorningHandoverScreen: View {
     var body: some View {
         MorningHandoverEditor()
+            // region: inmemorystore
+            // focus: MorningFolder.types
             .inMemoryStore(for: MorningFolder.types)
+            // endregion: inmemorystore
     }
 }
 
@@ -57,9 +63,12 @@ private struct MorningHandoverEditor: View {
                     Text("\(shelfCard.sellerName) asks \(shelfCard.askingPriceLari) lari at the \(shelfCard.shopName).")
                 }
 
+                // region: string-interpolation
+                // focus: shelfCard.askingPriceLari
                 Section("Across the desk") {
                     Text("\(commission.studyTitle) — \(plateJob.state), \(dampSlip.sheetCount) sheets damp, \(shelfCard.askingPriceLari) lari on the overrun.")
                 }
+                // endregion: string-interpolation
             } else {
                 Button("Lay out the morning folder") {
                     layOutFolder()
@@ -96,10 +105,13 @@ private struct MorningHandoverEditor: View {
             studyTitle: "Quince branch, Vera courtyard",
             askingPriceLari: 90
         )
+        // region: modelcontext-insert
+        // focus: insert(shelfCard)
         modelContext.insert(commission)
         modelContext.insert(dampSlip)
         modelContext.insert(plateJob)
         modelContext.insert(shelfCard)
+        // endregion: modelcontext-insert
         self.commission = commission
         self.dampSlip = dampSlip
         self.plateJob = plateJob

@@ -1,0 +1,44 @@
+{
+  "title": "Puno lot spotlight",
+  "source": "RoadLot.swift",
+  "steps": [
+    {
+      "label": "Mark the lot name for indexing",
+      "api": "@Attribute(.spotlight)",
+      "regions": [
+        {
+          "name": "attribute-spotlight",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the schema carries the flag",
+      "api": "Schema.Attribute.options",
+      "regions": [
+        {
+          "name": "schema-attribute-options",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-spotlight",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report the mark without claiming to have indexed the lot",
+      "api": "LabeledContent",
+      "regions": [
+        {
+          "name": "labeledcontent",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute-options",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

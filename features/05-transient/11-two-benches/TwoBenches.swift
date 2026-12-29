@@ -16,6 +16,7 @@ struct TwoBenchScreen: View {
 
 private struct TwoBenchEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var waxColumns = ""
     @State private var stemColumns = ""
     @State private var filedWax = ""
@@ -33,7 +34,9 @@ private struct TwoBenchEditor: View {
                 "The wax lot and the stem wood are filed."
             ]
         ) {
-            if waxColumns.isEmpty {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if waxColumns.isEmpty {
                 Button("File both bench cards") {
                     fileBoth()
                 }
@@ -63,19 +66,35 @@ private struct TwoBenchEditor: View {
             fittedOn: GregorianDay.date(year: 2026, month: 4, day: 5, timeZoneIdentifier: "Europe/Istanbul"),
             nick: "Tight on the tenon"
         )
+        // region: modelcontext-insert
+        // focus: insert(stem)
         modelContext.insert(cook)
         modelContext.insert(stem)
-        try? modelContext.save()
-        let schema = modelContext.container.schema
-        waxColumns = StoredAttribute.propertyNames(on: "WaxCook", in: schema).joined(separator: ", ")
-        stemColumns = StoredAttribute.propertyNames(on: "StemFit", in: schema).joined(separator: ", ")
-        let filed = ModelContext(modelContext.container)
-        let wax = (try? filed.fetch(FetchDescriptor<WaxCook>()))?.first
-        let fitted = (try? filed.fetch(FetchDescriptor<StemFit>()))?.first
-        filedWax = wax?.lotCode ?? "Missing"
-        filedWood = fitted?.wood ?? "Missing"
-        filedWhisper = wax?.whisper ?? "Unspoken"
-        filedNick = fitted?.nick ?? "Missing"
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-insert
+            // region: schema
+            // focus: propertyNames
+            let schema = modelContext.container.schema
+            waxColumns = StoredAttribute.propertyNames(on: "WaxCook", in: schema).joined(separator: ", ")
+            stemColumns = StoredAttribute.propertyNames(on: "StemFit", in: schema).joined(separator: ", ")
+            // endregion: schema
+            // region: modelcontext-fetch
+            // focus: filed.fetch
+            let filed = ModelContext(modelContext.container)
+            let wax = try filed.fetch(FetchDescriptor<WaxCook>()).first
+            let fitted = try filed.fetch(FetchDescriptor<StemFit>()).first
+            // endregion: modelcontext-fetch
+            // region: optional-chaining
+            // focus: wax?.whisper
+            filedWax = wax?.lotCode ?? "Missing"
+            filedWood = fitted?.wood ?? "Missing"
+            filedWhisper = wax?.whisper ?? "Unspoken"
+            filedNick = fitted?.nick ?? "Missing"
+            // endregion: optional-chaining
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 }
 

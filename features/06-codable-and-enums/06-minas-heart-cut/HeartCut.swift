@@ -8,33 +8,45 @@ import Foundation
 import SwiftData
 import SwiftUI
 
+// region: codable
+// focus: case hearts
 enum CutVerdict: Codable, Equatable, Sendable {
     case waiting
     case hearts(abv: Double, litres: Int)
     case held(reason: String)
+// endregion: codable
 
+    // region: switch
+    // focus: case let .hearts
     var line: String {
         switch self {
         case .waiting: "Awaiting Lucía's cut"
         case let .hearts(abv, litres): "\(litres) litres at \(abv.formatted())% ABV"
         case .held(let reason): "Held: \(reason)"
         }
+    // endregion: switch
     }
 }
 
 @Model
 final class HeartCut {
     var lotCode: String
+    // region: jsonencoder
+    // focus: encode(verdict)
     var verdictJSON: Data
 
     init(lotCode: String, verdict: CutVerdict) throws {
         self.lotCode = lotCode
         self.verdictJSON = try JSONEncoder().encode(verdict)
+    // endregion: jsonencoder
     }
 
+    // region: jsondecoder
+    // focus: decode(CutVerdict.self
     func readVerdict() throws -> CutVerdict {
         try JSONDecoder().decode(CutVerdict.self, from: verdictJSON)
     }
+    // endregion: jsondecoder
 
     func record(_ verdict: CutVerdict) throws {
         verdictJSON = try JSONEncoder().encode(verdict)

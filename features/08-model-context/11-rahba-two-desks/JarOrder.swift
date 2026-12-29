@@ -35,19 +35,31 @@ enum RahbaDesks {
     }
 
     static func sellTwoFromCounter(counter: ModelContext, backDesk: ModelContext, orderID: PersistentIdentifier) throws -> DeskReading {
+        // region: modelcontext-fetch
+        // focus: backDesk.fetch
         let order = FetchDescriptor<JarOrder>(predicate: #Predicate { $0.persistentModelID == orderID })
         guard let counterOrder = try counter.fetch(order).first,
               let held = try backDesk.fetch(order).first else {
             throw CocoaError(.fileReadNoSuchFile)
         }
+        // endregion: modelcontext-fetch
+        // region: modelcontext-save
+        // focus: counter.save
         counterOrder.jars -= 2
         try counter.save()
+        // endregion: modelcontext-save
         // Fetching can refresh the same instance. Record the reading first.
+        // region: jarorder-jars
+        // focus: held.jars
         let beforeFetch = held.jars
+        // endregion: jarorder-jars
+        // region: modelcontext-fetch-4
+        // focus: backDesk.fetch
         guard let refetch = try backDesk.fetch(order).first else {
             throw CocoaError(.fileReadNoSuchFile)
         }
         return DeskReading(counterJars: counterOrder.jars, heldBackDesk: beforeFetch, refetchBackDesk: refetch.jars)
+        // endregion: modelcontext-fetch-4
     }
 }
 

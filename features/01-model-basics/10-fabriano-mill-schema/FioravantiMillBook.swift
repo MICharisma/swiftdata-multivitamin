@@ -31,14 +31,20 @@ final class DeckleProof {
     }
 }
 
+// region: schema
+// focus: Schema([RagLot.self, DeckleProof.self])
 enum FioravantiMillBook {
     static let schema = Schema([RagLot.self, DeckleProof.self])
 }
+// endregion: schema
 
 struct FioravantiMillBookScreen: View {
     var body: some View {
         FioravantiMillBookEditor()
+            // region: inmemorystore
+            // focus: RagLot.self
             .inMemoryStore(for: [RagLot.self, DeckleProof.self])
+            // endregion: inmemorystore
     }
 }
 
@@ -47,9 +53,12 @@ private struct FioravantiMillBookEditor: View {
     @State private var lot: RagLot?
     @State private var proof: DeckleProof?
 
+    // region: schema-entities
+    // focus: schema.entities
     private var entityNames: [String] {
         modelContext.container.schema.entities.map(\.name).sorted()
     }
+    // endregion: schema-entities
 
     var body: some View {
         ScenarioChrome(

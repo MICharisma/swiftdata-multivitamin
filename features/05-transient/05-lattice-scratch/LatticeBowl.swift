@@ -33,7 +33,10 @@ final class LatticeBowl {
     var bowlName: String
     var carverName: String
     var carvedOn: Date
+    // region: transient
+    // focus: .blank
     @Transient var scratch: LatticeScratch = .blank
+    // endregion: transient
 
     init(bowlName: String, carverName: String, carvedOn: Date, scratch: LatticeScratch = .blank) {
         self.bowlName = bowlName
@@ -52,6 +55,7 @@ struct LatticeBowlScreen: View {
 
 private struct LatticeBowlEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var bowl: LatticeBowl?
     @State private var filed: (bowlName: String, scratch: LatticeScratch)?
 
@@ -65,13 +69,18 @@ private struct LatticeBowlEditor: View {
                 "A new context reads the default scratch. The bowl name is filed."
             ]
         ) {
-            if let bowl {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let bowl {
                 Section(bowl.bowlName) {
                     LabeledContent("Carver", value: bowl.carverName)
+                    // region: schema
+                    // focus: StoredAttribute.propertyNames
                     LabeledContent("Columns") {
                         Text(StoredAttribute.propertyNames(on: "LatticeBowl", in: modelContext.container.schema), format: .list(type: .and))
                     }
                     ScratchRow(title: "Scratch on this card", scratch: bowl.scratch)
+                    // endregion: schema
                 }
                 if let filed {
                     Section("Filed card") {
@@ -80,8 +89,15 @@ private struct LatticeBowlEditor: View {
                     }
                 } else {
                     Button("File the bowl card") {
-                        try? modelContext.save()
-                        filed = (try? modelContext.freshFirst(LatticeBowl.self)).map { (bowlName: $0.bowlName, scratch: $0.scratch) }
+                        do {
+                            // region: optional-map
+                            // focus: .map
+                            try modelContext.save()
+                            filed = (try modelContext.freshFirst(LatticeBowl.self)).map { (bowlName: $0.bowlName, scratch: $0.scratch) }
+                            // endregion: optional-map
+                        } catch {
+                            storageError = error.localizedDescription
+                        }
                     }
                 }
                 Section {
@@ -115,11 +131,14 @@ private struct ScratchRow: View {
                 Text("Blank")
                     .foregroundStyle(.secondary)
             case .marked(let openings, let note) where note.isEmpty:
+                // region: switch
+                // focus: .stopped
                 Text("\(openings) openings")
             case let .marked(openings, note):
                 Text("\(openings) openings, \(note)")
             case let .stopped(opening, reason):
                 Label("Stopped at \(opening): \(reason)", systemImage: "hand.raised")
+                // endregion: switch
             }
         }
     }

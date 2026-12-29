@@ -1,0 +1,58 @@
+{
+  "title": "Tifawin sack roll",
+  "source": "KernelSack.swift",
+  "steps": [
+    {
+      "label": "Start with two sacks on yesterday’s roll",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reweigh one sack, tear up another and add two",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read all three lists of pending sack codes",
+      "api": "changedModelsArray",
+      "regions": [
+        {
+          "name": "changedmodelsarray",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the lists again after filing the roll",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save-4",
+          "role": "primary"
+        },
+        {
+          "name": "changedmodelsarray",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

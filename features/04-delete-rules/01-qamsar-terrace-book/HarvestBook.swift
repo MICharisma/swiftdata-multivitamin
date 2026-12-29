@@ -27,8 +27,11 @@ final class RoseTicket {
 final class HarvestBook {
     var deskName: String
     var clerkName: String
+    // region: relationship
+    // focus: inverse:
     @Relationship(inverse: \RoseTicket.book)
     var tickets: [RoseTicket] = []
+    // endregion: relationship
 
     init(deskName: String, clerkName: String) {
         self.deskName = deskName
@@ -45,8 +48,12 @@ struct HarvestBookScreen: View {
 
 private struct HarvestBookEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
+    // region: query
+    // focus: RoseTicket.cutOn
     @Query private var books: [HarvestBook]
     @Query(sort: [SortDescriptor(\RoseTicket.cutOn, order: .reverse)]) private var tickets: [RoseTicket]
+    // endregion: query
     @State private var tornUp = false
 
     var body: some View {
@@ -59,7 +66,9 @@ private struct HarvestBookEditor: View {
                 "Tearing up the book leaves the harvest ticket, with an empty book line."
             ]
         ) {
-            if books.isEmpty && !tornUp {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if books.isEmpty && !tornUp {
                 Button("Open the terrace book", action: openBook)
             } else {
                 Section("Books · rule \(ruleTitle)") {
@@ -93,9 +102,12 @@ private struct HarvestBookEditor: View {
     }
 
     private var ruleTitle: String {
+        // region: schema-relationship-deleterule
+        // focus: deleteRule
         guard let rule = StoredRelationship.named("tickets", on: "HarvestBook", in: modelContext.container.schema)?.deleteRule else {
             return "missing"
         }
+        // endregion: schema-relationship-deleterule
         return StoredRelationship.ruleTitle(rule).lowercased()
     }
 
@@ -108,12 +120,25 @@ private struct HarvestBookEditor: View {
             baskets: 4,
             cutOn: GregorianDay.date(year: 2026, month: 5, day: 12, timeZoneIdentifier: "Asia/Tehran")
         ))
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func tearUp(_ book: HarvestBook) {
+        // region: modelcontext-delete
+        // focus: delete(book)
         modelContext.delete(book)
-        try? modelContext.save()
-        tornUp = true
+        do {
+            try modelContext.save()
+            tornUp = true
+        // endregion: modelcontext-delete
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }

@@ -10,7 +10,10 @@ import SwiftUI
 @Model
 final class VatWheel {
     var code: String
+    // region: optional
+    // focus: MorningVat?
     var vat: MorningVat?
+    // endregion: optional
 
     init(code: String, vat: MorningVat? = nil) {
         self.code = code
@@ -22,8 +25,11 @@ final class VatWheel {
 final class MorningVat {
     var vatName: String
     var cheesemakerName: String
+    // region: relationship
+    // focus: inverse:
     @Relationship(inverse: \VatWheel.vat)
     var wheels: [VatWheel] = []
+    // endregion: relationship
 
     init(vatName: String, cheesemakerName: String) {
         self.vatName = vatName
@@ -68,9 +74,12 @@ private struct MorningVatEditor: View {
         let wheel = VatWheel(code: "PL-19")
         modelContext.insert(vat)
         modelContext.insert(wheel)
+        // region: relationship-3
+        // focus: wheel.vat
         wheel.vat = vat
         self.vat = vat
         self.wheel = wheel
+        // endregion: relationship-3
     }
 }
 
@@ -84,9 +93,12 @@ private struct VatFields: View {
             LabeledContent("Cheesemaker", value: vat.cheesemakerName)
         }
 
+        // region: map
+        // focus: vat.wheels.map
         Section(vat.vatName) {
             Text(vat.wheels.map(\.code).joined(separator: ", "))
         }
+        // endregion: map
 
         Section {
             Text("Claire Roux racks PL-19 in the young cave at Les Rousses.")

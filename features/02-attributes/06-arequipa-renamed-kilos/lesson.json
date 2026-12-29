@@ -1,0 +1,58 @@
+{
+  "title": "Arequipa renamed kilos",
+  "source": "ScouredWeight.swift",
+  "steps": [
+    {
+      "label": "Keep the mill’s old fleeceKilos name",
+      "api": "@Attribute(originalName:)",
+      "regions": [
+        {
+          "name": "attribute-originalname",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up both the renamed weight and an unchanged code",
+      "api": "StoredAttribute.named",
+      "regions": [
+        {
+          "name": "storedattribute-named",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-originalname",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Handle an unrenamed field’s empty name",
+      "api": "Schema.Attribute.originalName",
+      "regions": [
+        {
+          "name": "schema-attribute-originalname",
+          "role": "primary"
+        },
+        {
+          "name": "storedattribute-named",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the first column name from the revised ledger",
+      "api": "Schema.Attribute.originalName",
+      "regions": [
+        {
+          "name": "schema-attribute-originalname-4",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute-originalname",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

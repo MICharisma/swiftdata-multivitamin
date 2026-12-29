@@ -1,0 +1,28 @@
+{
+  "feature": "relationships",
+  "title": "Relationships",
+  "covers": [
+    "Optional",
+    "@Relationship",
+    "Optional binding",
+    "Array.append",
+    "Schema.Relationship.maximumModelCount",
+    "ForEach",
+    "map",
+    "removeAll",
+    "Optional chaining",
+    "@Relationship(.unique)",
+    "ModelContext.fetch",
+    "Schema.Relationship.minimumModelCount",
+    "#Predicate",
+    "Array.count",
+    "Schema.Relationship.originalName",
+    "Schema.Relationship.hashModifier",
+    "hashModifier",
+    "ModelContext.save",
+    "persistentModelID",
+    "PersistentIdentifier",
+    "Array.isEmpty",
+    "inMemoryStore"
+  ]
+}

@@ -25,8 +25,11 @@ final class SupperOrder {
     var clerkName: String
     var bookedOn: Date
     // The minimum is stored as 1. Filing the card with no buyer still succeeds.
+    // region: relationship
+    // focus: minimumModelCount:
     @Relationship(minimumModelCount: 1)
     var buyer: SupperBuyer?
+    // endregion: relationship
 
     init(supperName: String, shopName: String, clerkName: String, bookedOn: Date) {
         self.supperName = supperName
@@ -45,6 +48,7 @@ struct SupperOrderScreen: View {
 
 private struct SupperOrderEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var order: SupperOrder?
     @State private var filed = false
     @State private var filedBuyer = "Not filed"
@@ -59,7 +63,9 @@ private struct SupperOrderEditor: View {
                 "The buyer has no inverse, and a save with no buyer still files the card."
             ]
         ) {
-            if let order {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let order {
                 OrderFields(
                     order: order,
                     schema: modelContext.container.schema,
@@ -91,11 +97,25 @@ private struct SupperOrderEditor: View {
     }
 
     private func fileCard() {
-        try? modelContext.save()
-        let filedContext = ModelContext(modelContext.container)
-        let cards = (try? filedContext.fetch(FetchDescriptor<SupperOrder>())) ?? []
-        filedBuyer = cards.first?.buyer?.buyerName ?? "None"
-        filed = true
+        do {
+            // region: modelcontext-fetch
+            // focus: filedContext.fetch
+            try modelContext.save()
+            let filedContext = ModelContext(modelContext.container)
+            guard let order = try filedContext.fetch(FetchDescriptor<SupperOrder>()).first else {
+                storageError = "No supper card was filed."
+                return
+            }
+            // endregion: modelcontext-fetch
+            // region: optional-chaining
+            // focus: buyer?.buyerName
+            filedBuyer = order.buyer?.buyerName ?? "None"
+            // endregion: optional-chaining
+            filed = true
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -131,7 +151,10 @@ private struct OrderFields: View {
     }
 
     private var minimumText: String {
+        // region: schema-relationship-minimummodelcount
+        // focus: minimumModelCount
         guard let minimum = link?.minimumModelCount else { return "None" }
         return "\(minimum)"
+        // endregion: schema-relationship-minimummodelcount
     }
 }

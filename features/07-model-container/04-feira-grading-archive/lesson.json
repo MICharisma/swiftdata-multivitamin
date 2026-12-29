@@ -1,0 +1,58 @@
+{
+  "title": "Feira grading archive",
+  "source": "GradingSheet.swift",
+  "steps": [
+    {
+      "label": "Create and fill the previous season’s archive",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reopen the file in read-only mode",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try to file a change through that read-only context",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep opening the archive distinct from saving to it",
+      "api": "Result",
+      "regions": [
+        {
+          "name": "result",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

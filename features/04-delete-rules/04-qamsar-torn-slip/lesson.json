@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar torn slip",
+  "source": "TornSlip.swift",
+  "steps": [
+    {
+      "label": "Read the rule from the side that is actually torn up",
+      "api": "Schema.Relationship.deleteRule",
+      "regions": [
+        {
+          "name": "schema-relationship-deleterule",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Remove one tasting slip instead of the cook",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "schema-relationship-deleterule",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find both kinds of surviving records",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the cook’s inverse list with the slips on file",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

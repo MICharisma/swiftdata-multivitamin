@@ -32,7 +32,10 @@ struct PlateJobScreen: View {
 private struct PlateJobEditor: View {
     @Environment(\.modelContext) private var modelContext
     @State private var job: PlateJob?
-    @State private var identityAtOpening = ""
+    // region: persistentidentifier
+    // focus: PersistentIdentifier
+    @State private var identityAtOpening: PersistentIdentifier?
+    // endregion: persistentidentifier
 
     var body: some View {
         ScenarioChrome(
@@ -44,7 +47,7 @@ private struct PlateJobEditor: View {
                 "Changing a stored property does not change that identity."
             ]
         ) {
-            if let job {
+            if let job, let identityAtOpening {
                 PlateJobFields(job: job, identityAtOpening: identityAtOpening)
             } else {
                 Button("Receive the plate job") {
@@ -61,33 +64,42 @@ private struct PlateJobEditor: View {
             state: "bitten",
             keeperName: "Mariam Gelashvili"
         )
+        // region: persistentmodelid
+        // focus: persistentModelID
         modelContext.insert(job)
-        identityAtOpening = String(describing: job.persistentModelID)
+        identityAtOpening = job.persistentModelID
         self.job = job
+        // endregion: persistentmodelid
     }
 }
 
 private struct PlateJobFields: View {
     @Bindable var job: PlateJob
-    let identityAtOpening: String
+    let identityAtOpening: PersistentIdentifier
 
-    private var identityNow: String {
-        String(describing: job.persistentModelID)
+    private var identityNow: PersistentIdentifier {
+        job.persistentModelID
     }
 
     var body: some View {
         Section(job.jobCode) {
             LabeledContent("Keeper", value: job.keeperName)
             LabeledContent("Plate", value: job.plateCode)
+            // region: picker
+            // focus: $job.state
             Picker("State", selection: $job.state) {
                 Text("bitten").tag("bitten")
                 Text("in the Works on Paper room").tag("in the Works on Paper room")
             }
+            // endregion: picker
         }
 
+        // region: equatable
+        // focus: identityNow == identityAtOpening
         Section("Identity on the nail") {
             Text(identityNow == identityAtOpening ? "The job identity is unchanged." : "The job identity changed.")
-            Text(identityNow)
+            Text(String(describing: identityNow))
+        // endregion: equatable
                 .font(.caption.monospaced())
                 .textSelection(.enabled)
         }

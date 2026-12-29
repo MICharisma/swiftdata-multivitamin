@@ -13,7 +13,10 @@ final class MilkNote {
     var farmerName: String
     var litres: Int
     var notedOn: Date
+    // region: optional
+    // focus: Fruitiere?
     var fruitiere: Fruitiere?
+    // endregion: optional
 
     init(
         farmName: String,
@@ -35,8 +38,11 @@ final class Fruitiere {
     var deskName: String
     var cheesemakerName: String
     // Omitting the counts stores maximumModelCount 0. The roll still accepts every note.
+    // region: relationship
+    // focus: inverse:
     @Relationship(inverse: \MilkNote.fruitiere)
     var notes: [MilkNote] = []
+    // endregion: relationship
 
     init(deskName: String, cheesemakerName: String) {
         self.deskName = deskName
@@ -70,9 +76,12 @@ private struct MilkNoteEditor: View {
             if let note {
                 NoteFields(note: note, schema: modelContext.container.schema)
                 if !named {
+                    // region: optional-3
+                    // focus: note.fruitiere
                     Button("Name the fruitière") {
                         note.fruitiere = fruitiere
                         named = true
+                    // endregion: optional-3
                     }
                 }
             } else {
@@ -119,10 +128,13 @@ private struct NoteFields: View {
             LabeledContent("Inverse", value: link?.inverseName ?? "None")
         }
 
+        // region: optional-binding
+        // focus: fruitiere.notes.count
         if let fruitiere = note.fruitiere {
             Section(fruitiere.deskName) {
                 Text("\(fruitiere.cheesemakerName) has \(fruitiere.notes.count) note on the roll.")
             }
+        // endregion: optional-binding
         }
 
         Section {

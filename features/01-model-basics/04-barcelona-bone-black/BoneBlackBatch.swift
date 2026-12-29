@@ -14,15 +14,21 @@ final class BoneBlackBatch {
     var approved: Bool
     var openedOn: Date
 
+    // region: static-let
+    // focus: static let
     static let housePigmentName = "bone black"
     static let houseGrindPasses = 4
     static let houseApproved = false
+    // endregion: static-let
 
+    // region: init
+    // focus: BoneBlackBatch.houseGrindPasses
     init(
         pigmentName: String = BoneBlackBatch.housePigmentName,
         grindPasses: Int = BoneBlackBatch.houseGrindPasses,
         approved: Bool = BoneBlackBatch.houseApproved,
         openedOn: Date
+    // endregion: init
     ) {
         self.pigmentName = pigmentName
         self.grindPasses = grindPasses
@@ -30,11 +36,14 @@ final class BoneBlackBatch {
         self.openedOn = openedOn
     }
 
+    // region: self
+    // focus: Self.houseGrindPasses
     func restoreHouseFormula() {
         pigmentName = Self.housePigmentName
         grindPasses = Self.houseGrindPasses
         approved = Self.houseApproved
     }
+    // endregion: self
 }
 
 struct BoneBlackBatchScreen: View {

@@ -21,8 +21,11 @@ final class TasteSlip {
 final class CookBatch {
     var lotCode: String
     var distillerName: String
+    // region: cascade
+    // focus: .cascade
     @Relationship(deleteRule: .cascade, inverse: \TasteSlip.cook)
     var slips: [TasteSlip] = []
+    // endregion: cascade
 
     init(lotCode: String, distillerName: String) {
         self.lotCode = lotCode
@@ -45,6 +48,7 @@ private enum VoidOutcome {
 
 private struct CookBatchEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var cook: CookBatch?
     @State private var outcome = VoidOutcome.hanging
 
@@ -58,7 +62,8 @@ private struct CookBatchEditor: View {
                 "A new context finds neither the cook nor the slips."
             ]
         ) {
-            if let cook {
+            if let storageError { Text(storageError).foregroundStyle(.red) }
+            if case .hanging = outcome, let cook {
                 CookFields(cook: cook, rule: rule)
             }
             switch outcome {
@@ -66,6 +71,8 @@ private struct CookBatchEditor: View {
                 Button("Hang the tasting slips", action: hangSlips)
             case .hanging:
                 Button("Void the cook card", role: .destructive) {
+                    // region: switch
+                    // focus: .voided
                     if let cook { outcome = voidCard(cook) }
                 }
             case let .voided(cooks, slips):
@@ -74,6 +81,7 @@ private struct CookBatchEditor: View {
                     LabeledContent("Slips", value: slips, format: .number)
                 }
             case .refused(let error):
+                    // endregion: switch
                 Section("Not voided") {
                     Text(error.localizedDescription)
                         .foregroundStyle(.red)
@@ -99,18 +107,29 @@ private struct CookBatchEditor: View {
             modelContext.insert(slip)
             cook.slips.append(slip)
         }
-        try? modelContext.save()
-        self.cook = cook
+        do {
+            try modelContext.save()
+            self.cook = cook
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func voidCard(_ cook: CookBatch) -> VoidOutcome {
+        // region: modelcontext-delete
+        // focus: delete(cook)
         modelContext.delete(cook)
         do {
             try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: fetchcount
+            // focus: freshCount(TasteSlip.self)
             return .voided(
                 cooks: try modelContext.freshCount(CookBatch.self),
                 slips: try modelContext.freshCount(TasteSlip.self)
             )
+            // endregion: fetchcount
         } catch {
             modelContext.rollback()
             return .refused(error)

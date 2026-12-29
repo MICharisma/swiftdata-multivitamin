@@ -34,8 +34,11 @@ final class RackWheel {
 final class CheeseRack {
     var rackName: String
     var affineurName: String
+    // region: relationship
+    // focus: originalName:
     @Relationship(originalName: "meules", inverse: \RackWheel.rack)
     var wheels: [RackWheel] = []
+    // endregion: relationship
 
     init(rackName: String, affineurName: String) {
         self.rackName = rackName
@@ -81,7 +84,10 @@ private struct CheeseRackEditor: View {
         modelContext.insert(rack)
         modelContext.insert(wheel)
         modelContext.insert(label)
+        // region: array-append
+        // focus: rack.wheels.append
         rack.wheels.append(wheel)
+        // endregion: array-append
         wheel.label = label
         self.rack = rack
     }
@@ -106,7 +112,10 @@ private struct RackFields: View {
     }
 
     private func originalName(_ name: String, on typeName: String) -> String {
+        // region: schema-relationship-originalname
+        // focus: originalName
         let original = StoredRelationship.named(name, on: typeName, in: schema)?.originalName ?? ""
         return original.isEmpty ? "Empty" : original
+        // endregion: schema-relationship-originalname
     }
 }

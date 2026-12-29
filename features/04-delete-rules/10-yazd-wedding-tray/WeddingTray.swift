@@ -23,8 +23,11 @@ final class QamsarLot {
 final class PlaceCard {
     var seatName: String
     var tray: WeddingTray?
+    // region: nullify
+    // focus: .nullify
     @Relationship(deleteRule: .nullify, inverse: \QamsarLot.cards)
     var lot: QamsarLot?
+    // endregion: nullify
 
     init(seatName: String) {
         self.seatName = seatName
@@ -35,8 +38,11 @@ final class PlaceCard {
 final class WeddingTray {
     var supperName: String
     var hostName: String
+    // region: cascade
+    // focus: .cascade
     @Relationship(deleteRule: .cascade, inverse: \PlaceCard.tray)
     var cards: [PlaceCard] = []
+    // endregion: cascade
 
     init(supperName: String, hostName: String) {
         self.supperName = supperName
@@ -53,6 +59,7 @@ struct WeddingTrayScreen: View {
 
 private struct WeddingTrayEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var tray: WeddingTray?
     @State private var trayCount = -1
     @State private var cardCount = -1
@@ -68,7 +75,9 @@ private struct WeddingTrayEditor: View {
                 "Each card's link to the lot is nullify, so the lot and its litres stay."
             ]
         ) {
-            if let tray {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let tray {
                 TrayFields(tray: tray, trayCount: trayCount, cardCount: cardCount, lotLine: lotLine)
                 if trayCount < 0 {
                     Button("Void the duplicate tray") {
@@ -96,20 +105,34 @@ private struct WeddingTrayEditor: View {
         tray.cards.append(soraya)
         maryam.lot = lot
         soraya.lot = lot
-        try? modelContext.save()
-        self.tray = tray
+        do {
+            try modelContext.save()
+            self.tray = tray
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func voidTray(_ tray: WeddingTray) {
+        // region: modelcontext-delete
+        // focus: delete(tray)
         modelContext.delete(tray)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let trays = (try? filed.fetch(FetchDescriptor<WeddingTray>())) ?? []
-        let cards = (try? filed.fetch(FetchDescriptor<PlaceCard>())) ?? []
-        let lots = (try? filed.fetch(FetchDescriptor<QamsarLot>())) ?? []
-        trayCount = trays.count
-        cardCount = cards.count
-        lotLine = lots.first.map { "\($0.lotCode), \($0.litres) litres, cards \($0.cards.count)" } ?? "No lot"
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: modelcontext-fetch
+            // focus: lots.first.map
+            let filed = ModelContext(modelContext.container)
+            trayCount = try filed.fetchCount(FetchDescriptor<WeddingTray>())
+            cardCount = try filed.fetchCount(FetchDescriptor<PlaceCard>())
+            let lots = try filed.fetch(FetchDescriptor<QamsarLot>())
+            lotLine = lots.first.map { "\($0.lotCode), \($0.litres) litres, cards \($0.cards.count)" } ?? "No lot"
+            // endregion: modelcontext-fetch
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -120,16 +143,17 @@ private struct TrayFields: View {
     let lotLine: String
 
     var body: some View {
-        Section("Shirini Farahi, Yazd") {
-            LabeledContent("Host", value: tray.hostName)
-            LabeledContent("Supper", value: tray.supperName)
-            LabeledContent("Cards", value: tray.cards.map(\.seatName).joined(separator: ", "))
-        }
         if trayCount >= 0 {
             Section("Filed book") {
                 LabeledContent("Trays", value: "\(trayCount)")
                 LabeledContent("Cards", value: "\(cardCount)")
                 Text(lotLine)
+            }
+        } else {
+            Section("Shirini Farahi, Yazd") {
+                LabeledContent("Host", value: tray.hostName)
+                LabeledContent("Supper", value: tray.supperName)
+                LabeledContent("Cards", value: tray.cards.map(\.seatName).joined(separator: ", "))
             }
         }
         Section {

@@ -1,0 +1,44 @@
+{
+  "title": "Poligny jury",
+  "source": "JuryWheel.swift",
+  "steps": [
+    {
+      "label": "Let many tasters share many wheels",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Link Inès from the wheel and Paul from the jury",
+      "api": "Array.append",
+      "regions": [
+        {
+          "name": "array-append",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the jury’s wheels through a to-many predicate",
+      "api": "#Predicate",
+      "regions": [
+        {
+          "name": "predicate",
+          "role": "primary"
+        },
+        {
+          "name": "array-append",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

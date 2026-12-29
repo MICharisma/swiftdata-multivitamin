@@ -1,0 +1,44 @@
+{
+  "title": "Tbilisi quince commission",
+  "source": "QuinceCommission.swift",
+  "steps": [
+    {
+      "label": "Give Nino’s commission one record with six stored fields",
+      "api": "@Model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register the order for six plates and forty impressions",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the editor change the registered commission",
+      "api": "@Bindable",
+      "regions": [
+        {
+          "name": "bindable",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

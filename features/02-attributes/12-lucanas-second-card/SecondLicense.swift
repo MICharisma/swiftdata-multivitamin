@@ -8,27 +8,36 @@ import SwiftData
 import SwiftUI
 
 /// The clerk's card as plain values, so it can cross into the actor.
+// region: sendable
+// focus: Sendable
 struct LicenseDraft: Sendable {
     var earMark = "LQ-184"
     var communityName = "Comunidad campesina de Lucanas"
     var clerkName = "Florentina Quispe"
     var conditionNote: String
     var shornOn = GregorianDay.date(year: 2026, month: 6, day: 8, timeZoneIdentifier: "America/Lima")
+// endregion: sendable
 }
 
+// region: modelactor
+// focus: @ModelActor
 @ModelActor
 actor LicenseClerk {
     func file(_ draft: LicenseDraft) throws -> PersistentIdentifier {
         let license = ShearingLicense(
+// endregion: modelactor
             earMark: draft.earMark,
             communityName: draft.communityName,
             clerkName: draft.clerkName,
             conditionNote: draft.conditionNote,
             shornOn: draft.shornOn
         )
+        // region: persistentmodelid
+        // focus: persistentModelID
         modelContext.insert(license)
         try modelContext.save()
         return license.persistentModelID
+        // endregion: persistentmodelid
     }
 }
 
@@ -66,6 +75,8 @@ private struct SecondLicenseEditor: View {
                 Button("File the second card") {
                     Task { await fileSecond() }
                 }
+            // region: equatable
+            // focus: persistentModelID == firstID
             case let (.some(firstID), .some(rows)):
                 Section("The book") {
                     LabeledContent("Rows for LQ-184", value: rows.count, format: .number)
@@ -73,6 +84,7 @@ private struct SecondLicenseEditor: View {
                         LabeledContent("Condition", value: row.conditionNote)
                         LabeledContent("Identity", value: row.persistentModelID == firstID ? "Same license on the nail" : "A new license")
                     }
+            // endregion: equatable
                 }
             }
             if let problem {
@@ -94,8 +106,11 @@ private struct SecondLicenseEditor: View {
     private func fileSecond() async {
         guard let clerk else { return }
         do {
+            // region: predicate
+            // focus: #Predicate
             _ = try await clerk.file(LicenseDraft(conditionNote: "Cut on the left shoulder"))
             book = try modelContext.fetch(FetchDescriptor<ShearingLicense>(predicate: #Predicate<ShearingLicense> { $0.earMark == "LQ-184" }))
+            // endregion: predicate
         } catch {
             problem = "The second card was not filed: \(error.localizedDescription)"
         }

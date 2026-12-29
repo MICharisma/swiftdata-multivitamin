@@ -1,0 +1,44 @@
+{
+  "title": "Fabriano damp pack",
+  "source": "RagDampSlip.swift",
+  "steps": [
+    {
+      "label": "Give sheet count and moisture different numeric types",
+      "api": "Double",
+      "regions": [
+        {
+          "name": "double",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put the damp pack on the mill’s book",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "double",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Adjust moisture by half a point without rounding the stored value",
+      "api": "Stepper",
+      "regions": [
+        {
+          "name": "stepper",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

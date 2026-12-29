@@ -1,0 +1,58 @@
+{
+  "title": "Minas resting jars",
+  "source": "RestingJar.swift",
+  "steps": [
+    {
+      "label": "Describe one dated inspection",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the checks in order on the jar",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replace the collection with the new check appended",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array-3",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count intact seals without allocating a second list",
+      "api": "lazy.filter",
+      "regions": [
+        {
+          "name": "lazy-filter",
+          "role": "primary"
+        },
+        {
+          "name": "array-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

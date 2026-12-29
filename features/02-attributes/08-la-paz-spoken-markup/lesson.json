@@ -1,0 +1,68 @@
+{
+  "title": "La Paz spoken markup",
+  "source": "ShawlCounter.swift",
+  "steps": [
+    {
+      "label": "Keep Mariela’s spoken markup off the filed card",
+      "api": "@Attribute(.ephemeral)",
+      "regions": [
+        {
+          "name": "attribute-ephemeral",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the opening card both an asking price and an aside",
+      "api": "String",
+      "regions": [
+        {
+          "name": "string",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-ephemeral",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check a fresh context for the saved row",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "string",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the saved price and the missing aside together",
+      "api": "ModelContext",
+      "regions": [
+        {
+          "name": "modelcontext",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the independent transient flag",
+      "api": "Schema.Attribute.isTransient",
+      "regions": [
+        {
+          "name": "schema-attribute-istransient",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

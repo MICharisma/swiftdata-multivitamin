@@ -26,15 +26,21 @@ enum GaiaRegister {
     static var version: Schema.Version { Schema.Version(2, 1, 0) }
 
     static var schema: Schema {
+        // region: schema
+        // focus: version:
         Schema([LodgeEntry.self], version: version)
+        // endregion: schema
     }
 
     static func open() throws -> ModelContainer {
+        // region: modelcontainer
+        // focus: configurations
         try ModelContainer(
             for: schema,
             migrationPlan: nil,
             configurations: [ModelConfiguration("gaia-register", isStoredInMemoryOnly: true)]
         )
+        // endregion: modelcontainer
     }
 
     static func cases(ofVintage vintage: Int, in entries: [LodgeEntry]) -> Int {
@@ -50,9 +56,12 @@ struct LodgeEntryScreen: View {
 
     var body: some View {
         switch register {
+        // region: schema-version
+        // focus: container.schema.version
         case .success(let container):
             LodgeRegisterDesk(version: container.schema.version).modelContainer(container)
         case .failure(let error):
+        // endregion: schema-version
             Text(error.localizedDescription).foregroundStyle(.red)
         }
     }
@@ -61,7 +70,10 @@ struct LodgeEntryScreen: View {
 private struct LodgeRegisterDesk: View {
     let version: Schema.Version
     @Environment(\.modelContext) private var modelContext
+    // region: query
+    // focus: @Query
     @Query(sort: [SortDescriptor(\LodgeEntry.vintage, order: .reverse), SortDescriptor(\LodgeEntry.lotCode)])
+    // endregion: query
     private var entries: [LodgeEntry]
 
     var body: some View {

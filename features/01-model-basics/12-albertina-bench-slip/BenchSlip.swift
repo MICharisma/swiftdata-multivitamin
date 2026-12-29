@@ -48,10 +48,13 @@ private struct BenchSlipEditor: View {
                     LabeledContent("Conservator", value: slip.conservatorName)
                     LabeledContent("Impression", value: slip.impressionMark)
                     LabeledContent("Bench note", value: slip.benchNote)
+                    // region: modelcontext-haschanges
+                    // focus: modelContext.hasChanges
                     LabeledContent(
                         "Context",
                         value: modelContext.hasChanges ? "Registered, not yet saved" : "Registered"
                     )
+                    // endregion: modelcontext-haschanges
                 }
             } else {
                 Button("Register the impression") {
@@ -62,13 +65,19 @@ private struct BenchSlipEditor: View {
     }
 
     private func registerImpression() {
+        // region: benchslip
+        // focus: BenchSlip(
         let slip = BenchSlip(
             roomName: "Albertina study room",
             conservatorName: "Elif Berger",
             impressionMark: "AP 2/6",
             benchNote: "Foxing check clear along the deckle"
         )
+        // endregion: benchslip
+        // region: modelcontext-insert
+        // focus: self.slip = slip
         modelContext.insert(slip)
         self.slip = slip
+        // endregion: modelcontext-insert
     }
 }

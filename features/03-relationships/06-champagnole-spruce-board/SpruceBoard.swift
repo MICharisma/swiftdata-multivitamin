@@ -21,8 +21,11 @@ final class BoardWheel {
 final class SpruceBoard {
     var boardCode: String
     var millerName: String
+    // region: relationship-unique
+    // focus: .unique
     @Relationship(.unique, maximumModelCount: 1, inverse: \BoardWheel.board)
     var wheel: BoardWheel?
+    // endregion: relationship-unique
 
     init(boardCode: String, millerName: String) {
         self.boardCode = boardCode
@@ -64,7 +67,10 @@ private struct SpruceBoardEditor: View {
                 )
                 if !laidSecond {
                     Button("Lay SP-2 under the wheel") {
+                        // region: relationship-3
+                        // focus: second.wheel
                         second.wheel = wheel
+                        // endregion: relationship-3
                         laidSecond = true
                     }
                 }
@@ -83,7 +89,10 @@ private struct SpruceBoardEditor: View {
         modelContext.insert(wheel)
         modelContext.insert(first)
         modelContext.insert(second)
+        // region: relationship
+        // focus: first.wheel
         first.wheel = wheel
+        // endregion: relationship
         self.wheel = wheel
         self.first = first
         self.second = second
@@ -110,6 +119,8 @@ private struct BoardFields: View {
         }
 
         Section(first.boardCode) {
+            // region: optional-chaining
+            // focus: first.wheel?
             LabeledContent("Wheel", value: first.wheel?.code ?? "None")
         }
 
@@ -117,6 +128,7 @@ private struct BoardFields: View {
             Section(second.boardCode) {
                 LabeledContent("Wheel", value: second.wheel?.code ?? "None")
             }
+            // endregion: optional-chaining
         }
 
         Section {

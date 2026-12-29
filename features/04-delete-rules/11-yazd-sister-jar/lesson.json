@@ -1,0 +1,44 @@
+{
+  "title": "Yazd sister jar",
+  "source": "SisterJar.swift",
+  "steps": [
+    {
+      "label": "Link each jar to one shared lot",
+      "api": ".nullify",
+      "regions": [
+        {
+          "name": "nullify",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Strike only the cracked jar",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "nullify",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check J-2 and the litres on its shared lot",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Minas heart cut",
+  "source": "HeartCut.swift",
+  "steps": [
+    {
+      "label": "Model the measurements a heart cut must carry",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the associated values together as bytes",
+      "api": "JSONEncoder",
+      "regions": [
+        {
+          "name": "jsonencoder",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Decode the specific verdict type",
+      "api": "JSONDecoder",
+      "regions": [
+        {
+          "name": "jsondecoder",
+          "role": "primary"
+        },
+        {
+          "name": "jsonencoder",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Recover the litres and strength only for that verdict",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "jsondecoder",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

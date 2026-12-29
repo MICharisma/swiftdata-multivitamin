@@ -1,0 +1,58 @@
+{
+  "title": "Mexico City allocation",
+  "source": "DistributorAllocation.swift",
+  "steps": [
+    {
+      "label": "Expose an unknown stage as an optional value",
+      "api": "RawRepresentable",
+      "regions": [
+        {
+          "name": "rawrepresentable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Preserve an unfamiliar code until the desk chooses a replacement",
+      "api": "guard",
+      "regions": [
+        {
+          "name": "guard",
+          "role": "primary"
+        },
+        {
+          "name": "rawrepresentable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select packed cases on the stored string",
+      "api": "#Predicate",
+      "regions": [
+        {
+          "name": "predicate",
+          "role": "primary"
+        },
+        {
+          "name": "guard",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Limit the dispatch queue to five names",
+      "api": "fetchLimit",
+      "regions": [
+        {
+          "name": "fetchlimit",
+          "role": "primary"
+        },
+        {
+          "name": "predicate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

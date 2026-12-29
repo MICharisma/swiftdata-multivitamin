@@ -13,7 +13,10 @@ final class BedestenCard {
     var sellerName: String
     var priceLira: Int
     var openedOn: Date
+    // region: transient
+    // focus: @Transient
     @Transient var aside: String = ""
+    // endregion: transient
 
     init(pipeCode: String, sellerName: String, priceLira: Int, openedOn: Date, aside: String = "") {
         self.pipeCode = pipeCode
@@ -33,6 +36,7 @@ struct BedestenAsideScreen: View {
 
 private struct BedestenAsideEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var card: BedestenCard?
     @State private var filed: (priceLira: Int, aside: String)?
 
@@ -46,7 +50,9 @@ private struct BedestenAsideEditor: View {
                 "The filed price stays 4000 lira."
             ]
         ) {
-            if let card {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let card {
                 AsideFields(card: card)
                 if let filed {
                     Section("Filed card") {
@@ -55,8 +61,15 @@ private struct BedestenAsideEditor: View {
                     }
                 } else {
                     Button("Save and read the filed card") {
-                        try? modelContext.save()
-                        filed = (try? modelContext.freshFirst(BedestenCard.self)).map { (priceLira: $0.priceLira, aside: $0.aside) }
+                        do {
+                            // region: optional-map
+                            // focus: freshFirst
+                            try modelContext.save()
+                            filed = (try modelContext.freshFirst(BedestenCard.self)).map { (priceLira: $0.priceLira, aside: $0.aside) }
+                            // endregion: optional-map
+                        } catch {
+                            storageError = error.localizedDescription
+                        }
                     }
                 }
             } else {
@@ -68,8 +81,15 @@ private struct BedestenAsideEditor: View {
                         openedOn: GregorianDay.date(year: 2026, month: 4, day: 8, timeZoneIdentifier: "Europe/Istanbul")
                     )
                     modelContext.insert(card)
-                    try? modelContext.save()
-                    self.card = card
+                    // region: modelcontext-save
+                    // focus: modelContext.save
+                    do {
+                        try modelContext.save()
+                        self.card = card
+                    // endregion: modelcontext-save
+                    } catch {
+                        storageError = error.localizedDescription
+                    }
                 }
             }
         }
@@ -98,12 +118,15 @@ private struct AsideFields: View {
 
     // A hand-built binding, so each keystroke also reads hasChanges right after the write.
     private var aside: Binding<String> {
+        // region: binding
+        // focus: modelContext.hasChanges
         Binding(
             get: { card.aside },
             set: { newAside in
                 card.aside = newAside
                 contextChanged = modelContext.hasChanges
             }
+        // endregion: binding
         )
     }
 }

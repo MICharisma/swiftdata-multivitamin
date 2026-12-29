@@ -12,12 +12,15 @@ struct FlightPour: Codable, Equatable {
     var millilitres: Int
 }
 
+// region: keypath
+// focus: keyPath: measure
 struct PourRecipe: Codable, Equatable {
     var pours: [FlightPour]
 
     func total(_ measure: KeyPath<FlightPour, Int>) -> Int {
         pours.reduce(0) { $0 + $1[keyPath: measure] }
     }
+// endregion: keypath
 }
 
 @Model
@@ -30,12 +33,15 @@ final class FlightRecipe {
         self.recipe = recipe
     }
 
+    // region: value-semantics
+    // focus: recipe = revised
     func resizeFirstPour(to millilitres: Int) {
         guard !recipe.pours.isEmpty else { return }
         var revised = recipe
         revised.pours[0].millilitres = millilitres
         recipe = revised
     }
+    // endregion: value-semantics
 }
 
 struct FlightRecipeScreen: View {
@@ -68,15 +74,21 @@ private struct FlightRecipeDesk: View {
                 }
             }
             Button("Copy and resize Madrid's flight") {
+                // region: codable
+                // focus: recipe: oaxaca.recipe
                 let recipe = PourRecipe(pours: [FlightPour(lotCode: "SC-26", millilitres: 15), FlightPour(lotCode: "SC-25 reserve", millilitres: 10)])
                 let oaxaca = FlightRecipe(serviceName: "Sala del Tule, Oaxaca", recipe: recipe)
                 let madrid = FlightRecipe(serviceName: "Mesa del Agave, Madrid", recipe: oaxaca.recipe)
+                // endregion: codable
                 madrid.resizeFirstPour(to: 20)
                 modelContext.insert(oaxaca)
                 modelContext.insert(madrid)
                 do {
+                    // region: sortdescriptor
+                    // focus: SortDescriptor
                     try modelContext.save()
                     receipts = try modelContext.freshFetch(FetchDescriptor<FlightRecipe>(sortBy: [SortDescriptor(\FlightRecipe.serviceName)]))
+                    // endregion: sortdescriptor
                 } catch { failure = error.localizedDescription }
             }
             .disabled(!receipts.isEmpty)

@@ -1,0 +1,44 @@
+{
+  "title": "Qamsar blank card",
+  "source": "BlankCard.swift",
+  "steps": [
+    {
+      "label": "Mark even an empty list for cascade",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Void a card before its first tasting",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "cascade",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the card went away despite the empty list",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

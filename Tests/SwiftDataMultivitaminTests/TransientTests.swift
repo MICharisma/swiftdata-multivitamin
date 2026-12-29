@@ -178,6 +178,22 @@ struct TransientTests {
         #expect(filed.first?.aside == "")
     }
 
+    @Test func counterMatchesSavedIDsEvenWhenReadingCardsInReverse() throws {
+        let context = try MemoryStore.context(for: BedestenCard.self)
+        let morning = GregorianDay.date(year: 2026, month: 4, day: 10, timeZoneIdentifier: "Europe/Istanbul")
+        let cards = [4000, 4500].map { price in
+            BedestenCard(pipeCode: "EB-7", sellerName: "Aylin Şahin", priceLira: price,
+                         openedOn: morning, aside: "Quoted \(price)")
+        }
+        for card in cards { context.insert(card) }
+        try context.save()
+
+        let notes = try CounterReading.compare(Array(cards.reversed()), in: context)
+        #expect(notes.map(\.filedPrice) == [4500, 4000])
+        #expect(notes.map(\.liveAside) == ["Quoted 4500", "Quoted 4000"])
+        #expect(notes.allSatisfy { $0.sameObject && !$0.sameObjectAcrossContexts && $0.filedAside == "Empty" })
+    }
+
     @Test func eachLumpKeepsItsOwnNote() throws {
         let context = try MemoryStore.context(for: SepetciLump.self)
         let first = SepetciLump(

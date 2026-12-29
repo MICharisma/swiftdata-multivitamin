@@ -22,8 +22,11 @@ final class WallTally {
     var wallName: String
     var distillerName: String
     // The schema stores noAction. After the save the mark remains and its tally line is empty.
+    // region: noaction
+    // focus: .noAction
     @Relationship(deleteRule: .noAction, inverse: \ChalkMark.tally)
     var marks: [ChalkMark] = []
+    // endregion: noaction
 
     init(wallName: String, distillerName: String) {
         self.wallName = wallName
@@ -40,6 +43,7 @@ struct WallTallyScreen: View {
 
 private struct WallTallyEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var tally: WallTally?
     @State private var tallyCount = -1
     @State private var markLine = ""
@@ -54,7 +58,9 @@ private struct WallTallyEditor: View {
                 "Wiping the tally leaves the mark, and the mark's tally line is empty."
             ]
         ) {
-            if let tally {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let tally {
                 TallyFields(tally: tally, schema: modelContext.container.schema, tallyCount: tallyCount, markLine: markLine)
                 if tallyCount < 0 {
                     Button("Wipe the tally") {
@@ -75,18 +81,34 @@ private struct WallTallyEditor: View {
         modelContext.insert(tally)
         modelContext.insert(mark)
         tally.marks.append(mark)
-        try? modelContext.save()
-        self.tally = tally
+        do {
+            try modelContext.save()
+            self.tally = tally
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func wipe(_ tally: WallTally) {
+        // region: modelcontext-delete
+        // focus: delete(tally)
         modelContext.delete(tally)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let tallies = (try? filed.fetch(FetchDescriptor<WallTally>())) ?? []
-        let marks = (try? filed.fetch(FetchDescriptor<ChalkMark>())) ?? []
-        tallyCount = tallies.count
-        markLine = marks.first.map { "\($0.lotCode), tally \($0.tally?.wallName ?? "empty")" } ?? "No mark"
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: optional-map
+            // focus: marks.first.map
+            let filed = ModelContext(modelContext.container)
+            let tallies = try filed.fetch(FetchDescriptor<WallTally>())
+            let marks = try filed.fetch(FetchDescriptor<ChalkMark>())
+            tallyCount = tallies.count
+            markLine = marks.first.map { "\($0.lotCode), tally \($0.tally?.wallName ?? "empty")" } ?? "No mark"
+            // endregion: optional-map
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -97,14 +119,15 @@ private struct TallyFields: View {
     let markLine: String
 
     var body: some View {
-        Section(tally.wallName) {
-            LabeledContent("Distiller", value: tally.distillerName)
-            LabeledContent("Rule", value: ruleTitle)
-        }
         if tallyCount >= 0 {
             Section("Filed book") {
                 LabeledContent("Tallies", value: "\(tallyCount)")
                 Text(markLine)
+            }
+        } else {
+            Section(tally.wallName) {
+                LabeledContent("Distiller", value: tally.distillerName)
+                LabeledContent("Rule", value: ruleTitle)
             }
         }
         Section {

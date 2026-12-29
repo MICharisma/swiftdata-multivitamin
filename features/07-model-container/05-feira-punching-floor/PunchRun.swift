@@ -36,6 +36,8 @@ final class RejectSack {
     }
 }
 
+// region: resultbuilder
+// focus: @resultBuilder
 @resultBuilder
 enum StoreShelfBuilder {
     static func buildExpression(_ configuration: ModelConfiguration) -> [ModelConfiguration] {
@@ -44,6 +46,7 @@ enum StoreShelfBuilder {
 
     static func buildBlock(_ shelves: [ModelConfiguration]...) -> [ModelConfiguration] {
         shelves.flatMap { $0 }
+// endregion: resultbuilder
     }
 
     static func buildOptional(_ shelf: [ModelConfiguration]?) -> [ModelConfiguration] {
@@ -55,15 +58,21 @@ struct PunchingFloor {
     let runsURL = ScratchFolder.storeURL(named: "feira-punch-runs")
     let rejectsURL = ScratchFolder.storeURL(named: "feira-reject-sacks")
 
+    // region: modelconfiguration
+    // focus: "reject-sacks"
     @StoreShelfBuilder
     var shelves: [ModelConfiguration] {
         ModelConfiguration("punch-runs", schema: Schema([PunchRun.self]), url: runsURL)
         ModelConfiguration("reject-sacks", schema: Schema([RejectSack.self]), url: rejectsURL)
     }
+    // endregion: modelconfiguration
 
+    // region: modelcontainer
+    // focus: configurations: shelves
     func openFloor() throws -> ModelContainer {
         try ModelContainer(for: Schema([PunchRun.self, RejectSack.self]), configurations: shelves)
     }
+    // endregion: modelcontainer
 
     /// Opens one file on its own, the way the granulate line reads only the sacks.
     func openShelf<Model: PersistentModel>(_ url: URL, for type: Model.Type) throws -> ModelContainer {
@@ -102,13 +111,19 @@ struct PunchRunScreen: View {
 
     private func closeShift() {
         do {
+            // region: modelcontext-save
+            // focus: context.save
             let context = ModelContext(try floor.openFloor())
             context.insert(PunchRun(runCode: "RV-2603-A", operatorName: "Bruno Sá", stoppersPunched: 24_000, stopperSize: "45 × 24 mm"))
             context.insert(RejectSack(sackCode: "RJ-0309", kilos: 31.5, destination: "Granulate line"))
             try context.save()
+            // endregion: modelcontext-save
 
+            // region: modelcontext
+            // focus: openShelf
             let runs = try ModelContext(floor.openShelf(floor.runsURL, for: PunchRun.self)).fetch(FetchDescriptor<PunchRun>())
             let sacks = try ModelContext(floor.openShelf(floor.rejectsURL, for: RejectSack.self)).fetch(FetchDescriptor<RejectSack>())
+            // endregion: modelcontext
             readings = runs.map { "\(floor.runsURL.lastPathComponent): \($0.runCode), \($0.stoppersPunched) stoppers" }
                 + sacks.map { "\(floor.rejectsURL.lastPathComponent): \($0.sackCode), \($0.kilos) kg" }
         } catch {

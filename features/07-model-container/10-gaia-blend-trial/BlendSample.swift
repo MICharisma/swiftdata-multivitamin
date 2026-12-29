@@ -29,27 +29,39 @@ final class BlendTrialBook {
     private(set) var clearedWith = ""
 
     init() throws {
+        // region: modelcontainer
+        // focus: ModelContainer
         container = try ModelContainer(for: BlendSample.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        // endregion: modelcontainer
     }
 
     func pour(_ samples: [BlendSample]) throws {
         let context = container.mainContext
         samples.forEach(context.insert)
+        // region: modelcontext-save
+        // focus: context.save
         try context.save()
         try reread()
+        // endregion: modelcontext-save
     }
 
     func clearTrial() throws {
+        // region: modelcontext-delete-model
+        // focus: delete(model:
         try container.mainContext.delete(model: BlendSample.self)
         try container.mainContext.save()
         clearedWith = "delete(model:)"
         try reread()
+        // endregion: modelcontext-delete-model
     }
 
     private func reread() throws {
+        // region: modelcontext-fetch
+        // focus: .fetch(
         sampleCodes = try ModelContext(container)
             .fetch(FetchDescriptor<BlendSample>(sortBy: [SortDescriptor(\.sampleCode)]))
             .map(\.sampleCode)
+        // endregion: modelcontext-fetch
     }
 }
 

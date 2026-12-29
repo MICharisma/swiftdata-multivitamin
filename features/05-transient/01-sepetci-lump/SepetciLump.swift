@@ -13,7 +13,10 @@ final class SepetciLump {
     var cutterName: String
     var grams: Int
     var cutOn: Date
+    // region: transient
+    // focus: @Transient
     @Transient var seamNote: String = ""
+    // endregion: transient
 
     init(lumpCode: String, cutterName: String, grams: Int, cutOn: Date, seamNote: String = "") {
         self.lumpCode = lumpCode
@@ -33,6 +36,7 @@ struct SepetciLumpScreen: View {
 
 private struct SepetciLumpEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var lump: SepetciLump?
     @State private var filedCode = ""
 
@@ -46,7 +50,9 @@ private struct SepetciLumpEditor: View {
                 "The lump code is a column."
             ]
         ) {
-            if let lump {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let lump {
                 LumpFields(lump: lump, schema: modelContext.container.schema, filedCode: filedCode)
                 if filedCode.isEmpty {
                     Button("File the lump card") {
@@ -74,9 +80,16 @@ private struct SepetciLumpEditor: View {
     }
 
     private func file(_ lump: SepetciLump) {
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        filedCode = (try? filed.fetch(FetchDescriptor<SepetciLump>()))?.first?.lumpCode ?? "Missing"
+        do {
+            // region: modelcontext-fetch
+            // focus: filed.fetch
+            try modelContext.save()
+            let filed = ModelContext(modelContext.container)
+            filedCode = try filed.fetch(FetchDescriptor<SepetciLump>()).first?.lumpCode ?? "Missing"
+            // endregion: modelcontext-fetch
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -109,7 +122,10 @@ private struct LumpFields: View {
         StoredAttribute.propertyNames(on: "SepetciLump", in: schema).joined(separator: ", ")
     }
 
+    // region: schema
+    // focus: contains("seamNote")
     private var seamColumn: String {
         StoredAttribute.propertyNames(on: "SepetciLump", in: schema).contains("seamNote") ? "Column" : "Absent"
+    // endregion: schema
     }
 }

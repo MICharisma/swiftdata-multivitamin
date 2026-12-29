@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar cook and still",
+  "source": "CookAndStill.swift",
+  "steps": [
+    {
+      "label": "Let the copper still survive the cook",
+      "api": ".nullify",
+      "regions": [
+        {
+          "name": "nullify",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tie the slips to the cook’s lifetime",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade",
+          "role": "primary"
+        },
+        {
+          "name": "nullify",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Void just the parent of the two lists",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "cascade",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the slips and read the surviving still’s cook line",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -134,3 +134,13 @@ that the feature as a whole uses several of these:
 
 If every example in a feature opens with the same scaffold and reads the same
 way, rewrite some of them before adding more.
+
+## Highlighting a scenario
+
+Use the first quince commission as a reference. Put the ordered steps in
+`lesson.json` and the chapter’s public vocabulary in `feature.json`. Each step
+names a primary `// region:` in Swift. A `// focus:` line singles out an
+expression inside it. Link another region as setup when the expression
+uses a value from an earlier step. Keep the comments outside declarations
+and expressions they explain. Add a chapter to `multivitamin.json` once all
+thirteen scenarios run. Run `swift test` after placing the markers.

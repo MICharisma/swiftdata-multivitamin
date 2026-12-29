@@ -42,21 +42,30 @@ struct StackLine: Hashable, Sendable {
 struct SobralStackBook {
     @StackBookFile("sobral-stacks") var fileURL: URL
 
+    // region: modelconfiguration-url
+    // focus: url: fileURL
     func open() throws -> ModelContainer {
         try ModelContainer(for: CorkStack.self, configurations: ModelConfiguration(url: fileURL))
     }
+    // endregion: modelconfiguration-url
 
     func file(_ stack: CorkStack) throws {
+        // region: modelcontext-save
+        // focus: context.save
         let container = try open()
         let context = ModelContext(container)
         context.insert(stack)
         try context.save()
+        // endregion: modelcontext-save
     }
 
     func reopenedLines() throws -> [StackLine] {
+        // region: modelcontext-fetch
+        // focus: ModelContext(container).fetch
         let container = try open()
         let stacks = try ModelContext(container).fetch(FetchDescriptor<CorkStack>(sortBy: [SortDescriptor(\.stackCode)]))
         return stacks.map { StackLine(stackCode: $0.stackCode, plankCount: $0.plankCount, yardCorner: $0.yardCorner) }
+        // endregion: modelcontext-fetch
     }
 }
 

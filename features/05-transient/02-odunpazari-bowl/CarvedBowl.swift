@@ -12,7 +12,10 @@ final class CarvedBowl {
     var bowlName: String
     var carverName: String
     var carvedOn: Date
+    // region: transient
+    // focus: @Transient
     @Transient var openings: Int = 0
+    // endregion: transient
 
     init(bowlName: String, carverName: String, carvedOn: Date, openings: Int = 0) {
         self.bowlName = bowlName
@@ -31,6 +34,7 @@ struct CarvedBowlScreen: View {
 
 private struct CarvedBowlEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var bowl: CarvedBowl?
     @State private var liveOpenings: Int?
     @State private var filedOpenings: Int?
@@ -46,7 +50,9 @@ private struct CarvedBowlEditor: View {
                 "A new context reads 0, and the bowl name is filed."
             ]
         ) {
-            if let bowl {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let bowl {
                 BowlFields(
                     bowl: bowl,
                     liveOpenings: liveOpenings,
@@ -78,11 +84,23 @@ private struct CarvedBowlEditor: View {
     }
 
     private func file(_ bowl: CarvedBowl) {
-        try? modelContext.save()
-        liveOpenings = bowl.openings
-        let filed = try? modelContext.freshFirst(CarvedBowl.self)
-        filedOpenings = filed?.openings
-        filedName = filed?.bowlName ?? "Missing"
+        do {
+            // region: modelcontext-save
+            // focus: bowl.openings
+            try modelContext.save()
+            liveOpenings = bowl.openings
+            // endregion: modelcontext-save
+            // region: optional-binding
+            // focus: (filedOpenings,
+            guard let filed = try modelContext.freshFirst(CarvedBowl.self) else {
+                storageError = "The filed bowl is missing."
+                return
+            }
+            (filedOpenings, filedName) = (filed.openings, filed.bowlName)
+            // endregion: optional-binding
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 }
 

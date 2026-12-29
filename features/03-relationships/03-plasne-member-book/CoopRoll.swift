@@ -11,8 +11,11 @@ import SwiftUI
 final class CoopHand {
     var handName: String
     var farmName: String
+    // region: optional
+    // focus: membership
     var membership: CoopRoll?
     var visit: CoopRoll?
+    // endregion: optional
 
     init(handName: String, farmName: String) {
         self.handName = handName
@@ -23,11 +26,17 @@ final class CoopHand {
 @Model
 final class CoopRoll {
     var deskName: String
+    // region: relationship
+    // focus: .membership
     @Relationship(inverse: \CoopHand.membership)
     var members: [CoopHand] = []
+    // endregion: relationship
     // The guest-book hash is read on the reprint screen.
+    // region: relationship-3
+    // focus: .visit
     @Relationship(inverse: \CoopHand.visit, hashModifier: "guest-book-2026")
     var guests: [CoopHand] = []
+    // endregion: relationship-3
 
     init(deskName: String) {
         self.deskName = deskName
@@ -74,8 +83,11 @@ private struct CoopRollEditor: View {
         modelContext.insert(roll)
         modelContext.insert(member)
         modelContext.insert(guest)
+        // region: array-append
+        // focus: roll.guests
         roll.members.append(member)
         roll.guests.append(guest)
+        // endregion: array-append
         self.roll = roll
         self.member = member
         self.guest = guest

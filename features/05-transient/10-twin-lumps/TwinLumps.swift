@@ -16,6 +16,7 @@ struct TwinLumpScreen: View {
 
 private struct TwinLumpEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var liveLines = ""
     @State private var filedLines = ""
 
@@ -29,7 +30,9 @@ private struct TwinLumpEditor: View {
                 "A new context defaults both notes. Both lump codes are filed."
             ]
         ) {
-            if liveLines.isEmpty {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if liveLines.isEmpty {
                 Button("File both lump cards") {
                     fileBoth()
                 }
@@ -54,23 +57,35 @@ private struct TwinLumpEditor: View {
             cutOn: GregorianDay.date(year: 2026, month: 4, day: 11, timeZoneIdentifier: "Europe/Istanbul"),
             seamNote: "Clear at the foot"
         )
+        // region: modelcontext-insert
+        // focus: insert(spare)
         modelContext.insert(first)
         modelContext.insert(spare)
-        try? modelContext.save()
-        let open = (try? modelContext.fetch(FetchDescriptor<SepetciLump>())) ?? []
-        liveLines = line(open)
-        let filed = (try? ModelContext(modelContext.container).fetch(FetchDescriptor<SepetciLump>())) ?? []
-        filedLines = line(filed)
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-insert
+            // region: fetchdescriptor
+            // focus: FetchDescriptor
+            let lumps = FetchDescriptor<SepetciLump>()
+            liveLines = line(try modelContext.fetch(lumps))
+            filedLines = line(try modelContext.freshFetch(lumps))
+            // endregion: fetchdescriptor
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 
     private func line(_ lumps: [SepetciLump]) -> String {
         lumps
+            // region: sorted
+            // focus: .sorted
             .sorted { $0.lumpCode < $1.lumpCode }
             .map { lump in
                 let note = lump.seamNote.isEmpty ? "empty note" : lump.seamNote
                 return "\(lump.lumpCode), \(note)"
             }
             .joined(separator: "\n")
+            // endregion: sorted
     }
 }
 

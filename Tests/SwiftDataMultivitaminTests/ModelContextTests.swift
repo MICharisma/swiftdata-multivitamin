@@ -170,6 +170,19 @@ struct ModelContextTests {
         #expect(lookups.filedAfterVoid == 0)
     }
 
+    @Test func clerkRejectsMixedUpCardsBeforeDeletingAnything() async throws {
+        let context = try MemoryStore.context(for: ArganFolder.types)
+        let cards = try ArganFolder.hang(in: context)
+        let clerk = FolderClerk(modelContainer: context.container)
+        for invalid in [Array(cards.dropLast()), Array(cards.reversed())] {
+            await #expect(throws: CocoaError(.fileReadCorruptFile)) {
+                try await clerk.closeMorning(invalid)
+            }
+        }
+        #expect(try context.freshCount(PanBatch.self) == 1)
+        #expect(try context.freshCount(OilHandover.self) == 0)
+    }
+
     @Test func actorSaveLeavesOnlyFiledCards() async throws {
         let context = try MemoryStore.context(for: ArganFolder.types)
         let sourceIDs = try ArganFolder.hang(in: context)

@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar terrace book",
+  "source": "HarvestBook.swift",
+  "steps": [
+    {
+      "label": "Declare the ticket inverse without choosing a rule",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the rule the schema supplied",
+      "api": "Schema.Relationship.deleteRule",
+      "regions": [
+        {
+          "name": "schema-relationship-deleterule",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove Leila’s duplicate book and save",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "schema-relationship-deleterule",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Watch the surviving tickets independently of the books",
+      "api": "@Query",
+      "regions": [
+        {
+          "name": "query",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

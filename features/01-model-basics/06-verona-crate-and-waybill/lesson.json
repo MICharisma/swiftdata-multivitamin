@@ -1,0 +1,58 @@
+{
+  "title": "Verona crate and waybill",
+  "source": "VeronaDeparture.swift",
+  "steps": [
+    {
+      "label": "Give the crate its own handling instructions",
+      "api": "@Model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the carrier a separate waybill",
+      "api": "@Model",
+      "regions": [
+        {
+          "name": "model-2",
+          "role": "primary"
+        },
+        {
+          "name": "model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open one store for both unlinked types",
+      "api": "inMemoryStore",
+      "regions": [
+        {
+          "name": "inmemorystore",
+          "role": "primary"
+        },
+        {
+          "name": "model-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File two independent records for the departure",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "inmemorystore",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

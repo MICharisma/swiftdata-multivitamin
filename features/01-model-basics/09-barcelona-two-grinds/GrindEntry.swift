@@ -55,20 +55,29 @@ private struct GrindEntryEditor: View {
     }
 
     private func logGrinds() {
+        // region: grindentry
+        // focus: GrindEntry(
         let first = GrindEntry(
             batchCode: "BP-19-A",
             pigmentName: "bone black",
             grindPasses: 4,
             millerName: "Joana Puig"
         )
+        // endregion: grindentry
+        // region: grindentry-2
+        // focus: GrindEntry(
         let second = GrindEntry(
             batchCode: "BP-19-B",
             pigmentName: "bone black with burnt sienna",
             grindPasses: 2,
             millerName: "Joana Puig"
         )
+        // endregion: grindentry-2
+        // region: modelcontext-insert
+        // focus: insert(second)
         modelContext.insert(first)
         modelContext.insert(second)
+        // endregion: modelcontext-insert
         self.first = first
         self.second = second
     }
@@ -87,9 +96,12 @@ private struct GrindFields: View {
 
         Section(second.batchCode) {
             LabeledContent("Pigment", value: second.pigmentName)
+            // region: bindable
+            // focus: $second.grindPasses
             Stepper(value: $second.grindPasses, in: 1...12) {
                 Text("Passes: \(second.grindPasses)")
             }
+            // endregion: bindable
             LabeledContent("Miller", value: second.millerName)
         }
 

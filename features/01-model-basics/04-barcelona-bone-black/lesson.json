@@ -1,0 +1,44 @@
+{
+  "title": "Barcelona bone black",
+  "source": "BoneBlackBatch.swift",
+  "steps": [
+    {
+      "label": "Keep one house recipe for the Barcelona mill",
+      "api": "static let",
+      "regions": [
+        {
+          "name": "static-let",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Make the four passes a default the miller may override",
+      "api": "init",
+      "regions": [
+        {
+          "name": "init",
+          "role": "primary"
+        },
+        {
+          "name": "static-let",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bring this same batch back to the house recipe",
+      "api": "Self",
+      "regions": [
+        {
+          "name": "self",
+          "role": "primary"
+        },
+        {
+          "name": "init",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

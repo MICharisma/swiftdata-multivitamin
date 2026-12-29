@@ -11,7 +11,10 @@ import SwiftUI
 final class DyeFormula {
     var dyeName: String
     var dyerName: String
+    // region: attribute-allowscloudencryption
+    // focus: @Attribute(.allowsCloudEncryption)
     @Attribute(.allowsCloudEncryption) var recipe: String
+    // endregion: attribute-allowscloudencryption
     var dyedOn: Date
 
     init(dyeName: String, dyerName: String, recipe: String, dyedOn: Date) {
@@ -69,16 +72,23 @@ private struct FormulaFields: View {
     let formula: DyeFormula
     let schema: Schema
 
-    private var marked: Bool {
-        StoredAttribute.named("recipe", on: "DyeFormula", in: schema)?.options.contains(.allowsCloudEncryption) == true
+    // region: guard
+    // focus: guard let recipe
+    private var syncNote: String {
+        guard let recipe = StoredAttribute.named("recipe", on: "DyeFormula", in: schema) else { return "Recipe field missing" }
+        return recipe.options.contains(.allowsCloudEncryption) ? "Marked for a synced copy" : "Unmarked"
     }
+    // endregion: guard
 
     var body: some View {
         Section("Taller Choque") {
             LabeledContent("Dyer", value: formula.dyerName)
             LabeledContent("Bath", value: formula.dyeName)
+            // region: labeledcontent
+            // focus: syncNote
             LabeledContent("Recipe", value: formula.recipe)
-            LabeledContent("Encryption", value: marked ? "Marked for a synced copy" : "Unmarked")
+            LabeledContent("Encryption", value: syncNote)
+            // endregion: labeledcontent
         }
 
         Section {

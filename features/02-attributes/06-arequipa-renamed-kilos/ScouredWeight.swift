@@ -11,7 +11,10 @@ import SwiftUI
 final class ScouredWeight {
     var lotCode: String
     var millerName: String
+    // region: attribute-originalname
+    // focus: originalName:
     @Attribute(originalName: "fleeceKilos") var scouredKilos: Double
+    // endregion: attribute-originalname
     var weighedOn: Date
 
     init(lotCode: String, millerName: String, scouredKilos: Double, weighedOn: Date) {
@@ -70,16 +73,22 @@ private struct WeightFields: View {
     let schema: Schema
 
     private var scoured: Schema.Attribute? {
+        // region: storedattribute-named
+        // focus: "lotCode"
         StoredAttribute.named("scouredKilos", on: "ScouredWeight", in: schema)
     }
 
     private var lot: Schema.Attribute? {
         StoredAttribute.named("lotCode", on: "ScouredWeight", in: schema)
+        // endregion: storedattribute-named
     }
 
     private var previousLotColumn: String {
+        // region: schema-attribute-originalname
+        // focus: lot?.originalName
         let previous = lot?.originalName ?? ""
         return previous.isEmpty ? "Empty" : previous
+        // endregion: schema-attribute-originalname
     }
 
     var body: some View {
@@ -87,7 +96,10 @@ private struct WeightFields: View {
             LabeledContent("Miller", value: weight.millerName)
             LabeledContent("Lot", value: weight.lotCode)
             LabeledContent("Scoured kilos", value: weight.scouredKilos.formatted(.number.precision(.fractionLength(1))))
+            // region: schema-attribute-originalname-4
+            // focus: scoured?.originalName
             LabeledContent("Previous column", value: scoured?.originalName ?? "")
+            // endregion: schema-attribute-originalname-4
             LabeledContent("Lot's previous column", value: previousLotColumn)
         }
     }

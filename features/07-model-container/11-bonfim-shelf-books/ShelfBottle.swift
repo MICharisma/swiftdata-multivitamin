@@ -23,11 +23,16 @@ final class ShelfBottle {
     }
 }
 
+// region: enum
+// focus: enum ShelfBook
 enum ShelfBook: Hashable {
     case counterScratch
     case shopFile(URL)
     case lodgeCopy(URL)
 
+// endregion: enum
+    // region: switch
+    // focus: case .lodgeCopy
     var configuration: ModelConfiguration {
         let schema = Schema([ShelfBottle.self])
         return switch self {
@@ -38,6 +43,7 @@ enum ShelfBook: Hashable {
         case .lodgeCopy(let url):
             ModelConfiguration("sarmento-price-list", schema: schema, url: url, allowsSave: false)
         }
+    // endregion: switch
     }
 
     var title: String {
@@ -93,16 +99,26 @@ struct ShelfBottleScreen: View {
     }
 
     private func open(_ book: ShelfBook) {
-        if case .lodgeCopy(let url) = book, !FileManager.default.fileExists(atPath: url.path) {
-            seedPriceList(at: url)
+        do {
+            // region: if-case
+            // focus: if case
+            if case .lodgeCopy(let url) = book, !FileManager.default.fileExists(atPath: url.path) {
+                try seedPriceList(at: url)
+            }
+            openedLines[book] = BonfimShop.describe(try book.open())
+            // endregion: if-case
+        } catch {
+            openedLines[book] = "Could not open \(book.title) · \(error.localizedDescription)"
         }
-        openedLines[book] = (try? book.open()).map(BonfimShop.describe) ?? "Did not open"
     }
 
-    private func seedPriceList(at url: URL) {
-        guard let lodge = try? ModelContainer(for: ShelfBottle.self, configurations: ModelConfiguration(url: url)) else { return }
+    private func seedPriceList(at url: URL) throws {
+        // region: modelconfiguration
+        // focus: url: url
+        let lodge = try ModelContainer(for: ShelfBottle.self, configurations: ModelConfiguration(url: url))
         let context = ModelContext(lodge)
         context.insert(ShelfBottle(bottleName: "Vale Escuro Vintage", vintage: 2022, priceEuros: 52, shelf: "Trade price"))
-        try? context.save()
+        try context.save()
+        // endregion: modelconfiguration
     }
 }

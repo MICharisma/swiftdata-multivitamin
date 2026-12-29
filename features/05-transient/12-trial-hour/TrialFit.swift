@@ -32,7 +32,10 @@ final class TrialFit {
     var wood: String
     var fitterName: String
     var fittedOn: Date
+    // region: transient
+    // focus: triedAt
     @Transient var triedAt: Date = BenchClock.date(year: 2026, month: 4, day: 13, hour: 8)
+    // endregion: transient
 
     init(wood: String, fitterName: String, fittedOn: Date, triedAt: Date = BenchClock.date(year: 2026, month: 4, day: 13, hour: 8)) {
         self.wood = wood
@@ -46,10 +49,13 @@ extension TrialFit {
     static let benchOpens = BenchClock.date(year: 2026, month: 4, day: 13, hour: 8)
 
     /// Computed, so the schema never sees it. It is only as good as the transient it reads.
+    // region: hoursafteropening
+    // focus: hoursAfterOpening
     var hoursAfterOpening: Int {
         Calendar(identifier: .gregorian).dateComponents([.hour], from: Self.benchOpens, to: triedAt).hour ?? 0
     }
 }
+    // endregion: hoursafteropening
 
 struct TrialFitScreen: View {
     var body: some View {
@@ -60,6 +66,7 @@ struct TrialFitScreen: View {
 
 private struct TrialFitEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var stem: TrialFit?
     @State private var trialHour = BenchClock.date(year: 2026, month: 4, day: 13, hour: 16)
     @State private var filedCard: (wood: String, hour: Date, hoursAfterOpening: Int)?
@@ -74,6 +81,7 @@ private struct TrialFitEditor: View {
                 "The stem wood is filed. A computed property built on the transient resets with it."
             ]
         ) {
+            if let storageError { Text(storageError).foregroundStyle(.red) }
             Section("Cherry") {
                 DatePicker("Tried at", selection: $trialHour, displayedComponents: .hourAndMinute)
                     .environment(\.timeZone, TimeZone(identifier: "Europe/Istanbul") ?? .current)
@@ -114,9 +122,16 @@ private struct TrialFitEditor: View {
     }
 
     private func file(_ stem: TrialFit) {
-        try? modelContext.save()
-        if let filed = try? modelContext.freshFirst(TrialFit.self) {
-            filedCard = (filed.wood, filed.triedAt, filed.hoursAfterOpening)
+        do {
+            // region: freshfirst
+            // focus: filed.hoursAfterOpening
+            try modelContext.save()
+            if let filed = try modelContext.freshFirst(TrialFit.self) {
+                filedCard = (filed.wood, filed.triedAt, filed.hoursAfterOpening)
+            }
+            // endregion: freshfirst
+        } catch {
+            storageError = error.localizedDescription
         }
     }
 }

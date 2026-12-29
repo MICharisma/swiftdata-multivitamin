@@ -1,0 +1,44 @@
+{
+  "title": "Plateau roll",
+  "source": "PlateauRoll.swift",
+  "steps": [
+    {
+      "label": "Add both farms’ deliveries to the plateau roll",
+      "api": "Array.append",
+      "regions": [
+        {
+          "name": "array-append",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare a maximum of zero with the two actual notes",
+      "api": "Schema.Relationship.maximumModelCount",
+      "regions": [
+        {
+          "name": "schema-relationship-maximummodelcount",
+          "role": "primary"
+        },
+        {
+          "name": "array-append",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read each note’s inverse dairy by its own identity",
+      "api": "ForEach",
+      "regions": [
+        {
+          "name": "foreach",
+          "role": "primary"
+        },
+        {
+          "name": "schema-relationship-maximummodelcount",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

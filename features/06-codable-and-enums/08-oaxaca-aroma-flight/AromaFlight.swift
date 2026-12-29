@@ -7,26 +7,39 @@
 import SwiftData
 import SwiftUI
 
+// region: caseiterable
+// focus: CaseIterable
 enum FlightAroma: String, Codable, CaseIterable {
     case roastedAgave = "Roasted agave"
     case citrusPeel = "Citrus peel"
     case wetClay = "Wet clay"
     case cacao = "Cacao"
+// endregion: caseiterable
 }
 
 @Model
 final class AromaFlight {
     var roomName: String
+    // region: array
+    // focus: [FlightAroma]
     var aromas: [FlightAroma]
+    // endregion: array
 
     init(roomName: String, aromas: [FlightAroma] = []) {
         self.roomName = roomName
         self.aromas = aromas
     }
 
+    // region: array-filter
+    // focus: aromas.filter
     func toggle(_ aroma: FlightAroma) {
-        aromas = aromas.contains(aroma) ? aromas.filter { $0 != aroma } : aromas + [aroma]
+        if aromas.contains(aroma) {
+            aromas = aromas.filter { $0 != aroma }
+        } else {
+            aromas = aromas + [aroma]
+        }
     }
+    // endregion: array-filter
 }
 
 struct AromaFlightScreen: View {
@@ -72,6 +85,8 @@ private struct AromaFlightEditor: View {
             if let flight {
                 VStack {
                     Text(flight.roomName).font(.headline)
+                    // region: binding
+                    // focus: flight.toggle(aroma)
                     ForEach(FlightAroma.allCases, id: \.self) { aroma in
                         Toggle(aroma.rawValue, isOn: Binding(
                             get: { flight.aromas.contains(aroma) },
@@ -79,6 +94,7 @@ private struct AromaFlightEditor: View {
                                 if selected != flight.aromas.contains(aroma) { flight.toggle(aroma) }
                             }
                         ))
+                    // endregion: binding
                     }
                     Button("Return to Elena's flight") { choosingAromas = false }
                 }

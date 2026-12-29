@@ -30,13 +30,19 @@ struct ScorchedReading: Equatable {
 
 extension ModelContext {
     func discardUnsaved(_ batch: PanBatch) throws -> ScorchedReading {
+        // region: modelcontext-rollback
+        // focus: rollback()
         rollback()
+        // endregion: modelcontext-rollback
+        // region: modelcontext-fetchcount
+        // focus: fetchCount
         return ScorchedReading(
             contextCount: try fetchCount(FetchDescriptor<PanBatch>()),
             stillAttached: batch.modelContext != nil,
             hasChanges: hasChanges,
             kilosOnTheCard: batch.kernelKilos
         )
+        // endregion: modelcontext-fetchcount
     }
 }
 
@@ -50,6 +56,7 @@ private struct ScorchedPanDesk: View {
     @Environment(\.modelContext) private var modelContext
     @State private var pendingBatch: PanBatch?
     @State private var reading: ScorchedReading?
+    @State private var failure: String?
 
     var body: some View {
         ScenarioChrome(
@@ -61,6 +68,7 @@ private struct ScorchedPanDesk: View {
                 "The object keeps the values it had. modelContext on that object becomes nil."
             ]
         ) {
+            if let failure { Text(failure).foregroundStyle(.red) }
             if let reading {
                 Section("After rollback") {
                     LabeledContent("Batches in the context", value: "\(reading.contextCount)")
@@ -72,14 +80,18 @@ private struct ScorchedPanDesk: View {
                 Section("Unsaved") {
                     LabeledContent(pendingBatch.batchCode, value: "\(pendingBatch.kernelKilos.formatted()) kg")
                     Button("Throw out the scorched batch", role: .destructive) {
-                        reading = try? modelContext.discardUnsaved(pendingBatch)
+                        do { reading = try modelContext.discardUnsaved(pendingBatch) }
+                        catch { failure = error.localizedDescription }
                     }
                 }
             } else {
                 Button("Start the second pan") {
+                    // region: modelcontext-insert
+                    // focus: modelContext.insert
                     let batch = PanBatch(batchCode: "TF-0416-R", kernelKilos: 6, outcome: "Scorched")
                     modelContext.insert(batch)
                     pendingBatch = batch
+                    // endregion: modelcontext-insert
                 }
             }
         }

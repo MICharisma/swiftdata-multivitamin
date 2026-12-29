@@ -9,7 +9,10 @@ import SwiftUI
 
 @Model
 final class SeasonReprint {
+    // region: attribute-hashmodifier
+    // focus: hashModifier:
     @Attribute(hashModifier: "mill-ledger-2026") var seasonName: String
+    // endregion: attribute-hashmodifier
     var deskNote: String
     var millName: String
     var reprintedOn: Date
@@ -70,19 +73,25 @@ private struct ReprintFields: View {
     let schema: Schema
 
     private var season: Schema.Attribute? {
+        // region: storedattribute-named
+        // focus: "deskNote"
         StoredAttribute.named("seasonName", on: "SeasonReprint", in: schema)
     }
 
     private var desk: Schema.Attribute? {
         StoredAttribute.named("deskNote", on: "SeasonReprint", in: schema)
+        // endregion: storedattribute-named
     }
 
     var body: some View {
         Section(reprint.millName) {
             LabeledContent("Season", value: reprint.seasonName)
             LabeledContent("Desk note", value: reprint.deskNote)
+            // region: schema-attribute-hashmodifier
+            // focus: season?.hashModifier
             LabeledContent("Season hash", value: season?.hashModifier ?? "None")
             LabeledContent("Desk-note hash", value: desk?.hashModifier ?? "None")
+            // endregion: schema-attribute-hashmodifier
         }
     }
 }

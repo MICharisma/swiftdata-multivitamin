@@ -23,8 +23,11 @@ final class FilledJar {
 final class DistillLot {
     var lotCode: String
     var distillerName: String
+    // region: nullify
+    // focus: .nullify
     @Relationship(deleteRule: .nullify, inverse: \FilledJar.lot)
     var jars: [FilledJar] = []
+    // endregion: nullify
 
     init(lotCode: String, distillerName: String) {
         self.lotCode = lotCode
@@ -41,6 +44,7 @@ struct FilledJarScreen: View {
 
 private struct FilledJarEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var lot: DistillLot?
     @State private var jarLine = ""
     @State private var lotCount = -1
@@ -55,7 +59,9 @@ private struct FilledJarEditor: View {
                 "The jar's litres are still on the card after a new context reads it."
             ]
         ) {
-            if let lot {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let lot {
                 JarFields(lot: lot, schema: modelContext.container.schema, jarLine: jarLine, lotCount: lotCount)
                 if lotCount < 0 {
                     Button("Withdraw the lot card") {
@@ -76,18 +82,37 @@ private struct FilledJarEditor: View {
         modelContext.insert(lot)
         modelContext.insert(jar)
         lot.jars.append(jar)
-        try? modelContext.save()
-        self.lot = lot
+        do {
+            try modelContext.save()
+            self.lot = lot
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func withdraw(_ lot: DistillLot) {
+        // region: modelcontext-delete
+        // focus: delete(lot)
         modelContext.delete(lot)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let jars = (try? filed.fetch(FetchDescriptor<FilledJar>())) ?? []
-        let lots = (try? filed.fetch(FetchDescriptor<DistillLot>())) ?? []
-        jarLine = jars.first.map { "\($0.jarCode), \($0.litres) litres, lot \($0.lot?.lotCode ?? "empty")" } ?? "No jar"
-        lotCount = lots.count
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: modelcontext-fetchcount
+            // focus: fetchCount
+            let filed = ModelContext(modelContext.container)
+            let jars = try filed.fetch(FetchDescriptor<FilledJar>())
+            let remainingLots = try filed.fetchCount(FetchDescriptor<DistillLot>())
+            // endregion: modelcontext-fetchcount
+            // region: optional-map
+            // focus: jars.first.map
+            jarLine = jars.first.map { "\($0.jarCode), \($0.litres) litres, lot \($0.lot?.lotCode ?? "empty")" } ?? "No jar"
+            // endregion: optional-map
+            lotCount = remainingLots
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -98,14 +123,15 @@ private struct JarFields: View {
     let lotCount: Int
 
     var body: some View {
-        Section(lot.lotCode) {
-            LabeledContent("Distiller", value: lot.distillerName)
-            LabeledContent("Rule", value: ruleTitle)
-        }
         if lotCount >= 0 {
             Section("Filed book") {
                 LabeledContent("Lots", value: "\(lotCount)")
                 Text(jarLine)
+            }
+        } else {
+            Section(lot.lotCode) {
+                LabeledContent("Distiller", value: lot.distillerName)
+                LabeledContent("Rule", value: ruleTitle)
             }
         }
         Section {

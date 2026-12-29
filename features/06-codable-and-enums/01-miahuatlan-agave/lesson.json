@@ -1,0 +1,58 @@
+{
+  "title": "Miahuatlán agave",
+  "source": "AgaveHarvest.swift",
+  "steps": [
+    {
+      "label": "Enumerate the three harvest varieties",
+      "api": "CaseIterable",
+      "regions": [
+        {
+          "name": "caseiterable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Store a variety directly on the harvest",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        },
+        {
+          "name": "caseiterable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Use the tags as typed selections and the raw strings as labels",
+      "api": "Picker",
+      "regions": [
+        {
+          "name": "picker",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the variety back from the saved lot",
+      "api": "freshFirst",
+      "regions": [
+        {
+          "name": "freshfirst",
+          "role": "primary"
+        },
+        {
+          "name": "picker",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

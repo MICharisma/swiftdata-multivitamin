@@ -1,0 +1,44 @@
+{
+  "title": "Sobral stack book",
+  "source": "CorkStack.swift",
+  "steps": [
+    {
+      "label": "Choose the stack book’s file",
+      "api": "ModelConfiguration(url:)",
+      "regions": [
+        {
+          "name": "modelconfiguration-url",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "File the Sobral stack before closing the book",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration-url",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reopen the same URL and read the stack through another container",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,8 @@ private struct AgedCaveEditor: View {
     @State private var young: AgingCave?
     @State private var aged: AgingCave?
     @State private var wheel: CaveWheel?
-    @State private var identity = ""
+    @State private var identity: PersistentIdentifier?
+    @State private var filingError: String?
     @State private var moved = false
 
     var body: some View {
@@ -32,11 +33,15 @@ private struct AgedCaveEditor: View {
                 "The wheel keeps its identity."
             ]
         ) {
-            if let young, let aged, let wheel {
+            if let filingError { Text(filingError).foregroundStyle(.red) }
+            if let young, let aged, let wheel, let identity {
                 MoveFields(young: young, aged: aged, wheel: wheel, identity: identity, moved: moved)
                 if !moved {
                     Button("Move PL-19 to the aged cave") {
+                        // region: relationship
+                        // focus: wheel.cave
                         wheel.cave = aged
+                        // endregion: relationship
                         moved = true
                     }
                 }
@@ -55,9 +60,22 @@ private struct AgedCaveEditor: View {
         modelContext.insert(young)
         modelContext.insert(aged)
         modelContext.insert(wheel)
+        // region: modelcontext-save
+        // focus: young.wheels.append
         young.wheels.append(wheel)
-        try? modelContext.save()
-        identity = String(describing: wheel.persistentModelID)
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-save
+            filingError = nil
+        } catch {
+            modelContext.rollback()
+            filingError = error.localizedDescription
+            return
+        }
+        // region: persistentmodelid
+        // focus: persistentModelID
+        identity = wheel.persistentModelID
+        // endregion: persistentmodelid
         self.young = young
         self.aged = aged
         self.wheel = wheel
@@ -68,11 +86,14 @@ private struct MoveFields: View {
     let young: AgingCave
     let aged: AgingCave
     let wheel: CaveWheel
-    let identity: String
+    let identity: PersistentIdentifier
     let moved: Bool
 
     private var sameWheel: Bool {
-        String(describing: wheel.persistentModelID) == identity
+        // region: persistentidentifier
+        // focus: persistentModelID == identity
+        wheel.persistentModelID == identity
+        // endregion: persistentidentifier
     }
 
     var body: some View {
@@ -82,13 +103,16 @@ private struct MoveFields: View {
         }
 
         Section(young.caveName) {
-            Text(young.wheels.map(\.code).joined(separator: ", ").isEmpty ? "Empty" : young.wheels.map(\.code).joined(separator: ", "))
+            // region: array-isempty
+            // focus: young.wheels.isEmpty
+            Text(young.wheels.isEmpty ? "Empty" : young.wheels.map(\.code).joined(separator: ", "))
         }
 
         if moved {
             Section(aged.caveName) {
                 Text(aged.wheels.map(\.code).joined(separator: ", "))
             }
+            // endregion: array-isempty
         }
 
         Section {

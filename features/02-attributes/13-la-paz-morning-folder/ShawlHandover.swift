@@ -19,7 +19,10 @@ enum ShawlFolder {
 struct ShawlHandoverScreen: View {
     var body: some View {
         ShawlHandoverEditor()
+            // region: inmemorystore
+            // focus: ShawlFolder.types
             .inMemoryStore(for: ShawlFolder.types)
+            // endregion: inmemorystore
     }
 }
 
@@ -86,22 +89,31 @@ private struct FolderFields: View {
     let schema: Schema
 
     var body: some View {
+        // region: schema-attribute-originalname
+        // focus: originalName
         Section("License") {
             Text(mark("earMark", on: "ShearingLicense", option: .unique) ? "LQ-184 is a unique ear mark." : "Ear mark unmarked.")
         }
         Section("Scoured weight") {
             let previous = StoredAttribute.named("scouredKilos", on: "ScouredWeight", in: schema)?.originalName ?? ""
             Text("Scoured kilos, previously \(previous).")
+        // endregion: schema-attribute-originalname
         }
+        // region: attribute-ephemeral
+        // focus: .ephemeral
         Section("Dye") {
             Text(mark("recipe", on: "DyeFormula", option: .allowsCloudEncryption) ? "The Sucre recipe is marked for encryption on a synced copy." : "Recipe unmarked.")
         }
         Section("Counter") {
             Text(mark("spokenMarkup", on: "ShawlCounter", option: .ephemeral) ? "The spoken markup is ephemeral. The asking price is 920 bolivianos." : "Markup unmarked.")
+        // endregion: attribute-ephemeral
         }
     }
 
+    // region: schema-attribute-option
+    // focus: Schema.Attribute.Option
     private func mark(_ name: String, on typeName: String, option: Schema.Attribute.Option) -> Bool {
         StoredAttribute.named(name, on: typeName, in: schema)?.options.contains(option) == true
     }
+    // endregion: schema-attribute-option
 }

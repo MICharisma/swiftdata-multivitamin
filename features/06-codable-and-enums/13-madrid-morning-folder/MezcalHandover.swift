@@ -17,16 +17,24 @@ enum MezcalFolder {
         let harvest = AgaveHarvest(lotCode: "SC-26", growerName: "Inés Santiago")
         let jar = RestingJar(jarCode: "SC-26-A", checks: [RestingCheck(day: 19, sealIntact: true, note: "Clay aroma softened")])
         let allocation = DistributorAllocation(distributorName: "Mesa del Agave, Madrid", stageCode: "dispatched", cases: 6)
+        // region: modelcontext-insert
+        // focus: insert(allocation)
         context.insert(harvest)
         context.insert(jar)
         context.insert(allocation)
         try context.save()
+        // endregion: modelcontext-insert
+        // region: guard
+        // focus: freshFirst
         guard let filedHarvest = try context.freshFirst(AgaveHarvest.self),
               let filedJar = try context.freshFirst(RestingJar.self),
               let filedAllocation = try context.freshFirst(DistributorAllocation.self),
               let stage = filedAllocation.stage else {
             throw CocoaError(.fileReadCorruptFile)
         }
+        // endregion: guard
+        // region: map
+        // focus: checks.map
         let manifest = MezcalManifest(
             lotCode: filedHarvest.lotCode,
             agaveName: filedHarvest.agave.rawValue,
@@ -35,12 +43,16 @@ enum MezcalFolder {
             stageName: stage.rawValue,
             cases: filedAllocation.cases
         )
+        // endregion: map
+        // region: modelcontext-save
+        // focus: save()
         context.insert(MezcalHandover(manifest: manifest))
         try context.save()
         guard let handover = try context.freshFirst(MezcalHandover.self) else {
             throw CocoaError(.fileReadNoSuchFile)
         }
         return handover.manifest
+        // endregion: modelcontext-save
     }
 }
 

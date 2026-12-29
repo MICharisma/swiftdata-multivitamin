@@ -1,0 +1,44 @@
+{
+  "title": "Lucanas ear mark",
+  "source": "ShearingLicense.swift",
+  "steps": [
+    {
+      "label": "Make the Lucanas ear mark unique",
+      "api": "@Attribute(.unique)",
+      "regions": [
+        {
+          "name": "attribute-unique",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read back the actual constraint, including grouped fields",
+      "api": "Schema.Entity.uniquenessConstraints",
+      "regions": [
+        {
+          "name": "schema-entity-uniquenessconstraints",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-unique",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the license next to the constraint",
+      "api": "LabeledContent",
+      "regions": [
+        {
+          "name": "labeledcontent",
+          "role": "primary"
+        },
+        {
+          "name": "schema-entity-uniquenessconstraints",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

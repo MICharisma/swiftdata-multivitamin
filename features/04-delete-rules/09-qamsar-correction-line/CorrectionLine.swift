@@ -21,8 +21,11 @@ final class CorrectionNote {
 final class TasteLine {
     var line: String
     var cook: LineCook?
+    // region: cascade-2
+    // focus: .cascade
     @Relationship(deleteRule: .cascade, inverse: \CorrectionNote.slip)
     var correction: CorrectionNote?
+    // endregion: cascade-2
 
     init(line: String) {
         self.line = line
@@ -33,8 +36,11 @@ final class TasteLine {
 final class LineCook {
     var lotCode: String
     var distillerName: String
+    // region: cascade
+    // focus: .cascade
     @Relationship(deleteRule: .cascade, inverse: \TasteLine.cook)
     var lines: [TasteLine] = []
+    // endregion: cascade
 
     init(lotCode: String, distillerName: String) {
         self.lotCode = lotCode
@@ -51,6 +57,7 @@ struct CorrectionLineScreen: View {
 
 private struct CorrectionLineEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var cook: LineCook?
     @State private var cookCount = -1
     @State private var lineCount = -1
@@ -66,7 +73,9 @@ private struct CorrectionLineEditor: View {
                 "Voiding the cook removes the slips and the corrections."
             ]
         ) {
-            if let cook {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let cook {
                 NoteFields(cook: cook, cookCount: cookCount, lineCount: lineCount, noteCount: noteCount)
                 if cookCount < 0 {
                     Button("Void the cook card") {
@@ -96,17 +105,33 @@ private struct CorrectionLineEditor: View {
         cook.lines.append(rose)
         clear.correction = bright
         rose.correction = shorter
-        try? modelContext.save()
-        self.cook = cook
+        do {
+            try modelContext.save()
+            self.cook = cook
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func voidCook(_ cook: LineCook) {
+        // region: modelcontext-delete
+        // focus: delete(cook)
         modelContext.delete(cook)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        cookCount = (try? filed.fetchCount(FetchDescriptor<LineCook>())) ?? 0
-        lineCount = (try? filed.fetchCount(FetchDescriptor<TasteLine>())) ?? 0
-        noteCount = (try? filed.fetchCount(FetchDescriptor<CorrectionNote>())) ?? 0
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: modelcontext-fetchcount
+            // focus: CorrectionNote
+            let filed = ModelContext(modelContext.container)
+            cookCount = try filed.fetchCount(FetchDescriptor<LineCook>())
+            lineCount = try filed.fetchCount(FetchDescriptor<TasteLine>())
+            noteCount = try filed.fetchCount(FetchDescriptor<CorrectionNote>())
+            // endregion: modelcontext-fetchcount
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -117,15 +142,16 @@ private struct NoteFields: View {
     let noteCount: Int
 
     var body: some View {
-        Section(cook.lotCode) {
-            LabeledContent("Distiller", value: cook.distillerName)
-            LabeledContent("Slips", value: cook.lines.map(\.line).joined(separator: ", "))
-        }
         if cookCount >= 0 {
             Section("Filed book") {
                 LabeledContent("Cooks", value: "\(cookCount)")
                 LabeledContent("Slips", value: "\(lineCount)")
                 LabeledContent("Corrections", value: "\(noteCount)")
+            }
+        } else {
+            Section(cook.lotCode) {
+                LabeledContent("Distiller", value: cook.distillerName)
+                LabeledContent("Slips", value: cook.lines.map(\.line).joined(separator: ", "))
             }
         }
         Section {

@@ -62,6 +62,7 @@ struct PipeHandoverScreen: View {
 
 private struct PipeHandoverEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var readings: [CardReading] = []
 
     var body: some View {
@@ -74,7 +75,9 @@ private struct PipeHandoverEditor: View {
                 "A new context files the four desk facts and reads each default aside."
             ]
         ) {
-            if readings.isEmpty {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if readings.isEmpty {
                 Button("Lay out the four cards", action: layOut)
             } else {
                 ForEach(readings) { reading in
@@ -121,18 +124,31 @@ private struct PipeHandoverEditor: View {
             )
         ]
         cards.forEach { modelContext.insert($0) }
-        try? modelContext.save()
-        readings = cards.map { reading(of: $0) }
+        // region: map
+        // focus: try cards.map
+        do {
+            try modelContext.save()
+            readings = try cards.map { try reading(of: $0) }
+        // endregion: map
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 
     // Each `any CounterCard` is opened into a concrete Card here, so the fetch is typed.
-    private func reading<Card: CounterCard>(of card: Card) -> CardReading {
-        let filed = try? modelContext.freshFirst(Card.self)
+    // region: generics
+    // focus: Card: CounterCard
+    private func reading<Card: CounterCard>(of card: Card) throws -> CardReading {
+        let filed = try modelContext.freshFirst(Card.self)
+    // endregion: generics
         return CardReading(
+            // region: optional-map
+            // focus: filed.map
             id: Card.entityName,
             columns: StoredAttribute.propertyNames(on: Card.entityName, in: modelContext.container.schema),
             onCounter: "\(card.deskFact), \(card.asideLine)",
             readAgain: filed.map { "\($0.deskFact), \($0.asideLine)" } ?? "Missing"
+            // endregion: optional-map
         )
     }
 }

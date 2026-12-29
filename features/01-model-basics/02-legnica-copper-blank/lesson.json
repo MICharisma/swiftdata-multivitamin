@@ -1,0 +1,44 @@
+{
+  "title": "Legnica copper blank",
+  "source": "CopperBlankTicket.swift",
+  "steps": [
+    {
+      "label": "Require the lot, count, thickness, alloy and date",
+      "api": "init",
+      "regions": [
+        {
+          "name": "init",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reject blank labels and an impossible cut before creating a ticket",
+      "api": "guard",
+      "regions": [
+        {
+          "name": "guard",
+          "role": "primary"
+        },
+        {
+          "name": "init",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Insert only the ticket the Legnica bench can actually fill",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional",
+          "role": "primary"
+        },
+        {
+          "name": "guard",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

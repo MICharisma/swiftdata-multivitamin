@@ -1,0 +1,58 @@
+{
+  "title": "Minas clay still",
+  "source": "ClayRun.swift",
+  "steps": [
+    {
+      "label": "Give each firing pass a numeric identity",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Filter on the primitive lot code",
+      "api": "#Predicate",
+      "regions": [
+        {
+          "name": "predicate",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair both cases with their run numbers",
+      "api": "enumerated",
+      "regions": [
+        {
+          "name": "enumerated",
+          "role": "primary"
+        },
+        {
+          "name": "predicate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Translate each filed pass for the distiller",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "enumerated",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

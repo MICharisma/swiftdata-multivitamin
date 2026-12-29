@@ -9,12 +9,15 @@ import SwiftUI
 
 @Model
 final class DeskBriefing {
+    // region: date
+    // focus: orderedOn: Date
     var curatorName: String
     var roomName: String
     var studyTitle: String
     var plateCount: Int
     var impressionCount: Int
     var orderedOn: Date
+    // endregion: date
 
     init(
         curatorName: String,
@@ -32,15 +35,18 @@ final class DeskBriefing {
         self.orderedOn = orderedOn
     }
 
+    // region: date-formatstyle
+    // focus: Date.FormatStyle
     func spokenSummary() -> String {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = Locale(identifier: "en_GB")
-        calendar.timeZone = TimeZone(identifier: "Asia/Tbilisi") ?? TimeZone(secondsFromGMT: 0)!
-        let day = calendar.component(.day, from: orderedOn)
-        let monthIndex = calendar.component(.month, from: orderedOn) - 1
-        let month = calendar.monthSymbols[monthIndex]
-        let year = calendar.component(.year, from: orderedOn)
-        return "\(curatorName) tells the \(roomName) that \(studyTitle) needs \(plateCount) plates and \(impressionCount) impressions, ordered \(day) \(month) \(year)."
+        let briefingDate = Date.FormatStyle(
+            date: .long,
+            time: .omitted,
+            locale: Locale(identifier: "en_GB"),
+            calendar: Calendar(identifier: .gregorian),
+            timeZone: TimeZone(identifier: "Asia/Tbilisi") ?? .gmt
+        )
+        return "\(curatorName) tells the \(roomName) that \(studyTitle) needs \(plateCount) plates and \(impressionCount) impressions, ordered \(orderedOn.formatted(briefingDate))."
+    // endregion: date-formatstyle
     }
 }
 
@@ -77,7 +83,10 @@ private struct DeskBriefingEditor: View {
 
                 Section("Aloud") {
                     Button("Read it to the room") {
+                        // region: spokensummary
+                        // focus: briefing.spokenSummary()
                         spoken = briefing.spokenSummary()
+                        // endregion: spokensummary
                     }
                     if !spoken.isEmpty {
                         Text(spoken)

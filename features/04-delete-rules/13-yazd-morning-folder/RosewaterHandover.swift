@@ -30,12 +30,17 @@ struct FolderAudit: Sendable {
 
 @ModelActor
 actor FolderAuditor {
+    // region: modelcontext-model-for
+    // focus: model(for: id)
     func pull(_ sourceIDs: [PersistentIdentifier]) throws -> FolderAudit {
         for id in sourceIDs {
             modelContext.delete(modelContext.model(for: id))
         }
         try modelContext.save()
+    // endregion: modelcontext-model-for
 
+        // region: modelcontext-fetchcount
+        // focus: TasteSlip
         let jar = try modelContext.fetch(FetchDescriptor<FilledJar>()).first
         let cook = try modelContext.fetch(FetchDescriptor<ChargedCook>()).first
         let mark = try modelContext.fetch(FetchDescriptor<ChalkMark>()).first
@@ -44,6 +49,7 @@ actor FolderAuditor {
             jarLine: jar.map { "\($0.jarCode), \($0.litres) litres, lot \($0.lot?.lotCode ?? "empty")" } ?? "No jar",
             cookLine: cook.map { "\($0.lotCode), still \($0.still?.stillName ?? "empty")" } ?? "No cook",
             markLine: mark.map { "\($0.lotCode), tally \($0.tally?.wallName ?? "empty")" } ?? "No mark"
+        // endregion: modelcontext-fetchcount
         )
     }
 }
@@ -77,12 +83,15 @@ private struct RosewaterHandoverEditor: View {
                 Text(failure).foregroundStyle(.red)
             } else if sourceIDs.isEmpty {
                 Button("Pull the four cards") {
-                    sourceIDs = hangFolder()
+                    do { sourceIDs = try hangFolder() }
+                    catch { failure = error.localizedDescription }
                 }
             } else {
                 ProgressView("Pulling the four cards")
             }
         }
+        // region: modelactor
+        // focus: auditor.pull
         .task(id: sourceIDs) {
             guard !sourceIDs.isEmpty else { return }
             let auditor = FolderAuditor(modelContainer: modelContext.container)
@@ -91,15 +100,18 @@ private struct RosewaterHandoverEditor: View {
             } catch {
                 failure = "The folder was not pulled: \(error.localizedDescription)"
             }
+        // endregion: modelactor
         }
     }
 
     /// Files the whole graph on the main context and returns the four cards to pull.
-    private func hangFolder() -> [PersistentIdentifier] {
+    private func hangFolder() throws -> [PersistentIdentifier] {
         let cook = CookBatch(lotCode: "QS-22", distillerName: "Hossein Nazeri")
         let lot = DistillLot(lotCode: "QS-22", distillerName: "Hossein Nazeri")
         let still = CopperStill(stillName: "Still 2", smithName: "Farhad Golshan")
         let tally = WallTally(wallName: "Still-house wall, Qamsar", distillerName: "Hossein Nazeri")
+        // region: persistentmodelid
+        // focus: persistentModelID
         let sources: [any PersistentModel] = [cook, lot, still, tally]
         sources.forEach { modelContext.insert($0) }
 
@@ -107,8 +119,9 @@ private struct RosewaterHandoverEditor: View {
         lot.jars = [FilledJar(jarCode: "J-1", litres: 18)]
         still.cooks = [ChargedCook(lotCode: "QS-22", distillerName: "Hossein Nazeri")]
         tally.marks = [ChalkMark(lotCode: "QS-22")]
-        try? modelContext.save()
+        try modelContext.save()
         return sources.map { $0.persistentModelID }
+        // endregion: persistentmodelid
     }
 }
 

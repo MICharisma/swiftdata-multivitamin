@@ -15,6 +15,8 @@ final class CopperBlankTicket {
     var alloy: String
     var milledOn: Date
 
+    // region: init
+    // focus: init(
     init(lotCode: String, blankCount: Int, thicknessMillimetres: Double, alloy: String, milledOn: Date) {
         self.lotCode = lotCode
         self.blankCount = blankCount
@@ -22,6 +24,7 @@ final class CopperBlankTicket {
         self.alloy = alloy
         self.milledOn = milledOn
     }
+    // endregion: init
 
     static func ticket(
         lotCode: String,
@@ -30,12 +33,15 @@ final class CopperBlankTicket {
         alloy: String,
         milledOn: Date
     ) -> CopperBlankTicket? {
+        // region: guard
+        // focus: guard
         let trimmedLot = lotCode.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedAlloy = alloy.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedLot.isEmpty, blankCount > 0, thicknessMillimetres > 0, !trimmedAlloy.isEmpty else {
             return nil
         }
         return CopperBlankTicket(
+        // endregion: guard
             lotCode: trimmedLot,
             blankCount: blankCount,
             thicknessMillimetres: thicknessMillimetres,
@@ -105,6 +111,8 @@ private struct CopperBlankTicketEditor: View {
     }
 
     private func writeTicket() {
+        // region: optional
+        // focus: guard let ticket
         guard let ticket = CopperBlankTicket.ticket(
             lotCode: lotCode,
             blankCount: blankCount,
@@ -115,6 +123,7 @@ private struct CopperBlankTicketEditor: View {
             return
         }
         modelContext.insert(ticket)
+        // endregion: optional
         self.ticket = ticket
     }
 }

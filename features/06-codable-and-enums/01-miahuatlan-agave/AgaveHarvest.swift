@@ -7,17 +7,23 @@
 import SwiftData
 import SwiftUI
 
+// region: caseiterable
+// focus: CaseIterable
 enum HarvestAgave: String, Codable, CaseIterable {
     case espadin = "Espadín"
     case cuishe = "Cuishe"
     case tobala = "Tobalá"
 }
+// endregion: caseiterable
 
+// region: codable
+// focus: agave: HarvestAgave
 @Model
 final class AgaveHarvest {
     var lotCode: String
     var growerName: String
     var agave: HarvestAgave
+// endregion: codable
 
     init(lotCode: String, growerName: String, agave: HarvestAgave = .espadin) {
         self.lotCode = lotCode
@@ -51,8 +57,11 @@ private struct AgaveHarvestEditor: View {
                 HarvestFields(harvest: harvest)
                 Button("File the agave name") {
                     do {
+                        // region: freshfirst
+                        // focus: freshFirst
                         try modelContext.save()
                         filedAgave = try modelContext.freshFirst(AgaveHarvest.self)?.agave.rawValue ?? "No harvest"
+                        // endregion: freshfirst
                     } catch {
                         filedAgave = error.localizedDescription
                     }
@@ -75,11 +84,14 @@ private struct HarvestFields: View {
     var body: some View {
         Section(harvest.lotCode) {
             Text(harvest.growerName)
+            // region: picker
+            // focus: HarvestAgave.allCases
             Picker("Agave", selection: $harvest.agave) {
                 ForEach(HarvestAgave.allCases, id: \.self) { agave in
                     Text(agave.rawValue).tag(agave)
                 }
             }
+            // endregion: picker
         }
     }
 }

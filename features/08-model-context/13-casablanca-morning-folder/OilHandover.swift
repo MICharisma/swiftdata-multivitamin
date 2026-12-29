@@ -23,11 +23,14 @@ enum ArganFolder {
         )
         let scorched = PanBatch(batchCode: "TF-0416-R", kernelKilos: 6, outcome: "Scorched")
         let press = PressRun(runCode: "AM-1009", pressOperator: "Youssef Bennani", roastedKilos: 22, oilLitres: 10)
+        // region: persistentmodelid
+        // focus: persistentModelID
         context.insert(crack)
         context.insert(scorched)
         context.insert(press)
         try context.save()
         return [crack.persistentModelID, scorched.persistentModelID, press.persistentModelID]
+        // endregion: persistentmodelid
     }
 }
 
@@ -53,17 +56,26 @@ struct ArganFolderAudit: Sendable {
     let filedHandover: Bool
 }
 
+// region: modelactor
+// focus: @ModelActor
 @ModelActor
 actor FolderClerk {
+// endregion: modelactor
     func closeMorning(_ sourceIDs: [PersistentIdentifier]) throws -> ArganFolderAudit {
-        guard sourceIDs.count == 3 else { throw CocoaError(.fileReadCorruptFile) }
-
-        let crack = modelContext.model(for: sourceIDs[0]) as! CrackingTally
-        let scorched = modelContext.model(for: sourceIDs[1]) as! PanBatch
-        let press = modelContext.model(for: sourceIDs[2]) as! PressRun
+        // region: modelactor-subscript
+        // focus: self[sourceIDs[0]
+        guard sourceIDs.count == 3,
+              let crack = self[sourceIDs[0], as: CrackingTally.self],
+              let scorched = self[sourceIDs[1], as: PanBatch.self],
+              let press = self[sourceIDs[2], as: PressRun.self]
+        else { throw CocoaError(.fileReadCorruptFile) }
+        // endregion: modelactor-subscript
 
         // The scorched pan was a mistake; tear that card up before the folder closes.
+        // region: modelcontext-delete
+        // focus: modelContext.delete
         modelContext.delete(scorched)
+        // endregion: modelcontext-delete
         let manifest = FolderManifest(
             crackerName: crack.crackerName,
             kernelKilos: crack.kernelKilos,
@@ -71,14 +83,21 @@ actor FolderClerk {
             oilLitres: press.oilLitres,
             scorchedBatches: 0
         )
+        // region: modelcontext-save
+        // focus: modelContext.save
         modelContext.insert(OilHandover(manifest: manifest))
         try modelContext.save()
+        // endregion: modelcontext-save
 
-        let filed = try modelContext.fetch(FetchDescriptor<OilHandover>()).first
-        let scorchedLeft = try modelContext.fetchCount(FetchDescriptor<PanBatch>())
+        // region: modelcontext-fetchcount
+        // focus: readback.fetchCount
+        let readback = ModelContext(modelContainer)
+        let filed = try readback.fetch(FetchDescriptor<OilHandover>()).first
+        let scorchedLeft = try readback.fetchCount(FetchDescriptor<PanBatch>())
         var closed = filed?.manifest ?? manifest
         closed.scorchedBatches = scorchedLeft
         return ArganFolderAudit(manifest: closed, filedHandover: filed != nil)
+        // endregion: modelcontext-fetchcount
     }
 }
 
@@ -117,7 +136,7 @@ private struct OilHandoverDesk: View {
                     do { sourceIDs = try ArganFolder.hang(in: modelContext) }
                     catch { failure = error.localizedDescription }
                 }
-            } else {
+            } else if failure == nil {
                 ProgressView("Closing the morning folder")
             }
             if let failure { Text(failure).foregroundStyle(.red) }

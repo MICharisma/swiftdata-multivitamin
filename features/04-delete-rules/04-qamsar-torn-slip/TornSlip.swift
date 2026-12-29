@@ -16,6 +16,7 @@ struct TornSlipScreen: View {
 
 private struct TornSlipEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var cook: CookBatch?
     @State private var torn: TasteSlip?
     @State private var cookLine = ""
@@ -31,7 +32,9 @@ private struct TornSlipEditor: View {
                 "Tearing up the slip runs the slip's rule, and the cook stays."
             ]
         ) {
-            if let cook, let torn {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let cook, let torn {
                 TornFields(cook: cook, schema: modelContext.container.schema, cookLine: cookLine, slipLine: slipLine)
                 if cookLine.isEmpty {
                     Button("Tear up the clear slip") {
@@ -55,19 +58,38 @@ private struct TornSlipEditor: View {
         modelContext.insert(rose)
         cook.slips.append(clear)
         cook.slips.append(rose)
-        try? modelContext.save()
-        self.cook = cook
-        torn = clear
+        do {
+            try modelContext.save()
+            self.cook = cook
+            torn = clear
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func tear(_ slip: TasteSlip) {
+        // region: modelcontext-delete
+        // focus: delete(slip)
         modelContext.delete(slip)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let cooks = (try? filed.fetch(FetchDescriptor<CookBatch>())) ?? []
-        let slips = (try? filed.fetch(FetchDescriptor<TasteSlip>())) ?? []
-        cookLine = cooks.first.map { "\($0.lotCode), \($0.slips.map(\.line).joined(separator: ", "))" } ?? "No cook"
-        slipLine = slips.map(\.line).joined(separator: ", ")
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: modelcontext-fetch
+            // focus: filed.fetch
+            let filed = ModelContext(modelContext.container)
+            let cooks = try filed.fetch(FetchDescriptor<CookBatch>())
+            let slips = try filed.fetch(FetchDescriptor<TasteSlip>())
+            // endregion: modelcontext-fetch
+            // region: map
+            // focus: slips.map
+            cookLine = cooks.first.map { "\($0.lotCode), \($0.slips.map(\.line).joined(separator: ", "))" } ?? "No cook"
+            slipLine = slips.map(\.line).joined(separator: ", ")
+            // endregion: map
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -95,8 +117,11 @@ private struct TornFields: View {
     }
 
     private func ruleTitle(_ name: String, on typeName: String) -> String {
+        // region: schema-relationship-deleterule
+        // focus: deleteRule
         guard let rule = StoredRelationship.named(name, on: typeName, in: schema)?.deleteRule else {
             return "Missing"
+        // endregion: schema-relationship-deleterule
         }
         return StoredRelationship.ruleTitle(rule)
     }

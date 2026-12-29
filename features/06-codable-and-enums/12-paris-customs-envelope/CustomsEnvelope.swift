@@ -14,31 +14,42 @@ struct CustomsDeclaration: Codable, Equatable, Sendable {
     var sealedOn: Date
     var certificate: String?
 
+    // region: jsonencoder-dateencodingstrategy
+    // focus: .iso8601
     func encoded() throws -> Data {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.sortedKeys]
         return try encoder.encode(self)
     }
+    // endregion: jsonencoder-dateencodingstrategy
 
+    // region: jsondecoder-datedecodingstrategy
+    // focus: .iso8601
     static func decode(_ document: Data) throws -> CustomsDeclaration {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         return try decoder.decode(Self.self, from: document)
     }
+    // endregion: jsondecoder-datedecodingstrategy
 }
 
 @Model
 final class CustomsEnvelope {
     var lotCode: String
+    // region: data
+    // focus: declaration.encoded()
     var declarationJSON: Data
 
     init(declaration: CustomsDeclaration) throws {
         self.lotCode = declaration.lotCode
         self.declarationJSON = try declaration.encoded()
+    // endregion: data
     }
 }
 
+// region: modelactor
+// focus: @ModelActor
 @ModelActor
 actor CustomsReader {
     func declaration(for id: PersistentIdentifier) throws -> CustomsDeclaration {
@@ -47,6 +58,7 @@ actor CustomsReader {
         }
         return try CustomsDeclaration.decode(envelope.declarationJSON)
     }
+// endregion: modelactor
 }
 
 struct CustomsEnvelopeScreen: View {

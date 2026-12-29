@@ -12,7 +12,10 @@ final class ShawlCounter {
     var shopName: String
     var sellerName: String
     var askingBolivianos: Int
+    // region: attribute-ephemeral
+    // focus: @Attribute(.ephemeral)
     @Attribute(.ephemeral) var spokenMarkup: String = ""
+    // endregion: attribute-ephemeral
     var openedOn: Date
 
     init(shopName: String, sellerName: String, askingBolivianos: Int, spokenMarkup: String = "", openedOn: Date) {
@@ -36,6 +39,7 @@ private struct ShawlCounterEditor: View {
     @State private var card: ShawlCounter?
     @State private var filedPrice: Int?
     @State private var filedMarkup = ""
+    @State private var problem: String?
 
     var body: some View {
         ScenarioChrome(
@@ -54,6 +58,7 @@ private struct ShawlCounterEditor: View {
                     filedPrice: filedPrice,
                     filedMarkup: filedMarkup
                 )
+                if let problem { Text(problem).foregroundStyle(.red) }
                 if filedPrice == nil {
                     Button("File the card") {
                         fileCard()
@@ -71,8 +76,11 @@ private struct ShawlCounterEditor: View {
         let card = ShawlCounter(
             shopName: "Casa Rojas, Calle Linares",
             sellerName: "Mariela Rojas",
+            // region: string
+            // focus: spokenMarkup
             askingBolivianos: 920,
             spokenMarkup: "Add forty bolivianos",
+            // endregion: string
             openedOn: GregorianDay.date(year: 2026, month: 6, day: 18, timeZoneIdentifier: "America/La_Paz")
         )
         modelContext.insert(card)
@@ -80,11 +88,25 @@ private struct ShawlCounterEditor: View {
     }
 
     private func fileCard() {
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let cards = (try? filed.fetch(FetchDescriptor<ShawlCounter>())) ?? []
-        filedPrice = cards.first?.askingBolivianos
-        filedMarkup = cards.first?.spokenMarkup ?? ""
+        do {
+            // region: modelcontext-fetch
+            // focus: filed.fetch
+            try modelContext.save()
+            let filed = ModelContext(modelContext.container)
+            guard let copy = try filed.fetch(FetchDescriptor<ShawlCounter>()).first else {
+                problem = "No filed price for this shawl."
+                return
+            }
+            // endregion: modelcontext-fetch
+            // region: modelcontext
+            // focus: copy.spokenMarkup
+            filedPrice = copy.askingBolivianos
+            filedMarkup = copy.spokenMarkup
+            // endregion: modelcontext
+            problem = nil
+        } catch {
+            problem = error.localizedDescription
+        }
     }
 }
 
@@ -103,7 +125,10 @@ private struct CounterFields: View {
             LabeledContent("Seller", value: card.sellerName)
             LabeledContent("Asking price", value: "\(card.askingBolivianos) bolivianos")
             LabeledContent("Spoken at the counter", value: card.spokenMarkup)
+            // region: schema-attribute-istransient
+            // focus: isTransient
             LabeledContent("Transient", value: attribute?.isTransient == true ? "Yes" : "No")
+            // endregion: schema-attribute-istransient
         }
 
         if let filedPrice {

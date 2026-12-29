@@ -1,0 +1,86 @@
+{
+  "title": "Casablanca morning folder",
+  "source": "OilHandover.swift",
+  "steps": [
+    {
+      "label": "Save the three source cards before handing over their IDs",
+      "api": "persistentModelID",
+      "regions": [
+        {
+          "name": "persistentmodelid",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the folder clerk an isolated context",
+      "api": "@ModelActor",
+      "regions": [
+        {
+          "name": "modelactor",
+          "role": "primary"
+        },
+        {
+          "name": "persistentmodelid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check all three card types before touching the pan",
+      "api": "ModelActor.subscript",
+      "regions": [
+        {
+          "name": "modelactor-subscript",
+          "role": "primary"
+        },
+        {
+          "name": "modelactor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Strike the scorched pan",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "modelactor-subscript",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the handover and the deletion together",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Audit the closed folder in a fresh context",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

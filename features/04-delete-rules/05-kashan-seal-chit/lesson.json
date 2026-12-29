@@ -1,0 +1,44 @@
+{
+  "title": "Kashan seal chit",
+  "source": "SealChit.swift",
+  "steps": [
+    {
+      "label": "Give the seal chit responsibility for its cook",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Void the warrant at the Kashan shop",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "cascade",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read both counts without materializing either record",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

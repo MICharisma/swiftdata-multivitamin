@@ -1,0 +1,58 @@
+{
+  "title": "Besançon supper card",
+  "source": "SupperOrder.swift",
+  "steps": [
+    {
+      "label": "Request a buyer on the supper order",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the filed card back before claiming the save succeeded",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report the buyer the stored card actually names",
+      "api": "Optional chaining",
+      "regions": [
+        {
+          "name": "optional-chaining",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the minimum separately from the saved result",
+      "api": "Schema.Relationship.minimumModelCount",
+      "regions": [
+        {
+          "name": "schema-relationship-minimummodelcount",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

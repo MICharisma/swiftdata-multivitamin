@@ -1,0 +1,72 @@
+{
+  "title": "Amazir bottle rack",
+  "source": "RackBottle.swift",
+  "steps": [
+    {
+      "label": "Stock the rack with saved bottles",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark selected bottles for removal",
+      "api": "onDelete",
+      "regions": [
+        {
+          "name": "ondelete",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put a marked bottle back",
+      "api": "ModelContext.rollback",
+      "regions": [
+        {
+          "name": "modelcontext-rollback",
+          "role": "primary"
+        },
+        {
+          "name": "ondelete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm a removal instead",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save-4",
+          "role": "primary"
+        },
+        {
+          "name": "ondelete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count bottles in a new context",
+      "api": "freshCount",
+      "regions": [
+        {
+          "name": "freshcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save-4",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

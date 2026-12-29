@@ -9,11 +9,14 @@ import SwiftUI
 
 @Model
 final class RagDampSlip {
+    // region: double
+    // focus: dampPercent: Double
     var ragDescription: String
     var sheetCount: Int
     var dampPercent: Double
     var sized: Bool
     var dampedOn: Date
+    // endregion: double
 
     init(ragDescription: String, sheetCount: Int, dampPercent: Double, sized: Bool, dampedOn: Date) {
         self.ragDescription = ragDescription
@@ -63,7 +66,10 @@ private struct RagDampSlipEditor: View {
             sized: true,
             dampedOn: GregorianDay.date(year: 2026, month: 3, day: 9, timeZoneIdentifier: "Europe/Rome")
         )
+        // region: modelcontext-insert
+        // focus: insert(slip)
         modelContext.insert(slip)
+        // endregion: modelcontext-insert
         self.slip = slip
     }
 }
@@ -73,6 +79,8 @@ private struct DampFields: View {
 
     var body: some View {
         Section("Fioravanti rag mill") {
+            // region: stepper
+            // focus: step: 0.5
             TextField("Rag", text: $slip.ragDescription)
             Stepper(value: $slip.sheetCount, in: 1...400) {
                 Text("Sheets: \(slip.sheetCount)")
@@ -82,6 +90,7 @@ private struct DampFields: View {
             }
             Toggle("Sheets are sized", isOn: $slip.sized)
             DatePicker("Damped", selection: $slip.dampedOn, displayedComponents: .date)
+            // endregion: stepper
         }
 
         Section {

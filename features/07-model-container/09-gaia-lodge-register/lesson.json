@@ -1,0 +1,58 @@
+{
+  "title": "Gaia lodge register",
+  "source": "LodgeEntry.swift",
+  "steps": [
+    {
+      "label": "Put the lodge’s version on its schema",
+      "api": "Schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open a container from that versioned schema",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the version from the opened register",
+      "api": "Schema.version",
+      "regions": [
+        {
+          "name": "schema-version",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Order the lodge entries by vintage",
+      "api": "@Query",
+      "regions": [
+        {
+          "name": "query",
+          "role": "primary"
+        },
+        {
+          "name": "schema-version",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

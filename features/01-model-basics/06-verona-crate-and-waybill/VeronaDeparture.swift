@@ -7,11 +7,14 @@
 import SwiftData
 import SwiftUI
 
+// region: model
+// focus: @Model
 @Model
 final class PlateCrateLabel {
     var crateCode: String
     var contents: String
     var handlingNote: String
+// endregion: model
 
     init(crateCode: String, contents: String, handlingNote: String) {
         self.crateCode = crateCode
@@ -20,11 +23,14 @@ final class PlateCrateLabel {
     }
 }
 
+// region: model-2
+// focus: @Model
 @Model
 final class PlateWaybill {
     var waybillCode: String
     var carrierDesk: String
     var leavesOn: Date
+// endregion: model-2
 
     init(waybillCode: String, carrierDesk: String, leavesOn: Date) {
         self.waybillCode = waybillCode
@@ -36,7 +42,10 @@ final class PlateWaybill {
 struct VeronaDepartureScreen: View {
     var body: some View {
         VeronaDepartureEditor()
+            // region: inmemorystore
+            // focus: PlateCrateLabel.self, PlateWaybill.self
             .inMemoryStore(for: PlateCrateLabel.self, PlateWaybill.self)
+            // endregion: inmemorystore
     }
 }
 
@@ -76,8 +85,11 @@ private struct VeronaDepartureEditor: View {
             carrierDesk: "Brenner road desk",
             leavesOn: GregorianDay.date(year: 2026, month: 3, day: 11, timeZoneIdentifier: "Europe/Rome")
         )
+        // region: modelcontext-insert
+        // focus: insert(waybill)
         modelContext.insert(label)
         modelContext.insert(waybill)
+        // endregion: modelcontext-insert
         self.label = label
         self.waybill = waybill
     }

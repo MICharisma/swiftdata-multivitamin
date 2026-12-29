@@ -1,0 +1,58 @@
+{
+  "title": "Hide case",
+  "source": "HideCase.swift",
+  "steps": [
+    {
+      "label": "Omit both the stitch aside and the spare thong count",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the fields left in the case book",
+      "api": "Schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the open case and reload it",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Render both defaults from the filed case",
+      "api": "Optional binding",
+      "regions": [
+        {
+          "name": "optional-binding",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

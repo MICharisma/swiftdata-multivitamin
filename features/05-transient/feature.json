@@ -1,0 +1,27 @@
+{
+  "feature": "transient",
+  "title": "@Transient",
+  "covers": [
+    "@Transient",
+    "ModelContext.fetch",
+    "Schema",
+    "ModelContext.save",
+    "Optional binding",
+    "nil coalescing",
+    "switch",
+    "freshFirst",
+    "Optional.map",
+    "Binding",
+    "CardReading",
+    "@Query",
+    "FetchDescriptor",
+    "Dictionary",
+    "===",
+    "ModelContext.insert",
+    "sorted",
+    "Optional chaining",
+    "hoursAfterOpening",
+    "map",
+    "generics"
+  ]
+}

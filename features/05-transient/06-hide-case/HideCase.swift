@@ -12,8 +12,11 @@ final class HideCase {
     var grade: String
     var makerName: String
     var cutOn: Date
+    // region: transient
+    // focus: @Transient
     @Transient var stitchAside: String = ""
     @Transient var spareThongs: Int = 0
+    // endregion: transient
 
     init(grade: String, makerName: String, cutOn: Date, stitchAside: String = "", spareThongs: Int = 0) {
         self.grade = grade
@@ -33,6 +36,7 @@ struct HideCaseScreen: View {
 
 private struct HideCaseEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var hide: HideCase?
     @State private var columns = ""
     @State private var liveLine = ""
@@ -49,7 +53,9 @@ private struct HideCaseEditor: View {
                 "A new context resets both. The leather grade is filed."
             ]
         ) {
-            if let hide {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let hide {
                 CaseFields(hide: hide, columns: columns, liveLine: liveLine, filedGrade: filedGrade, filedLine: filedLine)
                 if filedGrade.isEmpty {
                     Button("File the case card") {
@@ -73,18 +79,31 @@ private struct HideCaseEditor: View {
             spareThongs: 3
         )
         modelContext.insert(hide)
+        // region: schema
+        // focus: propertyNames
         columns = StoredAttribute.propertyNames(on: "HideCase", in: modelContext.container.schema).joined(separator: ", ")
+        // endregion: schema
         self.hide = hide
     }
 
     private func file(_ hide: HideCase) {
-        try? modelContext.save()
-        liveLine = "\(hide.spareThongs) thongs, \(hide.stitchAside)"
-        let filed = try? modelContext.freshFirst(HideCase.self)
-        filedGrade = filed?.grade ?? "Missing"
-        if let filed {
-            let aside = filed.stitchAside.isEmpty ? "empty aside" : filed.stitchAside
-            filedLine = "\(filed.spareThongs) thongs, \(aside)"
+        do {
+            // region: modelcontext-save
+            // focus: hide.spareThongs
+            try modelContext.save()
+            liveLine = "\(hide.spareThongs) thongs, \(hide.stitchAside)"
+            let filed = try modelContext.freshFirst(HideCase.self)
+            // endregion: modelcontext-save
+            filedGrade = filed?.grade ?? "Missing"
+            // region: optional-binding
+            // focus: filed.stitchAside.isEmpty
+            if let filed {
+                let aside = filed.stitchAside.isEmpty ? "empty aside" : filed.stitchAside
+                filedLine = "\(filed.spareThongs) thongs, \(aside)"
+            }
+            // endregion: optional-binding
+        } catch {
+            storageError = error.localizedDescription
         }
     }
 }

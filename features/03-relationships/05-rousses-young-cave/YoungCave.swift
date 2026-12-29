@@ -22,8 +22,11 @@ final class CaveWheel {
 final class AgingCave {
     var caveName: String
     var affineurName: String
+    // region: relationship
+    // focus: inverse:
     @Relationship(inverse: \CaveWheel.cave)
     var wheels: [CaveWheel] = []
+    // endregion: relationship
 
     init(caveName: String, affineurName: String) {
         self.caveName = caveName
@@ -71,9 +74,15 @@ private struct YoungCaveEditor: View {
         modelContext.insert(cave)
         modelContext.insert(kept)
         modelContext.insert(cracked)
+        // region: array-append
+        // focus: append(cracked)
         cave.wheels.append(kept)
         cave.wheels.append(cracked)
+        // endregion: array-append
+        // region: removeall
+        // focus: removeAll
         cave.wheels.removeAll { $0.code == "PL-03" }
+        // endregion: removeall
         self.cave = cave
         self.kept = kept
         self.cracked = cracked
@@ -91,6 +100,8 @@ private struct CaveFields: View {
             LabeledContent("On the rack", value: cave.wheels.map(\.code).joined(separator: ", "))
         }
 
+        // region: optional-chaining
+        // focus: cracked.cave?
         Section(kept.code) {
             LabeledContent("Cave", value: kept.cave?.caveName ?? "None")
         }
@@ -98,6 +109,7 @@ private struct CaveFields: View {
         Section(cracked.code) {
             LabeledContent("Cave", value: cracked.cave?.caveName ?? "None")
             LabeledContent("Still in the office", value: cracked.code)
+        // endregion: optional-chaining
         }
 
         Section {

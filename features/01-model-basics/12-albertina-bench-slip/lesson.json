@@ -1,0 +1,44 @@
+{
+  "title": "Albertina bench slip",
+  "source": "BenchSlip.swift",
+  "steps": [
+    {
+      "label": "Record the impression mark and deckle check",
+      "api": "BenchSlip",
+      "regions": [
+        {
+          "name": "benchslip",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Retain the very slip registered at the bench",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "benchslip",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish registration from a completed save",
+      "api": "ModelContext.hasChanges",
+      "regions": [
+        {
+          "name": "modelcontext-haschanges",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

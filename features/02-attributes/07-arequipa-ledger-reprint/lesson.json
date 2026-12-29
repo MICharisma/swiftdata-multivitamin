@@ -1,0 +1,44 @@
+{
+  "title": "Arequipa ledger reprint",
+  "source": "SeasonReprint.swift",
+  "steps": [
+    {
+      "label": "Give the season a version specific to this reprint",
+      "api": "@Attribute(hashModifier:)",
+      "regions": [
+        {
+          "name": "attribute-hashmodifier",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch the unmodified note alongside the season",
+      "api": "StoredAttribute.named",
+      "regions": [
+        {
+          "name": "storedattribute-named",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-hashmodifier",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the two hash modifiers",
+      "api": "Schema.Attribute.hashModifier",
+      "regions": [
+        {
+          "name": "schema-attribute-hashmodifier",
+          "role": "primary"
+        },
+        {
+          "name": "storedattribute-named",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

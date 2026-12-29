@@ -22,8 +22,11 @@ final class JarLot {
 @Model
 final class RoseJar {
     var jarCode: String
+    // region: nullify
+    // focus: .nullify
     @Relationship(deleteRule: .nullify, inverse: \JarLot.jars)
     var lot: JarLot?
+    // endregion: nullify
 
     init(jarCode: String) {
         self.jarCode = jarCode
@@ -39,6 +42,7 @@ struct SisterJarScreen: View {
 
 private struct SisterJarEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var cracked: RoseJar?
     @State private var lotLine = ""
     @State private var jarLine = ""
@@ -53,7 +57,9 @@ private struct SisterJarEditor: View {
                 "The lot and the sister jar stay, and the sister jar still names QS-22."
             ]
         ) {
-            if let cracked {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let cracked {
                 SisterFields(cracked: cracked, lotLine: lotLine, jarLine: jarLine)
                 if lotLine.isEmpty {
                     Button("Strike jar J-1") {
@@ -77,18 +83,34 @@ private struct SisterJarEditor: View {
         modelContext.insert(second)
         first.lot = lot
         second.lot = lot
-        try? modelContext.save()
-        cracked = first
+        do {
+            try modelContext.save()
+            cracked = first
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func strike(_ jar: RoseJar) {
+        // region: modelcontext-delete
+        // focus: delete(jar)
         modelContext.delete(jar)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let lots = (try? filed.fetch(FetchDescriptor<JarLot>())) ?? []
-        let jars = (try? filed.fetch(FetchDescriptor<RoseJar>())) ?? []
-        lotLine = lots.first.map { "\($0.lotCode), \($0.litres) litres" } ?? "No lot"
-        jarLine = jars.map { "\($0.jarCode) → \($0.lot?.lotCode ?? "empty")" }.sorted().joined(separator: ", ")
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: map
+            // focus: jars.map
+            let filed = ModelContext(modelContext.container)
+            let lots = try filed.fetch(FetchDescriptor<JarLot>())
+            let jars = try filed.fetch(FetchDescriptor<RoseJar>())
+            lotLine = lots.first.map { "\($0.lotCode), \($0.litres) litres" } ?? "No lot"
+            jarLine = jars.map { "\($0.jarCode) → \($0.lot?.lotCode ?? "empty")" }.sorted().joined(separator: ", ")
+            // endregion: map
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -98,14 +120,15 @@ private struct SisterFields: View {
     let jarLine: String
 
     var body: some View {
-        Section(cracked.jarCode) {
-            LabeledContent("Lot", value: cracked.lot?.lotCode ?? "None")
-            LabeledContent("Litres on the lot", value: "\(cracked.lot?.litres ?? 0)")
-        }
         if !lotLine.isEmpty {
             Section("Filed book") {
                 Text(lotLine)
                 Text(jarLine)
+            }
+        } else {
+            Section(cracked.jarCode) {
+                LabeledContent("Lot", value: cracked.lot?.lotCode ?? "None")
+                LabeledContent("Litres on the lot", value: "\(cracked.lot?.litres ?? 0)")
             }
         }
         Section {

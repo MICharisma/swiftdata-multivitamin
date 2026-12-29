@@ -7,16 +7,22 @@
 import SwiftData
 import SwiftUI
 
+// region: codable
+// focus: Int, Codable
 enum ClayPass: Int, Codable {
     case first = 1
     case second = 2
+// endregion: codable
 
+    // region: switch
+    // focus: switch self
     var caption: String {
         switch self {
         case .first: "First pass · ordinario"
         case .second: "Second pass · finished spirit"
         }
     }
+    // endregion: switch
 }
 
 @Model
@@ -40,10 +46,13 @@ struct ClayRunScreen: View {
 
 private struct ClayRunBook: View {
     @Environment(\.modelContext) private var modelContext
+    // region: predicate
+    // focus: #Predicate
     @Query(
         filter: #Predicate<ClayRun> { $0.lotCode == "SC-26" },
         sort: [SortDescriptor(\ClayRun.runNumber)]
     ) private var runs: [ClayRun]
+    // endregion: predicate
     @State private var receipt = ""
 
     var body: some View {
@@ -56,9 +65,12 @@ private struct ClayRunBook: View {
             Text("Finished runs: \(runs.filter { $0.pass == .second }.count)")
             Button("Hang both clay-pot cards") {
                 guard runs.isEmpty else { return }
+                // region: enumerated
+                // focus: enumerated
                 [ClayPass.first, .second].enumerated().forEach { offset, pass in
                     modelContext.insert(ClayRun(lotCode: "SC-26", runNumber: offset + 1, pass: pass))
                 }
+                // endregion: enumerated
                 do {
                     try modelContext.save()
                     let filed = try modelContext.freshFetch(FetchDescriptor<ClayRun>(sortBy: [SortDescriptor(\ClayRun.runNumber)]))

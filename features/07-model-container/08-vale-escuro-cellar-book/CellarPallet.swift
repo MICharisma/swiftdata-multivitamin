@@ -29,18 +29,24 @@ struct PalletTally: Sendable {
     var stopperLot = "RV-2603-A"
 }
 
+// region: actor
+// focus: actor
 actor AisleCounter {
     private let container: ModelContainer
 
     init(container: ModelContainer) {
         self.container = container
     }
+// endregion: actor
 
+    // region: modelcontext
+    // focus: ModelContext(container)
     func file(_ tallies: [PalletTally]) throws -> Int {
         let context = ModelContext(container)
         tallies.map(CellarPallet.init).forEach(context.insert)
         try context.save()
         return tallies.reduce(0) { $0 + $1.cases }
+    // endregion: modelcontext
     }
 }
 
@@ -56,9 +62,12 @@ enum ValeEscuroCellar {
 
     /// Both aisles are counted at once, each by its own actor on the same container.
     static func countBothAisles(into container: ModelContainer) async throws -> Int {
+        // region: async-let
+        // focus: async let
         async let east = AisleCounter(container: container).file(eastAisle)
         async let west = AisleCounter(container: container).file(westAisle)
         return try await east + west
+        // endregion: async-let
     }
 }
 
@@ -70,7 +79,10 @@ struct CellarPalletScreen: View {
 
 private struct CellarBookDesk: View {
     @Environment(\.modelContext) private var modelContext
+    // region: query
+    // focus: @Query
     @Query(sort: \CellarPallet.palletCode) private var pallets: [CellarPallet]
+    // endregion: query
     @State private var countedCases: Int?
     @State private var counting = false
     @State private var failure: String?

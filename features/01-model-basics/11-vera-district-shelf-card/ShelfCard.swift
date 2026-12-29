@@ -60,25 +60,37 @@ private struct ShelfCardEditor: View {
             studyTitle: "Quince branch, Vera courtyard",
             askingPriceLari: 85
         )
+        // region: modelcontext-insert
+        // focus: insert(card)
         modelContext.insert(card)
         self.card = card
+        // endregion: modelcontext-insert
     }
 }
 
 private struct ShelfFields: View {
+    // region: bindable
+    // focus: @Bindable
     @Bindable var card: ShelfCard
+    // endregion: bindable
 
     var body: some View {
         Section(card.shopName) {
             LabeledContent("Seller", value: card.sellerName)
             LabeledContent("Study", value: card.studyTitle)
+            // region: stepper
+            // focus: $card.askingPriceLari
             Stepper(value: $card.askingPriceLari, in: 40...200) {
                 Text("Asking price: \(card.askingPriceLari) lari")
             }
+            // endregion: stepper
         }
 
         Section("Counter copy") {
+            // region: text
+            // focus: card.askingPriceLari
             Text("The counter copy of \(card.studyTitle) says \(card.askingPriceLari) lari.")
         }
+            // endregion: text
     }
 }

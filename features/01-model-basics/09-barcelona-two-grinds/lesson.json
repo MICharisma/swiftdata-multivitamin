@@ -1,0 +1,58 @@
+{
+  "title": "Barcelona two grinds",
+  "source": "GrindEntry.swift",
+  "steps": [
+    {
+      "label": "Write the first grind with its own batch code",
+      "api": "GrindEntry",
+      "regions": [
+        {
+          "name": "grindentry",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Create a second instance of the same model",
+      "api": "GrindEntry",
+      "regions": [
+        {
+          "name": "grindentry-2",
+          "role": "primary"
+        },
+        {
+          "name": "grindentry",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Register both grind records",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "grindentry-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn the second mill counter and leave the first one alone",
+      "api": "@Bindable",
+      "regions": [
+        {
+          "name": "bindable",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

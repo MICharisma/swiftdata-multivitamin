@@ -25,17 +25,32 @@ final class DistributorAllocation {
         self.cases = cases
     }
 
+    // region: rawrepresentable
+    // focus: AllocationStage(rawValue:
     var stage: AllocationStage? {
         get { AllocationStage(rawValue: stageCode) }
-        set { if let newValue { stageCode = newValue.rawValue } }
+    // endregion: rawrepresentable
+        // region: guard
+        // focus: guard let newValue
+        set {
+            guard let newValue else { return }
+            stageCode = newValue.rawValue
+        }
+        // endregion: guard
     }
 
+    // region: predicate
+    // focus: stageCode == "packed"
     static func packedQueue() -> FetchDescriptor<DistributorAllocation> {
         var queue = FetchDescriptor<DistributorAllocation>(
             predicate: #Predicate { $0.stageCode == "packed" },
             sortBy: [SortDescriptor(\DistributorAllocation.distributorName)]
         )
+    // endregion: predicate
+        // region: fetchlimit
+        // focus: fetchLimit
         queue.fetchLimit = 5
+        // endregion: fetchlimit
         return queue
     }
 }

@@ -28,8 +28,11 @@ struct AutosaveFlags: Equatable {
 
     @MainActor
     init(_ container: ModelContainer) {
+        // region: autosaveenabled
+        // focus: autosaveEnabled
         mainContext = container.mainContext.autosaveEnabled
         madeContext = ModelContext(container).autosaveEnabled
+        // endregion: autosaveenabled
     }
 }
 
@@ -66,10 +69,16 @@ private struct PressAutosaveDesk: View {
             Section("Press book") {
                 LabeledContent("This context autosaves", value: String(modelContext.autosaveEnabled))
                 Button("Press run AM-1009 with autosave off") {
+                    // region: autosaveenabled-2
+                    // focus: autosaveEnabled = false
                     modelContext.autosaveEnabled = false
                     modelContext.insert(PressRun(runCode: "AM-1009", pressOperator: "Youssef Bennani", roastedKilos: 22, oilLitres: 10))
+                    // endregion: autosaveenabled-2
                     do {
+                        // region: freshcount
+                        // focus: freshCount
                         filedBeforeSave = try modelContext.freshCount(PressRun.self)
+                        // endregion: freshcount
                     } catch {
                         modelContext.rollback()
                         failure = error.localizedDescription
@@ -83,9 +92,12 @@ private struct PressAutosaveDesk: View {
                     } else {
                         Button("Save the press run") {
                             do {
+                                // region: modelcontext-save
+                                // focus: modelContext.save
                                 try modelContext.save()
                                 filedAfterSave = try modelContext.freshCount(PressRun.self)
                                 failure = nil
+                                // endregion: modelcontext-save
                             } catch {
                                 failure = error.localizedDescription
                             }

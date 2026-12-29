@@ -29,6 +29,7 @@ struct CrackingTallyScreen: View {
 private struct CrackingTallyDesk: View {
     @Environment(\.modelContext) private var modelContext
     @State private var steps: [String] = []
+    @State private var failure: String?
 
     var body: some View {
         ScenarioChrome(
@@ -47,29 +48,42 @@ private struct CrackingTallyDesk: View {
             }
             Section {
                 Button("Insert Fadma's tally") {
+                    // region: modelcontext-insert
+                    // focus: modelContext.insert
                     modelContext.insert(CrackingTally(
                         crackerName: "Fadma Aït Brahim",
                         kernelKilos: 9.5,
                         crackedOn: GregorianDay.date(year: 2026, month: 10, day: 5, timeZoneIdentifier: "Africa/Casablanca")
                     ))
+                    // endregion: modelcontext-insert
                     note("insert")
                 }
                 .disabled(!steps.isEmpty)
                 Button("Save the tally") {
                     do {
+                        // region: modelcontext-save
+                        // focus: modelContext.save
                         try modelContext.save()
+                        // endregion: modelcontext-save
+                        failure = nil
                         note("save")
                     } catch {
-                        steps.append("save threw \(error.localizedDescription)")
+                        failure = error.localizedDescription
                     }
                 }
                 .disabled(steps.count != 1)
+                if let failure { Text(failure).foregroundStyle(.red) }
             }
         }
     }
 
     private func note(_ step: String) {
-        let filed = (try? modelContext.freshCount(CrackingTally.self)) ?? 0
+        // region: modelcontext-haschanges
+        // focus: modelContext.hasChanges
+        let filed: String
+        do { filed = try String(modelContext.freshCount(CrackingTally.self)) }
+        catch { filed = "unreadable (\(error.localizedDescription))" }
         steps.append("\(step): hasChanges \(modelContext.hasChanges), filed \(filed)")
+        // endregion: modelcontext-haschanges
     }
 }

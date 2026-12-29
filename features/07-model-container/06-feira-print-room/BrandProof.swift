@@ -22,6 +22,8 @@ final class BrandProof {
 }
 
 enum PrintRoomBooks {
+    // region: modelconfiguration
+    // focus: "feira-proof-tray"
     static var proofTray: ModelConfiguration {
         ModelConfiguration("feira-proof-tray", schema: Schema([BrandProof.self]), isStoredInMemoryOnly: true)
     }
@@ -33,6 +35,7 @@ enum PrintRoomBooks {
     static func archiveBook(at url: URL) -> ModelConfiguration {
         ModelConfiguration("feira-print-archive", schema: Schema([BrandProof.self]), url: url, allowsSave: false)
     }
+    // endregion: modelconfiguration
 }
 
 struct ConfigurationCard: Identifiable {
@@ -44,16 +47,20 @@ struct ConfigurationCard: Identifiable {
 
     init(_ configuration: ModelConfiguration) {
         id = configuration.name
+        // region: modelconfiguration-allowssave
+        // focus: allowsSave
         fileName = configuration.url.lastPathComponent
         inMemory = configuration.isStoredInMemoryOnly
         allowsSave = configuration.allowsSave
         modelNames = configuration.schema?.entities.map(\.name).joined(separator: ", ") ?? "Whole container"
+        // endregion: modelconfiguration-allowssave
     }
 }
 
 struct BrandProofScreen: View {
     @State private var archiveURL = ScratchFolder.storeURL(named: "feira-print-archive")
     @State private var proofs: [String] = []
+    @State private var failure: String?
 
     private var cards: [ConfigurationCard] {
         [PrintRoomBooks.proofTray, PrintRoomBooks.floorBook, PrintRoomBooks.archiveBook(at: archiveURL)]
@@ -72,9 +79,13 @@ struct BrandProofScreen: View {
                 TableColumn("Models", value: \.modelNames)
             }
             .frame(minHeight: 140)
+            // region: filemanager
+            // focus: fileExists
             LabeledContent("Archive file exists", value: FileManager.default.fileExists(atPath: archiveURL.path) ? "Yes" : "No")
+            // endregion: filemanager
             Button("Pull a proof on the tray") { pullProof() }
                 .disabled(!proofs.isEmpty)
+            if let failure { Text(failure).foregroundStyle(.red) }
             ForEach(proofs, id: \.self) { Text($0) }
             Text("Teaches: a configuration is a value; its name, url, and flags say where a container would put the store.")
                 .font(.callout)
@@ -85,10 +96,18 @@ struct BrandProofScreen: View {
     }
 
     private func pullProof() {
-        guard let tray = try? ModelContainer(for: Schema([BrandProof.self]), configurations: [PrintRoomBooks.proofTray]) else { return }
-        let context = ModelContext(tray)
-        context.insert(BrandProof(brandLine: "Quinta do Vale Escuro · 2022", inkColour: "Burnt umber", stopperLot: "RV-2603-A"))
-        try? context.save()
-        proofs = (try? context.fetch(FetchDescriptor<BrandProof>()).map { "\($0.brandLine) in \($0.inkColour)" }) ?? []
+        do {
+            // region: modelcontainer
+            // focus: PrintRoomBooks.proofTray
+            let tray = try ModelContainer(for: Schema([BrandProof.self]), configurations: [PrintRoomBooks.proofTray])
+            let context = ModelContext(tray)
+            context.insert(BrandProof(brandLine: "Quinta do Vale Escuro · 2022", inkColour: "Burnt umber", stopperLot: "RV-2603-A"))
+            try context.save()
+            proofs = try context.fetch(FetchDescriptor<BrandProof>()).map { "\($0.brandLine) in \($0.inkColour)" }
+            // endregion: modelcontainer
+            failure = nil
+        } catch {
+            failure = error.localizedDescription
+        }
     }
 }

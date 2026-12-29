@@ -1,0 +1,17 @@
+{
+  "name": "swiftdata",
+  "title": "SwiftData Multivitamin",
+  "language": "swift",
+  "grammar": "swift",
+  "repo": "MICharisma/swiftdata-multivitamin",
+  "features": [
+    "01-model-basics",
+    "02-attributes",
+    "03-relationships",
+    "04-delete-rules",
+    "05-transient",
+    "06-codable-and-enums",
+    "07-model-container",
+    "08-model-context"
+  ]
+}

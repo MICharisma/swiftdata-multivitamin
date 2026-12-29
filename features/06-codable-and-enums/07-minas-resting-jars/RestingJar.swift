@@ -7,27 +7,39 @@
 import SwiftData
 import SwiftUI
 
+// region: codable
+// focus: Codable
 struct RestingCheck: Codable, Equatable {
     var day: Int
     var sealIntact: Bool
     var note: String
 }
+// endregion: codable
 
 @Model
 final class RestingJar {
     var jarCode: String
+    // region: array
+    // focus: [RestingCheck]
     var checks: [RestingCheck]
+    // endregion: array
 
     init(jarCode: String, checks: [RestingCheck] = []) {
         self.jarCode = jarCode
         self.checks = checks
     }
 
+    // region: array-3
+    // focus: checks + [check]
     func append(_ check: RestingCheck) {
         checks = checks + [check]
     }
+    // endregion: array-3
 
+    // region: lazy-filter
+    // focus: lazy.filter
     var intactDays: Int { checks.lazy.filter(\.sealIntact).count }
+    // endregion: lazy-filter
 }
 
 struct RestingJarScreen: View {

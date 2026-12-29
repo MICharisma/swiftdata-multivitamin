@@ -1,0 +1,58 @@
+{
+  "title": "Plasne milk note",
+  "source": "MilkNote.swift",
+  "steps": [
+    {
+      "label": "Let the morning milk arrive before a dairy is named",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Point the roll back to each note",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        },
+        {
+          "name": "optional",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Name the fruitière on Hélène’s delivery",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional-3",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "See the inverse count appear on the roll",
+      "api": "Optional binding",
+      "regions": [
+        {
+          "name": "optional-binding",
+          "role": "primary"
+        },
+        {
+          "name": "optional-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

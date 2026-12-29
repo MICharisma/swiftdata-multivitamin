@@ -1,0 +1,44 @@
+{
+  "title": "Fabriano mill schema",
+  "source": "FioravantiMillBook.swift",
+  "steps": [
+    {
+      "label": "Limit the mill book to lots and proofs",
+      "api": "Schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the screen with the same pair of types",
+      "api": "inMemoryStore",
+      "regions": [
+        {
+          "name": "inmemorystore",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the two names that actually reached the store",
+      "api": "Schema.entities",
+      "regions": [
+        {
+          "name": "schema-entities",
+          "role": "primary"
+        },
+        {
+          "name": "inmemorystore",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

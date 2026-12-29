@@ -45,8 +45,11 @@ private struct GuestReprintEditor: View {
         modelContext.insert(roll)
         modelContext.insert(member)
         modelContext.insert(guest)
+        // region: array-append
+        // focus: roll.guests
         roll.members.append(member)
         roll.guests.append(guest)
+        // endregion: array-append
         self.roll = roll
     }
 }
@@ -57,9 +60,12 @@ private struct ReprintFields: View {
 
     var body: some View {
         Section(roll.deskName) {
+            // region: hashmodifier
+            // focus: hashText("visit"
             LabeledContent("Guest hash", value: hashText("guests", on: "CoopRoll"))
             LabeledContent("Member hash", value: hashText("members", on: "CoopRoll"))
             LabeledContent("Visit hash", value: hashText("visit", on: "CoopHand"))
+            // endregion: hashmodifier
             LabeledContent("Guests", value: roll.guests.map(\.handName).joined(separator: ", "))
         }
 
@@ -69,7 +75,10 @@ private struct ReprintFields: View {
         }
     }
 
+    // region: schema-relationship-hashmodifier
+    // focus: hashModifier
     private func hashText(_ name: String, on typeName: String) -> String {
         StoredRelationship.named(name, on: typeName, in: schema)?.hashModifier ?? "None"
     }
+    // endregion: schema-relationship-hashmodifier
 }

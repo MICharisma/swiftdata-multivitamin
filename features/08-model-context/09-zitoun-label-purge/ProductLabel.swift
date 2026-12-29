@@ -22,6 +22,8 @@ final class ProductLabel {
 
 enum ZitounLabels {
     static func printRun(in context: ModelContext) throws {
+        // region: modelcontext-insert
+        // focus: context.insert
         let sheet: [(batch: String, languages: [String])] = [
             ("ZT-311", ["Français", "العربية", "English"]),
             ("ZT-312", ["Français", "العربية"])
@@ -34,11 +36,15 @@ enum ZitounLabels {
             }
         }
         try context.save()
+        // endregion: modelcontext-insert
     }
 
+    // region: modelcontext-delete-model-where
+    // focus: #Predicate
     static func purge(batch pulledBatch: String, in context: ModelContext) throws {
         try context.delete(model: ProductLabel.self, where: #Predicate { $0.batchCode == pulledBatch })
     }
+    // endregion: modelcontext-delete-model-where
 }
 
 struct ProductLabelScreen: View {
@@ -50,7 +56,8 @@ struct ProductLabelScreen: View {
 private struct LabelPurgeDesk: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \ProductLabel.labelNumber) private var labels: [ProductLabel]
-    @State private var filed: [String] = []
+    @State private var filed: [String]?
+    @State private var failure: String?
 
     var body: some View {
         ScenarioChrome(
@@ -68,20 +75,37 @@ private struct LabelPurgeDesk: View {
                 }
             }
             Section("Filed in the store") {
-                Text(filed.isEmpty ? "Not read yet" : filed.joined(separator: ", "))
+                if let failure {
+                    Text(failure).foregroundStyle(.red)
+                } else if let filed {
+                    Text(filed.isEmpty ? "No labels" : filed.joined(separator: ", "))
+                } else {
+                    Text("Not read yet")
+                }
             }
             Section {
                 Button("Print the labels") { act { try ZitounLabels.printRun(in: modelContext) } }
                     .disabled(!labels.isEmpty)
                 Button("Purge the ZT-312 labels") { act { try ZitounLabels.purge(batch: "ZT-312", in: modelContext) } }
+                // region: modelcontext-save
+                // focus: modelContext.save
                 Button("Save") { act { try modelContext.save() } }
+                // endregion: modelcontext-save
             }
         }
     }
 
     private func act(_ step: () throws -> Void) {
-        try? step()
-        filed = ((try? modelContext.freshFetch(FetchDescriptor<ProductLabel>(sortBy: [SortDescriptor(\.labelNumber)]))) ?? [])
-            .map { "\($0.labelNumber) \($0.batchCode)" }
+        do {
+            try step()
+            // region: freshfetch
+            // focus: freshFetch
+            let order = FetchDescriptor<ProductLabel>(sortBy: [SortDescriptor(\.labelNumber)])
+            filed = try modelContext.freshFetch(order).map { "\($0.labelNumber) \($0.batchCode)" }
+            // endregion: freshfetch
+            failure = nil
+        } catch {
+            failure = error.localizedDescription
+        }
     }
 }

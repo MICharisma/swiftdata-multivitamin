@@ -31,10 +31,16 @@ final class VoidSlip {
 final class VoidCook {
     var lotCode: String
     var distillerName: String
+    // region: nullify
+    // focus: .nullify
     @Relationship(deleteRule: .nullify, inverse: \BenchStill.cook)
     var still: BenchStill?
+    // endregion: nullify
+    // region: cascade
+    // focus: .cascade
     @Relationship(deleteRule: .cascade, inverse: \VoidSlip.cook)
     var slips: [VoidSlip] = []
+    // endregion: cascade
 
     init(lotCode: String, distillerName: String) {
         self.lotCode = lotCode
@@ -51,6 +57,7 @@ struct CookAndStillScreen: View {
 
 private struct CookAndStillEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var cook: VoidCook?
     @State private var slipCount = -1
     @State private var stillLine = ""
@@ -65,7 +72,9 @@ private struct CookAndStillEditor: View {
                 "The slips are gone. The still remains, with an empty cook line."
             ]
         ) {
-            if let cook {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let cook {
                 SplitFields(cook: cook, schema: modelContext.container.schema, slipCount: slipCount, stillLine: stillLine)
                 if slipCount < 0 {
                     Button("Void the cook card") {
@@ -92,18 +101,34 @@ private struct CookAndStillEditor: View {
         cook.still = still
         cook.slips.append(clear)
         cook.slips.append(rose)
-        try? modelContext.save()
-        self.cook = cook
+        do {
+            try modelContext.save()
+            self.cook = cook
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func voidCook(_ cook: VoidCook) {
+        // region: modelcontext-delete
+        // focus: delete(cook)
         modelContext.delete(cook)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        let slips = (try? filed.fetch(FetchDescriptor<VoidSlip>())) ?? []
-        let stills = (try? filed.fetch(FetchDescriptor<BenchStill>())) ?? []
-        slipCount = slips.count
-        stillLine = stills.first.map { "\($0.stillName), cook \($0.cook?.lotCode ?? "empty")" } ?? "No still"
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: modelcontext-fetchcount
+            // focus: remainingSlips
+            let filed = ModelContext(modelContext.container)
+            let remainingSlips = try filed.fetchCount(FetchDescriptor<VoidSlip>())
+            let stills = try filed.fetch(FetchDescriptor<BenchStill>())
+            slipCount = remainingSlips
+            stillLine = stills.first.map { "\($0.stillName), cook \($0.cook?.lotCode ?? "empty")" } ?? "No still"
+            // endregion: modelcontext-fetchcount
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -114,15 +139,16 @@ private struct SplitFields: View {
     let stillLine: String
 
     var body: some View {
-        Section(cook.lotCode) {
-            LabeledContent("Distiller", value: cook.distillerName)
-            LabeledContent("Slips", value: ruleTitle("slips"))
-            LabeledContent("Still", value: ruleTitle("still"))
-        }
         if slipCount >= 0 {
             Section("Filed book") {
                 LabeledContent("Slips", value: "\(slipCount)")
                 Text(stillLine)
+            }
+        } else {
+            Section(cook.lotCode) {
+                LabeledContent("Distiller", value: cook.distillerName)
+                LabeledContent("Slips", value: ruleTitle("slips"))
+                LabeledContent("Still", value: ruleTitle("still"))
             }
         }
         Section {

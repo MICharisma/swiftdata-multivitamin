@@ -24,8 +24,11 @@ final class CopperStill {
     var stillName: String
     var smithName: String
     // The schema stores deny. Saving the deletion still removes the still.
+    // region: deny
+    // focus: .deny
     @Relationship(deleteRule: .deny, inverse: \ChargedCook.still)
     var cooks: [ChargedCook] = []
+    // endregion: deny
 
     init(stillName: String, smithName: String) {
         self.stillName = stillName
@@ -47,6 +50,7 @@ private struct PulledStill {
 
 private struct CopperStillEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var still: CopperStill?
     @State private var pulled: Result<PulledStill, any Error>?
     @State private var warning: String?
@@ -61,8 +65,10 @@ private struct CopperStillEditor: View {
                 "The save still removes the still. The charged cook remains, with an empty still line."
             ]
         ) {
-            if let still {
-                StillFields(still: still, schema: modelContext.container.schema)
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let still {
+                if pulled == nil { StillFields(still: still, schema: modelContext.container.schema) }
                 if let warning {
                     Label(warning, systemImage: "exclamationmark.triangle")
                 }
@@ -96,27 +102,41 @@ private struct CopperStillEditor: View {
         modelContext.insert(still)
         modelContext.insert(cook)
         still.cooks.append(cook)
-        try? modelContext.save()
-        self.still = still
+        do {
+            try modelContext.save()
+            self.still = still
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func pullCard(_ still: CopperStill) throws -> PulledStill {
         // This store does not enforce deny, so the desk reads the list itself.
+        // region: modelcontext-delete
+        // focus: delete(still)
         if let charged = still.cooks.first {
             warning = "Deny is on the list and \(charged.lotCode) is still charged. The store pulls the card anyway."
         }
         modelContext.delete(still)
         try modelContext.save()
+        // endregion: modelcontext-delete
 
+        // region: predicate
+        // focus: still == nil
         var uncharged = FetchDescriptor<ChargedCook>(
             predicate: #Predicate<ChargedCook> { $0.still == nil },
             sortBy: [SortDescriptor(\.lotCode)]
         )
         uncharged.fetchLimit = 10
+        // endregion: predicate
+        // region: freshfetch
+        // focus: freshFetch(uncharged)
         return PulledStill(
             stillsLeft: try modelContext.freshCount(CopperStill.self),
             unchargedCooks: try modelContext.freshFetch(uncharged).map(\.lotCode)
         )
+        // endregion: freshfetch
     }
 }
 

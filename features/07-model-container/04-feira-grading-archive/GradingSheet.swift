@@ -29,35 +29,47 @@ struct GradingArchive {
     /// Last season's sheets, written once with an ordinary configuration.
     static func season2025() throws -> GradingArchive {
         let archive = GradingArchive(fileURL: ScratchFolder.storeURL(named: "feira-grading-2025"))
+        // region: modelcontainer
+        // focus: ModelContainer
         let container = try ModelContainer(for: GradingSheet.self, configurations: ModelConfiguration(url: archive.fileURL))
         let context = ModelContext(container)
         context.insert(GradingSheet(sheetCode: "RV-2507", graderName: "Filipa Moura", grade: "Superior", stopperCount: 18_000))
         context.insert(GradingSheet(sheetCode: "RV-2508", graderName: "Filipa Moura", grade: "Extra", stopperCount: 6_500))
         try context.save()
+        // endregion: modelcontainer
         return archive
     }
 
     func openForReading() throws -> ModelContainer {
+        // region: modelconfiguration
+        // focus: allowsSave:
         try ModelContainer(
             for: GradingSheet.self,
             configurations: ModelConfiguration(url: fileURL, allowsSave: false)
         )
+        // endregion: modelconfiguration
     }
 
     func regrade(_ sheetCode: String, to grade: String, in container: ModelContainer) -> Result<Void, any Error> {
         let context = ModelContext(container)
+        // region: modelcontext-save
+        // focus: context.save
         return Result {
             let sheets = try context.fetch(FetchDescriptor<GradingSheet>(predicate: #Predicate { $0.sheetCode == sheetCode }))
             sheets.forEach { $0.grade = grade }
             try context.save()
+        // endregion: modelcontext-save
         }
     }
 }
 
 struct GradingSheetScreen: View {
     @State private var opened = Result { () throws -> (GradingArchive, ModelContainer) in
+        // region: result
+        // focus: openForReading()
         let archive = try GradingArchive.season2025()
         return (archive, try archive.openForReading())
+        // endregion: result
     }
 
     var body: some View {

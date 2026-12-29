@@ -59,8 +59,11 @@ private struct PlateauRollEditor: View {
         modelContext.insert(fruitiere)
         modelContext.insert(pellier)
         modelContext.insert(gaillard)
+        // region: array-append
+        // focus: notes.append
         fruitiere.notes.append(pellier)
         fruitiere.notes.append(gaillard)
+        // endregion: array-append
         self.fruitiere = fruitiere
     }
 }
@@ -76,15 +79,21 @@ private struct RollFields: View {
     var body: some View {
         Section(fruitiere.deskName) {
             LabeledContent("Cheesemaker", value: fruitiere.cheesemakerName)
+            // region: schema-relationship-maximummodelcount
+            // focus: maximumModelCount
             LabeledContent("To one", value: roll?.isToOneRelationship == true ? "Yes" : "No")
             LabeledContent("Maximum", value: countText(roll?.maximumModelCount))
             LabeledContent("Notes on the roll", value: "\(fruitiere.notes.count)")
+            // endregion: schema-relationship-maximummodelcount
         }
 
         Section("Deliveries") {
+            // region: foreach
+            // focus: persistentModelID
             ForEach(fruitiere.notes, id: \.persistentModelID) { note in
                 LabeledContent(note.farmName, value: "\(note.litres) litres, \(note.fruitiere?.deskName ?? "unlinked")")
             }
+            // endregion: foreach
         }
 
         Section {

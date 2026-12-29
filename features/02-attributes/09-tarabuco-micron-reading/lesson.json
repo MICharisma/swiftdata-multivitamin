@@ -1,0 +1,72 @@
+{
+  "title": "Tarabuco micron reading",
+  "source": "FiberSample.swift",
+  "steps": [
+    {
+      "label": "Name the class SwiftData expects back",
+      "api": "ValueTransformer",
+      "regions": [
+        {
+          "name": "valuetransformer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register the workshop’s micron conversion",
+      "api": "ValueTransformer.setValueTransformer",
+      "regions": [
+        {
+          "name": "valuetransformer-setvaluetransformer",
+          "role": "primary"
+        },
+        {
+          "name": "valuetransformer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Encode a measured sample into a secure archive",
+      "api": "NSKeyedArchiver",
+      "regions": [
+        {
+          "name": "nskeyedarchiver",
+          "role": "primary"
+        },
+        {
+          "name": "valuetransformer-setvaluetransformer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Limit decoding to a MicronReading",
+      "api": "NSKeyedUnarchiver",
+      "regions": [
+        {
+          "name": "nskeyedunarchiver",
+          "role": "primary"
+        },
+        {
+          "name": "nskeyedarchiver",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select the registered transformer for the reading",
+      "api": "@Attribute(.transformable)",
+      "regions": [
+        {
+          "name": "attribute-transformable",
+          "role": "primary"
+        },
+        {
+          "name": "nskeyedunarchiver",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

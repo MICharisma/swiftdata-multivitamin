@@ -16,8 +16,12 @@ struct CounterReadingScreen: View {
 
 private struct CounterReadingEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
+    // region: query
+    // focus: @Query
     @Query(sort: \BedestenCard.pipeCode) private var cards: [BedestenCard]
-    @State private var readAgain = false
+    // endregion: query
+    @State private var readings: [CounterReading] = []
 
     var body: some View {
         ScenarioChrome(
@@ -29,7 +33,9 @@ private struct CounterReadingEditor: View {
                 "A new context is a different card and reads the default aside."
             ]
         ) {
-            if cards.isEmpty {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if cards.isEmpty {
                 Button("Open the counter card", action: open)
             } else {
                 ForEach(cards) { card in
@@ -39,10 +45,20 @@ private struct CounterReadingEditor: View {
                         LabeledContent("Aside on this card", value: card.aside)
                     }
                 }
-                if readAgain {
-                    FreshCopy(openCards: cards)
+                if readings.isEmpty {
+                    Button("Read the card again") { readAgain() }
                 } else {
-                    Button("Read the card again") { readAgain = true }
+                    ForEach(readings) { result in
+                        Section(result.pipeCode) {
+                            LabeledContent("This context, same object", value: result.sameObject ? "Yes" : "No")
+                            LabeledContent("Aside from this context", value: result.liveAside)
+                            LabeledContent("New context, same object", value: result.sameObjectAcrossContexts ? "Yes" : "No")
+                            if let price = result.filedPrice {
+                                LabeledContent("Filed price", value: price, format: .currency(code: "TRY"))
+                            }
+                            LabeledContent("Aside from a new context", value: result.filedAside)
+                        }
+                    }
                 }
                 Section {
                     Text("Kemal Aydın cuts a spare lump at Sepetçi.")
@@ -60,26 +76,53 @@ private struct CounterReadingEditor: View {
             openedOn: GregorianDay.date(year: 2026, month: 4, day: 10, timeZoneIdentifier: "Europe/Istanbul"),
             aside: "Wrapped in newspaper"
         ))
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            storageError = error.localizedDescription
+        }
+    }
+
+    private func readAgain() {
+        do { readings = try CounterReading.compare(cards, in: modelContext) }
+        catch { storageError = error.localizedDescription }
     }
 }
 
-/// The @Query above reads through this view's context, so its rows are the open
-/// cards. The fresh copy below is fetched through a second context.
-private struct FreshCopy: View {
-    @Environment(\.modelContext) private var modelContext
-    let openCards: [BedestenCard]
+struct CounterReading: Identifiable {
+    let id: PersistentIdentifier
+    let pipeCode: String
+    let sameObject: Bool
+    let liveAside: String
+    let sameObjectAcrossContexts: Bool
+    let filedPrice: Int?
+    let filedAside: String
 
-    var body: some View {
-        let again = (try? modelContext.fetch(FetchDescriptor<BedestenCard>())) ?? []
-        let fresh = (try? modelContext.freshFetch(FetchDescriptor<BedestenCard>(sortBy: [SortDescriptor(\.pipeCode)]))) ?? []
-        Section("Read again") {
-            ForEach(Array(zip(openCards, fresh)), id: \.0.persistentModelID) { live, copy in
-                LabeledContent("This context, same object", value: again.contains { $0 === live } ? "Yes" : "No")
-                LabeledContent("Aside from this context", value: live.aside)
-                LabeledContent("New context, same object", value: live === copy ? "Yes" : "No")
-                LabeledContent("Aside from a new context", value: copy.aside.isEmpty ? "Empty" : copy.aside)
-            }
+    @MainActor static func compare(_ open: [BedestenCard], in context: ModelContext) throws -> [Self] {
+        // region: fetchdescriptor
+        // focus: context.freshFetch
+        let request = FetchDescriptor<BedestenCard>()
+        let again = try context.fetch(request)
+        let copies = try context.freshFetch(request)
+        // endregion: fetchdescriptor
+        // region: dictionary
+        // focus: persistentModelID
+        let byID = Dictionary(uniqueKeysWithValues: copies.map { ($0.persistentModelID, $0) })
+        return open.map { card in
+            let copy = byID[card.persistentModelID]
+        // endregion: dictionary
+            return Self(
+                id: card.persistentModelID,
+                pipeCode: card.pipeCode,
+                // region: expression
+                // focus: card === copy
+                sameObject: again.contains { $0 === card },
+                liveAside: card.aside,
+                sameObjectAcrossContexts: card === copy,
+                filedPrice: copy?.priceLira,
+                filedAside: copy.map { $0.aside.isEmpty ? "Empty" : $0.aside } ?? "Missing"
+                // endregion: expression
+            )
         }
     }
 }

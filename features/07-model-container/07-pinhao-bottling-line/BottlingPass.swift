@@ -22,27 +22,39 @@ final class BottlingPass {
 
 enum PinhaoLine {
     static func openStation(storeName: String) throws -> ModelContainer {
+        // region: modelconfiguration
+        // focus: storeName
         try ModelContainer(
             for: BottlingPass.self,
             configurations: ModelConfiguration(storeName, isStoredInMemoryOnly: true)
         )
+        // endregion: modelconfiguration
     }
 
     static func count<Model: PersistentModel>(_ type: Model.Type, in container: ModelContainer) throws -> Int {
+        // region: modelcontext-fetchcount
+        // focus: fetchCount
         try ModelContext(container).fetchCount(FetchDescriptor<Model>())
+        // endregion: modelcontext-fetchcount
     }
 
     /// The filler saves one pass, then every station opens its own container and counts.
     static func runLine() throws -> [StationReading] {
+        // region: modelcontext-save
+        // focus: context.save
         let filler = try openStation(storeName: "pinhao-line")
         let context = ModelContext(filler)
         context.insert(BottlingPass(station: "Filler", bottleCount: 1_200, stopperLot: "RV-2603-A"))
         try context.save()
+        // endregion: modelcontext-save
 
+        // region: modelcontainer
+        // focus: openStation
         let corker = try openStation(storeName: "pinhao-line")
         let labels = try openStation(storeName: "pinhao-labels")
         return try [("Filler", filler), ("Corker", corker), ("Label table", labels)].map { station, container in
             StationReading(station: station, passes: try count(BottlingPass.self, in: container))
+        // endregion: modelcontainer
         }
     }
 }

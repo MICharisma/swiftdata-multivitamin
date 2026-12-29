@@ -9,11 +9,14 @@ import SwiftUI
 
 @Model
 final class BiteNote {
+    // region: optional
+    // focus: String?
     var plateCode: String
     var groundName: String
     var minutesInBath: Int
     var foulBiteNote: String?
     var nextBathAt: Date?
+    // endregion: optional
 
     init(
         plateCode: String,
@@ -83,8 +86,11 @@ private struct BiteNoteEditor: View {
             plateCode: "HV-6",
             groundName: "hard ground",
             minutesInBath: 18,
+            // region: nil
+            // focus: nil
             foulBiteNote: foulBiteObserved && !trimmed.isEmpty ? trimmed : nil,
             nextBathAt: scheduleNextBath ? nextBathAt : nil
+            // endregion: nil
         )
         modelContext.insert(note)
         self.note = note
@@ -98,11 +104,14 @@ private struct BiteNoteFields: View {
         Section(note.plateCode) {
             LabeledContent("Ground", value: note.groundName)
             LabeledContent("Minutes in the bath", value: "\(note.minutesInBath)")
+            // region: optional-chaining
+            // focus: nextBathAt?.formatted
             LabeledContent("Foul-bite line", value: note.foulBiteNote ?? "Left blank")
             LabeledContent(
                 "Next bath",
                 value: note.nextBathAt?.formatted(date: .abbreviated, time: .shortened) ?? "Left blank"
             )
+            // endregion: optional-chaining
         }
 
         Section {

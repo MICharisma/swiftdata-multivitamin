@@ -9,7 +9,10 @@ import SwiftUI
 
 @Model
 final class RoadLot {
+    // region: attribute-spotlight
+    // focus: @Attribute(.spotlight)
     @Attribute(.spotlight) var lotName: String
+    // endregion: attribute-spotlight
     var deskName: String
     var clerkName: String
     var leavesOn: Date
@@ -69,16 +72,22 @@ private struct LotFields: View {
     let lot: RoadLot
     let schema: Schema
 
+    // region: schema-attribute-options
+    // focus: contains(.spotlight)
     private var marked: Bool {
         StoredAttribute.named("lotName", on: "RoadLot", in: schema)?.options.contains(.spotlight) == true
     }
+    // endregion: schema-attribute-options
 
     var body: some View {
         Section(lot.deskName) {
             LabeledContent("Clerk", value: lot.clerkName)
+            // region: labeledcontent
+            // focus: marked ?
             LabeledContent("Lot", value: lot.lotName)
             LabeledContent("Leaves", value: lot.leavesOn.formatted(date: .long, time: .omitted))
             LabeledContent("Spotlight", value: marked ? "Marked" : "Unmarked")
+            // endregion: labeledcontent
         }
 
         Section {

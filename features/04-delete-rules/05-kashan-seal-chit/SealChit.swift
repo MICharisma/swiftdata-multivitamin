@@ -21,8 +21,11 @@ final class WarrantCook {
 final class SealChit {
     var smithName: String
     var shopName: String
+    // region: cascade
+    // focus: .cascade
     @Relationship(deleteRule: .cascade, inverse: \WarrantCook.chit)
     var cook: WarrantCook?
+    // endregion: cascade
 
     init(smithName: String, shopName: String) {
         self.smithName = smithName
@@ -39,6 +42,7 @@ struct SealChitScreen: View {
 
 private struct SealChitEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var chit: SealChit?
     @State private var chitCount = -1
     @State private var cookCount = -1
@@ -53,7 +57,9 @@ private struct SealChitEditor: View {
                 "Voiding the chit deletes the cook it warrants."
             ]
         ) {
-            if let chit {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let chit {
                 ChitFields(chit: chit, schema: modelContext.container.schema, chitCount: chitCount, cookCount: cookCount)
                 if chitCount < 0 {
                     Button("Void the seal chit") {
@@ -74,16 +80,32 @@ private struct SealChitEditor: View {
         modelContext.insert(chit)
         modelContext.insert(cook)
         chit.cook = cook
-        try? modelContext.save()
-        self.chit = chit
+        do {
+            try modelContext.save()
+            self.chit = chit
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 
     private func voidChit(_ chit: SealChit) {
+        // region: modelcontext-delete
+        // focus: delete(chit)
         modelContext.delete(chit)
-        try? modelContext.save()
-        let filed = ModelContext(modelContext.container)
-        chitCount = (try? filed.fetchCount(FetchDescriptor<SealChit>())) ?? 0
-        cookCount = (try? filed.fetchCount(FetchDescriptor<WarrantCook>())) ?? 0
+        do {
+            try modelContext.save()
+        // endregion: modelcontext-delete
+            // region: modelcontext-fetchcount
+            // focus: WarrantCook
+            let filed = ModelContext(modelContext.container)
+            chitCount = try filed.fetchCount(FetchDescriptor<SealChit>())
+            cookCount = try filed.fetchCount(FetchDescriptor<WarrantCook>())
+            // endregion: modelcontext-fetchcount
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 
@@ -94,15 +116,16 @@ private struct ChitFields: View {
     let cookCount: Int
 
     var body: some View {
-        Section(chit.shopName) {
-            LabeledContent("Smith", value: chit.smithName)
-            LabeledContent("Rule", value: ruleTitle)
-            LabeledContent("Cook", value: chit.cook?.lotCode ?? "None")
-        }
         if chitCount >= 0 {
             Section("Filed book") {
                 LabeledContent("Chits", value: "\(chitCount)")
                 LabeledContent("Cooks", value: "\(cookCount)")
+            }
+        } else {
+            Section(chit.shopName) {
+                LabeledContent("Smith", value: chit.smithName)
+                LabeledContent("Rule", value: ruleTitle)
+                LabeledContent("Cook", value: chit.cook?.lotCode ?? "None")
             }
         }
         Section {

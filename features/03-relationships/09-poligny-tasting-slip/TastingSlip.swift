@@ -10,8 +10,11 @@ import SwiftUI
 @Model
 final class SlipTaster {
     var tasterName: String
+    // region: relationship
+    // focus: .taster
     @Relationship(inverse: \TastingSlip.taster)
     var slips: [TastingSlip] = []
+    // endregion: relationship
 
     init(tasterName: String) {
         self.tasterName = tasterName
@@ -21,8 +24,11 @@ final class SlipTaster {
 @Model
 final class SlipWheel {
     var code: String
+    // region: relationship-2
+    // focus: .wheel
     @Relationship(inverse: \TastingSlip.wheel)
     var slips: [TastingSlip] = []
+    // endregion: relationship-2
 
     init(code: String) {
         self.code = code
@@ -83,8 +89,11 @@ private struct TastingSlipEditor: View {
         modelContext.insert(taster)
         modelContext.insert(wheel)
         modelContext.insert(slip)
+        // region: relationship-3
+        // focus: slip.wheel
         slip.taster = taster
         slip.wheel = wheel
+        // endregion: relationship-3
         self.slip = slip
     }
 }
@@ -101,10 +110,13 @@ private struct SlipFields: View {
             LabeledContent("Wheel to one", value: toOne("wheel"))
         }
 
+        // region: array-count
+        // focus: slips.count
         Section("Inverses") {
             LabeledContent("On the taster", value: "\(slip.taster?.slips.count ?? 0)")
             LabeledContent("On the wheel", value: "\(slip.wheel?.slips.count ?? 0)")
         }
+        // endregion: array-count
 
         Section {
             Text("Claire Roux reprints the cave rack. The old list was called meules.")

@@ -29,20 +29,35 @@ struct SlipLookups: Equatable {
 
 enum MedinaCourier {
     static func lookUp(_ id: PersistentIdentifier, in desk: ModelContext, afterDeletingIn source: ModelContext) throws -> SlipLookups {
+        // region: registeredmodel-for
+        // focus: desk.registeredModel
         let before: CourierSlip? = desk.registeredModel(for: id)
+        // endregion: registeredmodel-for
+        // region: model-for
+        // focus: desk.model
         let materialized = desk.model(for: id) as? CourierSlip
         let bottles = materialized?.bottles
+        // endregion: model-for
+        // region: registeredmodel-for-3
+        // focus: desk.registeredModel
         let afterMaterialize: CourierSlip? = desk.registeredModel(for: id)
+        // endregion: registeredmodel-for-3
 
+        // region: modelcontext-delete
+        // focus: source.delete
         source.delete(source.model(for: id))
         try source.save()
+        // endregion: modelcontext-delete
 
+        // region: modelcontext-fetchcount
+        // focus: fetchCount
         return SlipLookups(
             registeredBefore: before != nil,
             modelForBottles: bottles,
             registeredAfter: afterMaterialize != nil,
             filedAfterVoid: try ModelContext(desk.container).fetchCount(FetchDescriptor<CourierSlip>())
         )
+        // endregion: modelcontext-fetchcount
     }
 }
 

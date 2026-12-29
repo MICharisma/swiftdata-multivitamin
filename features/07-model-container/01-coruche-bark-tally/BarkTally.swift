@@ -27,30 +27,42 @@ final class BarkTally {
 
 enum BarkTallyBook {
     static func open() throws -> ModelContainer {
+        // region: modelconfiguration
+        // focus: isStoredInMemoryOnly
         try ModelContainer(
             for: BarkTally.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
+        // endregion: modelconfiguration
     }
 }
 
 struct BarkTallyScreen: View {
+    // region: result
+    // focus: Result
     @State private var book = Result { try BarkTallyBook.open() }
+    // endregion: result
 
     var body: some View {
         switch book {
+        // region: switch
+        // focus: .success
         case .success(let container):
             BarkTallyDesk(storeLine: Self.describe(container))
                 .modelContainer(container)
         case .failure(let error):
             Text("The tally book did not open: \(error.localizedDescription)")
+        // endregion: switch
                 .foregroundStyle(.red)
         }
     }
 
     private static func describe(_ container: ModelContainer) -> String {
+        // region: modelconfiguration-isstoredinmemoryonly
+        // focus: isStoredInMemoryOnly
         guard let configuration = container.configurations.first else { return "No configuration" }
         return configuration.isStoredInMemoryOnly ? "In memory · \(configuration.name)" : configuration.url.path
+        // endregion: modelconfiguration-isstoredinmemoryonly
     }
 }
 

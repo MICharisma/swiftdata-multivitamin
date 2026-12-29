@@ -23,12 +23,16 @@ enum ComteFolder {
 struct ComteHandoverScreen: View {
     var body: some View {
         ComteHandoverEditor()
+            // region: inmemorystore
+            // focus: ComteFolder.types
             .inMemoryStore(for: ComteFolder.types)
+            // endregion: inmemorystore
     }
 }
 
 private struct ComteHandoverEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var laidOut = false
     @State private var fruitiereLine = ""
     @State private var vatLine = ""
@@ -45,7 +49,9 @@ private struct ComteHandoverEditor: View {
                 "After a save, each inverse still names the other side."
             ]
         ) {
-            if laidOut {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if laidOut {
                 FolderFields(
                     fruitiereLine: fruitiereLine,
                     vatLine: vatLine,
@@ -87,22 +93,36 @@ private struct ComteHandoverEditor: View {
         modelContext.insert(caveWheel)
         modelContext.insert(board)
         modelContext.insert(boardWheel)
+        // region: relationship
+        // focus: cave.wheels.append
         note.fruitiere = fruitiere
         vatWheel.vat = vat
         cave.wheels.append(caveWheel)
         board.wheel = boardWheel
-        try? modelContext.save()
+        // endregion: relationship
+        do {
+            // region: modelcontext-fetch
+            // focus: filed.fetch
+            try modelContext.save()
 
-        let filed = ModelContext(modelContext.container)
-        let notes = (try? filed.fetch(FetchDescriptor<MilkNote>())) ?? []
-        let wheels = (try? filed.fetch(FetchDescriptor<VatWheel>())) ?? []
-        let caveWheels = (try? filed.fetch(FetchDescriptor<CaveWheel>())) ?? []
-        let boards = (try? filed.fetch(FetchDescriptor<SpruceBoard>())) ?? []
-        fruitiereLine = notes.first?.fruitiere?.deskName ?? "Unlinked"
-        vatLine = wheels.first?.vat?.vatName ?? "Unlinked"
-        caveLine = caveWheels.first?.cave?.caveName ?? "Unlinked"
-        boardLine = boards.first.map { "\($0.boardCode) carries \($0.wheel?.code ?? "nothing")" } ?? "Unlinked"
-        laidOut = true
+            let filed = ModelContext(modelContext.container)
+            let notes = try filed.fetch(FetchDescriptor<MilkNote>())
+            let wheels = try filed.fetch(FetchDescriptor<VatWheel>())
+            let caveWheels = try filed.fetch(FetchDescriptor<CaveWheel>())
+            let boards = try filed.fetch(FetchDescriptor<SpruceBoard>())
+            // endregion: modelcontext-fetch
+            // region: optional-chaining
+            // focus: fruitiere?.deskName
+            fruitiereLine = notes.first?.fruitiere?.deskName ?? "Unlinked"
+            vatLine = wheels.first?.vat?.vatName ?? "Unlinked"
+            caveLine = caveWheels.first?.cave?.caveName ?? "Unlinked"
+            boardLine = boards.first.map { "\($0.boardCode) carries \($0.wheel?.code ?? "nothing")" } ?? "Unlinked"
+            // endregion: optional-chaining
+            laidOut = true
+        } catch {
+            modelContext.rollback()
+            storageError = error.localizedDescription
+        }
     }
 }
 

@@ -1,0 +1,58 @@
+{
+  "title": "Rousses young cave",
+  "source": "YoungCave.swift",
+  "steps": [
+    {
+      "label": "Pair the rack with the wheel’s cave",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put both wheels on the young rack",
+      "api": "Array.append",
+      "regions": [
+        {
+          "name": "array-append",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove only the cracked PL-03",
+      "api": "removeAll",
+      "regions": [
+        {
+          "name": "removeall",
+          "role": "primary"
+        },
+        {
+          "name": "array-append",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Contrast the surviving wheel with the cleared cave",
+      "api": "Optional chaining",
+      "regions": [
+        {
+          "name": "optional-chaining",
+          "role": "primary"
+        },
+        {
+          "name": "removeall",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

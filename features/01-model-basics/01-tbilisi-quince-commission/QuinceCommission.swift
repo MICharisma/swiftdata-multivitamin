@@ -7,6 +7,8 @@
 import SwiftData
 import SwiftUI
 
+// region: model
+// focus: @Model
 @Model
 final class QuinceCommission {
     var roomName: String
@@ -15,6 +17,7 @@ final class QuinceCommission {
     var plateCount: Int
     var impressionCount: Int
     var orderedOn: Date
+// endregion: model
 
     init(
         roomName: String,
@@ -65,6 +68,8 @@ private struct QuinceCommissionEditor: View {
     }
 
     private func openCommission() {
+        // region: modelcontext-insert
+        // focus: insert(commission)
         let commission = QuinceCommission(
             roomName: "Works on Paper, Georgian National Museum",
             curatorName: "Nino Beridze",
@@ -74,12 +79,16 @@ private struct QuinceCommissionEditor: View {
             orderedOn: GregorianDay.date(year: 2026, month: 3, day: 3, timeZoneIdentifier: "Asia/Tbilisi")
         )
         modelContext.insert(commission)
+        // endregion: modelcontext-insert
         self.commission = commission
     }
 }
 
 private struct CommissionFields: View {
+    // region: bindable
+    // focus: @Bindable
     @Bindable var commission: QuinceCommission
+    // endregion: bindable
 
     var body: some View {
         Section(commission.roomName) {

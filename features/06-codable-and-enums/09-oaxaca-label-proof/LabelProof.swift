@@ -19,11 +19,14 @@ private struct PrinterLabelDocument: Codable {
     var alcoholPercent: Double
     var bottleMillilitres: Int
 
+    // region: codingkeys
+    // focus: CodingKeys
     enum CodingKeys: String, CodingKey {
         case lotCode = "lote"
         case alcoholPercent = "alc_vol"
         case bottleMillilitres = "contenido_ml"
     }
+    // endregion: codingkeys
 
     init(label: BottleLabel) {
         lotCode = label.lotCode
@@ -31,9 +34,12 @@ private struct PrinterLabelDocument: Codable {
         bottleMillilitres = label.bottleMillilitres
     }
 
+    // region: codable
+    // focus: BottleLabel
     var label: BottleLabel {
         BottleLabel(lotCode: lotCode, alcoholPercent: alcoholPercent, bottleMillilitres: bottleMillilitres)
     }
+    // endregion: codable
 }
 
 @Model
@@ -46,14 +52,20 @@ final class LabelProof {
         self.label = label
     }
 
+    // region: jsondecoder
+    // focus: decode(PrinterLabelDocument.self
     static func importProof(_ document: Data, printerName: String) throws -> LabelProof {
         let proof = try JSONDecoder().decode(PrinterLabelDocument.self, from: document)
         return LabelProof(printerName: printerName, label: proof.label)
     }
+    // endregion: jsondecoder
 
+    // region: jsonencoder
+    // focus: PrinterLabelDocument(label:
     func exportDocument() throws -> Data {
         try JSONEncoder().encode(PrinterLabelDocument(label: label))
     }
+    // endregion: jsonencoder
 }
 
 struct LabelProofScreen: View {

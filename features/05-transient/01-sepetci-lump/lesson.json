@@ -1,0 +1,44 @@
+{
+  "title": "Sepetçi lump card",
+  "source": "SepetciLump.swift",
+  "steps": [
+    {
+      "label": "Leave the grey seam warning on Kemal’s open card",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the durable lump code from another context",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check whether the warning ever became a column",
+      "api": "Schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

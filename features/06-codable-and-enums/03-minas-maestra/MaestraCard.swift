@@ -7,16 +7,22 @@
 import SwiftData
 import SwiftUI
 
+// region: codable
+// focus: Codable
 struct PalenqueAddress: Codable, Equatable {
     var village: String
     var district: String
 }
+// endregion: codable
 
+// region: codable-2
+// focus: address: PalenqueAddress
 struct MaestraSignature: Codable, Equatable {
     var fullName: String
     var palenqueName: String
     var address: PalenqueAddress
 }
+// endregion: codable-2
 
 @Model
 final class MaestraCard {
@@ -37,7 +43,10 @@ struct MaestraCardScreen: View {
 
 private struct MaestraBook: View {
     @Environment(\.modelContext) private var modelContext
+    // region: query
+    // focus: @Query
     @Query(sort: [SortDescriptor(\MaestraCard.lotCode)]) private var cards: [MaestraCard]
+    // endregion: query
     @State private var receipt = ""
 
     var body: some View {
@@ -59,11 +68,14 @@ private struct MaestraBook: View {
             }
             Button("Sign the fermentation book") {
                 guard cards.isEmpty else { return }
+                // region: modelcontext-insert
+                // focus: signature: signature
                 let address = PalenqueAddress(village: "Santa Catarina Minas", district: "Ocotlán")
                 let signature = MaestraSignature(fullName: "Lucía Hernández", palenqueName: "Palenque del Guayabo", address: address)
                 modelContext.insert(MaestraCard(lotCode: "SC-26", signature: signature))
                 do {
                     try modelContext.save()
+                // endregion: modelcontext-insert
                     receipt = try modelContext.freshFirst(MaestraCard.self)?.signature.address.village ?? "No signature"
                 } catch { receipt = error.localizedDescription }
             }

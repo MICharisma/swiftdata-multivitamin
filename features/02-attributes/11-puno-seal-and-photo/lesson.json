@@ -1,0 +1,44 @@
+{
+  "title": "Puno seal and photo",
+  "source": "BalePack.swift",
+  "steps": [
+    {
+      "label": "Keep the seal inline while marking the larger photograph",
+      "api": "@Attribute(.externalStorage)",
+      "regions": [
+        {
+          "name": "attribute-externalstorage",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the storage rule by field name",
+      "api": "Schema.Attribute.options",
+      "regions": [
+        {
+          "name": "schema-attribute-options",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-externalstorage",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both payloads on the same road slip",
+      "api": "Data.count",
+      "regions": [
+        {
+          "name": "data-count",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute-options",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

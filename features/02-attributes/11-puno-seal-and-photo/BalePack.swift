@@ -15,8 +15,11 @@ enum BaleBytes {
 @Model
 final class BalePack {
     var baleCode: String
+    // region: attribute-externalstorage
+    // focus: @Attribute(.externalStorage)
     var waxSeal: Data
     @Attribute(.externalStorage) var scalePhoto: Data
+    // endregion: attribute-externalstorage
 
     init(baleCode: String, waxSeal: Data, scalePhoto: Data) {
         self.baleCode = baleCode
@@ -71,14 +74,20 @@ private struct PackFields: View {
     let pack: BalePack
     let schema: Schema
 
+    // region: schema-attribute-options
+    // focus: .options.contains
     private func external(_ name: String) -> Bool {
         StoredAttribute.named(name, on: "BalePack", in: schema)?.options.contains(.externalStorage) == true
     }
+    // endregion: schema-attribute-options
 
     var body: some View {
         Section("Bale \(pack.baleCode)") {
+            // region: data-count
+            // focus: external("scalePhoto")
             LabeledContent("Wax seal", value: "\(pack.waxSeal.count) bytes, \(external("waxSeal") ? "outside the row" : "in the row")")
             LabeledContent("Scale photo", value: "\(pack.scalePhoto.count) bytes, \(external("scalePhoto") ? "outside the row" : "in the row")")
+            // endregion: data-count
         }
     }
 }

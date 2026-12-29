@@ -1,0 +1,58 @@
+{
+  "title": "Yazd morning folder",
+  "source": "RosewaterHandover.swift",
+  "steps": [
+    {
+      "label": "File the four sources before taking their identifiers",
+      "api": "persistentModelID",
+      "regions": [
+        {
+          "name": "persistentmodelid",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Hand only stable identifiers to the folder auditor",
+      "api": "@ModelActor",
+      "regions": [
+        {
+          "name": "modelactor",
+          "role": "primary"
+        },
+        {
+          "name": "persistentmodelid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve and delete four different sources in one save",
+      "api": "ModelContext.model(for:)",
+      "regions": [
+        {
+          "name": "modelcontext-model-for",
+          "role": "primary"
+        },
+        {
+          "name": "modelactor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the slips and report the three surviving links",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-model-for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

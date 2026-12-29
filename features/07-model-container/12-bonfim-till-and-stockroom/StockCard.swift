@@ -42,28 +42,43 @@ struct StockroomReading: Equatable {
 enum BonfimCounters {
     /// The till and the stockroom each open their own container on the shop's file.
     static func sellTwoBottles(in file: BonfimStockFile) throws -> StockroomReading {
+        // region: modelcontainer
+        // focus: file.openContainer
         let till = try file.openContainer()
         let stockroom = try file.openContainer()
+        // endregion: modelcontainer
 
         let tillContext = ModelContext(till)
+        // region: modelcontext-insert
+        // focus: tillContext.insert
         tillContext.insert(StockCard(bottleName: "Vale Escuro Vintage 2022", bottlesOnHand: 6, lastCountedBy: "Rui Teixeira"))
         try tillContext.save()
+        // endregion: modelcontext-insert
 
         let stockroomContext = ModelContext(stockroom)
+        // region: modelcontext-fetch
+        // focus: stockroomContext.fetch
         guard let heldCard = try stockroomContext.fetch(FetchDescriptor<StockCard>()).first,
               let tillCard = try tillContext.fetch(FetchDescriptor<StockCard>()).first else {
             throw CocoaError(.fileReadNoSuchFile)
         }
+        // endregion: modelcontext-fetch
 
         tillCard.bottlesOnHand -= 2
+        // region: modelcontext-save
+        // focus: tillContext.save
         tillCard.lastCountedBy = "Till, sale to Tasca da Graça"
         try tillContext.save()
+        // endregion: modelcontext-save
 
+        // region: keypath
+        // focus: BonfimStockFile.read
         return StockroomReading(
             heldCard: heldCard.bottlesOnHand,
             newContext: try BonfimStockFile.read(\.bottlesOnHand, through: stockroom) ?? 0,
             countedBy: try BonfimStockFile.read(\.lastCountedBy, through: stockroom)
         )
+        // endregion: keypath
     }
 }
 

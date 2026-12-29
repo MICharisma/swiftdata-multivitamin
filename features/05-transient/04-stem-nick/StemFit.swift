@@ -12,7 +12,10 @@ final class StemFit {
     var wood: String
     var fitterName: String
     var fittedOn: Date
+    // region: transient
+    // focus: @Transient
     @Transient var nick: String = "Still in the cloth"
+    // endregion: transient
 
     init(wood: String, fitterName: String, fittedOn: Date, nick: String = "Still in the cloth") {
         self.wood = wood
@@ -31,6 +34,7 @@ struct StemFitScreen: View {
 
 private struct StemFitEditor: View {
     @Environment(\.modelContext) private var modelContext
+    @State private var storageError: String?
     @State private var stem: StemFit?
     @State private var liveNick = ""
     @State private var filedWood = ""
@@ -46,7 +50,9 @@ private struct StemFitEditor: View {
                 "A new context reads that default, not the nick Halime set."
             ]
         ) {
-            if let stem {
+            if let storageError {
+                Text(storageError).foregroundStyle(.red)
+            } else if let stem {
                 StemFields(stem: stem, liveNick: liveNick, filedWood: filedWood, filedNick: filedNick)
                 if filedWood.isEmpty {
                     Button("File the stem card") {
@@ -73,11 +79,21 @@ private struct StemFitEditor: View {
     }
 
     private func file(_ stem: StemFit) {
-        try? modelContext.save()
-        liveNick = stem.nick
-        let filed = try? modelContext.freshFirst(StemFit.self)
-        filedWood = filed?.wood ?? "Missing"
-        filedNick = filed?.nick ?? "Missing"
+        do {
+            // region: modelcontext-save
+            // focus: liveNick
+            try modelContext.save()
+            liveNick = stem.nick
+            // endregion: modelcontext-save
+            // region: freshfirst
+            // focus: filed?.nick
+            let filed = try modelContext.freshFirst(StemFit.self)
+            filedWood = filed?.wood ?? "Missing"
+            filedNick = filed?.nick ?? "Missing"
+            // endregion: freshfirst
+        } catch {
+            storageError = error.localizedDescription
+        }
     }
 }
 

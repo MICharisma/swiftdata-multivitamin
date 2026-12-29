@@ -1,0 +1,58 @@
+{
+  "title": "Morning handover folder",
+  "source": "MorningHandover.swift",
+  "steps": [
+    {
+      "label": "Collect the four model types for the morning folder",
+      "api": "PersistentModel.Type",
+      "regions": [
+        {
+          "name": "persistentmodel-type",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the joint store from that type list",
+      "api": "inMemoryStore",
+      "regions": [
+        {
+          "name": "inmemorystore",
+          "role": "primary"
+        },
+        {
+          "name": "persistentmodel-type",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the four slips independently",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "inmemorystore",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bring the study, job, sheets and price together on screen",
+      "api": "String interpolation",
+      "regions": [
+        {
+          "name": "string-interpolation",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

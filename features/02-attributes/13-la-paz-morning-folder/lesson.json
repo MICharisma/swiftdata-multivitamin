@@ -1,0 +1,58 @@
+{
+  "title": "La Paz morning folder",
+  "source": "ShawlHandover.swift",
+  "steps": [
+    {
+      "label": "Open one book for the four documents",
+      "api": "inMemoryStore",
+      "regions": [
+        {
+          "name": "inmemorystore",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check an option on its owning model",
+      "api": "Schema.Attribute.Option",
+      "regions": [
+        {
+          "name": "schema-attribute-option",
+          "role": "primary"
+        },
+        {
+          "name": "inmemorystore",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace the original weight name alongside the unique ear mark",
+      "api": "Schema.Attribute.originalName",
+      "regions": [
+        {
+          "name": "schema-attribute-originalname",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute-option",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Contrast the dye policy with Mariela’s spoken markup",
+      "api": "@Attribute(.ephemeral)",
+      "regions": [
+        {
+          "name": "attribute-ephemeral",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute-option",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

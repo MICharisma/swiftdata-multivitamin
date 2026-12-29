@@ -14,6 +14,13 @@ SwiftData sibling of
 | Active ingredient | SwiftData (macOS 14 API) |
 | Catalog | One SwiftUI screen per scenario |
 
+[Read the highlighted examples](https://micharisma.github.io/swiftdata-multivitamin/) · [Combine two vitamins](https://micharisma.github.io/multivitamin-web/#/combinations)
+
+Follow a chapter in order to see how the work changes hands. In ModelContext,
+start with Fadma’s cracking tally, try discarding a scorched pan, then see
+which records Leila can read when she closes the folder. Each screen starts
+with its own data so you can also jump straight to the last example.
+
 ## Why
 
 The official SwiftData docs explain each feature well, but most of their
@@ -54,7 +61,8 @@ features/
   01-model-basics/
     README.md                      the chain and its 13 slots
     01-tbilisi-quince-commission/
-      QuinceCommission.swift      the model and its SwiftUI screen
+      lesson.json                  ordered steps and highlights
+      QuinceCommission.swift       the model and its SwiftUI screen
       README.md
 ```
 

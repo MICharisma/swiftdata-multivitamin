@@ -30,22 +30,34 @@ final class MicronReadingTransformer: ValueTransformer {
     static let transformerName = NSValueTransformerName("MicronReadingTransformer")
 
     // The attribute's stored class is MicronReading. Returning NSData here makes insert fail.
+    // region: valuetransformer
+    // focus: transformedValueClass
     override class func transformedValueClass() -> AnyClass { MicronReading.self }
     override class func allowsReverseTransformation() -> Bool { true }
+    // endregion: valuetransformer
 
+    // region: valuetransformer-setvaluetransformer
+    // focus: setValueTransformer
     static func register() {
         ValueTransformer.setValueTransformer(MicronReadingTransformer(), forName: transformerName)
     }
+    // endregion: valuetransformer-setvaluetransformer
 
+    // region: nskeyedarchiver
+    // focus: requiringSecureCoding
     override func transformedValue(_ value: Any?) -> Any? {
         guard let reading = value as? MicronReading else { return nil }
         return try? NSKeyedArchiver.archivedData(withRootObject: reading, requiringSecureCoding: true)
     }
+    // endregion: nskeyedarchiver
 
+    // region: nskeyedunarchiver
+    // focus: unarchivedObject
     override func reverseTransformedValue(_ value: Any?) -> Any? {
         guard let data = value as? Data else { return nil }
         return try? NSKeyedUnarchiver.unarchivedObject(ofClass: MicronReading.self, from: data)
     }
+    // endregion: nskeyedunarchiver
 }
 
 @Model
@@ -53,7 +65,10 @@ final class FiberSample {
     var sampleCode: String
     var weaverName: String
     var workshopName: String
+    // region: attribute-transformable
+    // focus: .transformable(by:
     @Attribute(.transformable(by: MicronReadingTransformer.self)) var reading: MicronReading
+    // endregion: attribute-transformable
     var sampledOn: Date
 
     init(sampleCode: String, weaverName: String, workshopName: String, reading: MicronReading, sampledOn: Date) {

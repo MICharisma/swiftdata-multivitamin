@@ -9,7 +9,10 @@ import SwiftUI
 
 @Model
 final class ShearingLicense {
+    // region: attribute-unique
+    // focus: @Attribute(.unique)
     @Attribute(.unique) var earMark: String
+    // endregion: attribute-unique
     var communityName: String
     var clerkName: String
     var conditionNote: String
@@ -78,16 +81,22 @@ private struct LicenseFields: View {
     let license: ShearingLicense
     let schema: Schema
 
+    // region: schema-entity-uniquenessconstraints
+    // focus: uniquenessConstraints
     private var constraint: String {
         let rows = schema.entities.first { $0.name == "ShearingLicense" }?.uniquenessConstraints ?? []
         return rows.map { $0.joined(separator: ", ") }.joined(separator: "; ")
     }
+    // endregion: schema-entity-uniquenessconstraints
 
     var body: some View {
         Section(license.communityName) {
+            // region: labeledcontent
+            // focus: license.earMark
             LabeledContent("Clerk", value: license.clerkName)
             LabeledContent("Ear mark", value: license.earMark)
             LabeledContent("Condition", value: license.conditionNote)
+            // endregion: labeledcontent
             LabeledContent("Shorn", value: license.shornOn.formatted(date: .long, time: .omitted))
         }
 

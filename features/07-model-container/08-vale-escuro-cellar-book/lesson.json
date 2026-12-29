@@ -1,0 +1,58 @@
+{
+  "title": "Vale Escuro cellar book",
+  "source": "CellarPallet.swift",
+  "steps": [
+    {
+      "label": "Give each aisle counter the shared container",
+      "api": "actor",
+      "regions": [
+        {
+          "name": "actor",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Make the writing context inside its actor",
+      "api": "ModelContext",
+      "regions": [
+        {
+          "name": "modelcontext",
+          "role": "primary"
+        },
+        {
+          "name": "actor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send both aisles to work and add their totals",
+      "api": "async let",
+      "regions": [
+        {
+          "name": "async-let",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display the pallets in code order",
+      "api": "@Query",
+      "regions": [
+        {
+          "name": "query",
+          "role": "primary"
+        },
+        {
+          "name": "async-let",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

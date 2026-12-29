@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar correction line",
+  "source": "CorrectionLine.swift",
+  "steps": [
+    {
+      "label": "Trace the first link from cook to line",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Follow the line down to its correction note",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade-2",
+          "role": "primary"
+        },
+        {
+          "name": "cascade",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove only the root cook",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "cascade-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check all three levels in the saved store",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

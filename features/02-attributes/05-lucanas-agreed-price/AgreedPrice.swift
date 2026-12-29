@@ -12,7 +12,10 @@ final class AgreedPrice {
     var payee: String
     var payer: String
     var clerkName: String
+    // region: attribute-preservevalueondeletion
+    // focus: @Attribute(.preserveValueOnDeletion)
     @Attribute(.preserveValueOnDeletion) var agreedSoles: Int
+    // endregion: attribute-preservevalueondeletion
     var agreedOn: Date
 
     init(payee: String, payer: String, clerkName: String, agreedSoles: Int, agreedOn: Date) {
@@ -72,16 +75,27 @@ private struct PriceFields: View {
     let price: AgreedPrice
     let schema: Schema
 
-    private var marked: Bool {
-        StoredAttribute.named("agreedSoles", on: "AgreedPrice", in: schema)?.options.contains(.preserveValueOnDeletion) == true
+    // region: switch
+    // focus: return switch
+    private var retention: String {
+        let soles = StoredAttribute.named("agreedSoles", on: "AgreedPrice", in: schema)
+        return switch soles?.options.contains(.preserveValueOnDeletion) {
+        case true: "Keep the soles"
+        case false: "Unmarked"
+        case nil: "Price field missing"
+        }
+    // endregion: switch
     }
 
     var body: some View {
         Section(price.payee) {
             LabeledContent("Clerk", value: price.clerkName)
             LabeledContent("Payer", value: price.payer)
+            // region: labeledcontent
+            // focus: retention
             LabeledContent("Soles", value: "\(price.agreedSoles)")
-            LabeledContent("If the line is struck", value: marked ? "Keep the soles" : "Unmarked")
+            LabeledContent("If the line is struck", value: retention)
+            // endregion: labeledcontent
         }
     }
 }

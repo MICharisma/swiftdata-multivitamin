@@ -1,0 +1,58 @@
+{
+  "title": "Essaouira press autosave",
+  "source": "PressRun.swift",
+  "steps": [
+    {
+      "label": "Compare the press desk with a new context",
+      "api": "autosaveEnabled",
+      "regions": [
+        {
+          "name": "autosaveenabled",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Hold the ten litres for a manual save",
+      "api": "autosaveEnabled",
+      "regions": [
+        {
+          "name": "autosaveenabled-2",
+          "role": "primary"
+        },
+        {
+          "name": "autosaveenabled",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the barrel book before saving",
+      "api": "freshCount",
+      "regions": [
+        {
+          "name": "freshcount",
+          "role": "primary"
+        },
+        {
+          "name": "autosaveenabled-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save and count the run from a second context",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "freshcount",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

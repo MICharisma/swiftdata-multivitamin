@@ -27,12 +27,15 @@ struct SaveReceipt: Equatable, Sendable {
     let deleted: [PersistentIdentifier]
 
     init(_ notification: Notification) {
+        // region: modelcontext-notificationkey
+        // focus: .insertedIdentifiers
         func identifiers(_ key: ModelContext.NotificationKey) -> [PersistentIdentifier] {
             notification.userInfo?[key.rawValue] as? [PersistentIdentifier] ?? []
         }
         inserted = identifiers(.insertedIdentifiers)
         updated = identifiers(.updatedIdentifiers)
         deleted = identifiers(.deletedIdentifiers)
+        // endregion: modelcontext-notificationkey
     }
 
     var line: String {
@@ -42,17 +45,23 @@ struct SaveReceipt: Equatable, Sendable {
 
 enum ZitounAtelier {
     static func morning(in context: ModelContext) throws {
+        // region: modelcontext-insert
+        // focus: context.insert
         let nightCream = CreamBatch(batchCode: "ZT-311", product: "Argan night cream", arganMillilitres: 400)
         let soap = CreamBatch(batchCode: "ZT-312", product: "Black soap with argan", arganMillilitres: 150)
         context.insert(nightCream)
         context.insert(soap)
         try context.save()
+        // endregion: modelcontext-insert
 
+        // region: modelcontext-save
+        // focus: context.save
         nightCream.arganMillilitres = 450
         try context.save()
 
         context.delete(soap)
         try context.save()
+        // endregion: modelcontext-save
     }
 }
 
@@ -65,6 +74,7 @@ struct CreamBatchScreen: View {
 private struct SaveLedgerDesk: View {
     @Environment(\.modelContext) private var modelContext
     @State private var receipts: [SaveReceipt] = []
+    @State private var failure: String?
 
     var body: some View {
         ScenarioChrome(
@@ -80,13 +90,20 @@ private struct SaveLedgerDesk: View {
                 ForEach(Array(receipts.enumerated()), id: \.offset) { index, receipt in
                     LabeledContent("Save \(index + 1)", value: receipt.line)
                 }
-                Button("Work the morning batches") { try? ZitounAtelier.morning(in: modelContext) }
-                    .disabled(!receipts.isEmpty)
+                Button("Work the morning batches") {
+                    do { try ZitounAtelier.morning(in: modelContext) }
+                    catch { failure = error.localizedDescription }
+                }
+                .disabled(!receipts.isEmpty || failure != nil)
+                if let failure { Text(failure).foregroundStyle(.red) }
             }
         }
+        // region: modelcontext-didsave
+        // focus: ModelContext.didSave
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { notification in
             guard (notification.object as? ModelContext) === modelContext else { return }
             receipts.append(SaveReceipt(notification))
         }
+        // endregion: modelcontext-didsave
     }
 }

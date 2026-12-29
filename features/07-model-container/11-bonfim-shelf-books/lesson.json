@@ -1,0 +1,58 @@
+{
+  "title": "Bonfim shelf books",
+  "source": "ShelfBottle.swift",
+  "steps": [
+    {
+      "label": "Carry a file URL only for books that need it",
+      "api": "enum",
+      "regions": [
+        {
+          "name": "enum",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match each shelf with its configuration",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "enum",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Seed the lodge copy before opening it for reading",
+      "api": "if case",
+      "regions": [
+        {
+          "name": "if-case",
+          "role": "primary"
+        },
+        {
+          "name": "switch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write the first price list through a writable container",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        },
+        {
+          "name": "if-case",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}
