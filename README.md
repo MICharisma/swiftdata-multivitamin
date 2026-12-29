@@ -2,7 +2,7 @@
 
 Thirteen samples of healthy code for each feature of SwiftData. This is the
 SwiftData sibling of
-[Stimulus Multivitamin](https://github.com/mikeymicrophone/stimulus-multivitamin).
+[Stimulus Multivitamin](https://github.com/MICharisma/stimulus-multivitamin).
 
 | Supplement Facts | |
 | --- | --- |
@@ -10,7 +10,7 @@ SwiftData sibling of
 | Servings per feature | 13 |
 | Features | 21 |
 | Scenarios | 273 |
-| Bottled | 78 |
+| Bottled | 104 |
 | Active ingredient | SwiftData (macOS 14 API) |
 | Catalog | One SwiftUI screen per scenario |
 
@@ -28,8 +28,8 @@ feature carry a job from one desk to the next.
 Every scenario uses real, domain-meaningful names. You will not find
 placeholder names here.
 
-The bottle is not full yet: 21 features, 13 scenarios each, 78 of 273 bottled.
-@Model basics, attributes, relationships, delete rules, @Transient, and Codable and enum properties are full. The other features are named and waiting.
+The bottle is not full yet: 21 features, 13 scenarios each, 104 of 273 bottled.
+@Model basics, attributes, relationships, delete rules, @Transient, Codable and enum properties, ModelContainer and ModelConfiguration, and ModelContext are full. The other features are named and waiting.
 
 ## Run the catalog
 
@@ -39,8 +39,9 @@ swift run SwiftDataMultivitamin
 ```
 
 `swift test` checks the bottled scenarios. `swift run` opens the catalog.
-Each bottled scenario is one screen, with its own in-memory store. The
-chain is the story and the field values, not one shared database.
+Each screen has its own store. Most run in memory. The container lessons
+that reopen files use separate temporary folders, removed on normal exit.
+The story and field values connect the screens.
 
 The app targets macOS 14. This chunk was built and tested with Xcode 27
 on this machine.
@@ -65,8 +66,8 @@ features/
 4. [Delete rules](features/04-delete-rules/) — 13 of 13 bottled
 5. [@Transient](features/05-transient/) — 13 of 13 bottled
 6. [Codable and enum properties](features/06-codable-and-enums/) — 13 of 13 bottled
-7. ModelContainer and ModelConfiguration
-8. ModelContext — insert, save, autosave, rollback
+7. [ModelContainer and ModelConfiguration](features/07-model-container/) — 13 of 13 bottled
+8. [ModelContext](features/08-model-context/) — 13 of 13 bottled
 9. @Query
 10. #Predicate
 11. FetchDescriptor — sort, limit, offset, properties to fetch
