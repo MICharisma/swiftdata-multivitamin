@@ -14,7 +14,7 @@ SwiftData sibling of
 | Active ingredient | SwiftData (macOS 14 API) |
 | Catalog | One SwiftUI screen per scenario |
 
-[Read the highlighted examples](https://micharisma.github.io/swiftdata-multivitamin/) · [Combine two vitamins](https://micharisma.github.io/multivitamin-web/#/combinations)
+[Read the highlighted examples](https://micharisma.github.io/swiftdata-multivitamin/) · [Choose a story](https://micharisma.github.io/swiftdata-multivitamin/#/stories?catalog=swiftdata) · [Combine two vitamins](https://micharisma.github.io/multivitamin-web/#/combinations)
 
 Follow a chapter in order to see how the work changes hands. In ModelContext,
 start with Fadma’s cracking tally, try discarding a scorched pan, then see

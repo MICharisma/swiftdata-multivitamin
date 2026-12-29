@@ -1,0 +1,474 @@
+[
+  {
+    "id": "quince-edition",
+    "title": "Forty impressions of a quince branch",
+    "intro": "Nino’s commission travels from the drawing desk to suppliers and back. The shop has to tell a batch, a proof and a registered impression apart.",
+    "stops": [
+      {
+        "slot": "F01E01",
+        "task": "Open the commission in Tbilisi and change the number of plates."
+      },
+      {
+        "slot": "F01E02",
+        "task": "Let the Legnica bench reject a ticket it cannot cut."
+      },
+      {
+        "slot": "F01E03",
+        "task": "Write an etcher’s note with the optional lines blank. Try again with a foul-bite note."
+      },
+      {
+        "slot": "F01E04",
+        "task": "Adjust the ink grind in Barcelona and restore the house batch."
+      },
+      {
+        "slot": "F01E05",
+        "task": "Test half a point more moisture in the Fabriano paper."
+      },
+      {
+        "slot": "F01E06",
+        "task": "Check that the crate and waybill can leave Verona independently."
+      },
+      {
+        "slot": "F01E07",
+        "task": "Read the briefing aloud. Look for the fields it draws on."
+      },
+      {
+        "slot": "F01E08",
+        "task": "Match the returned plate to its original receipt."
+      },
+      {
+        "slot": "F01E09",
+        "task": "Change the second grind and make sure the first mill stays put."
+      },
+      {
+        "slot": "F01E10",
+        "task": "Ask which two records the mill store actually recognizes."
+      },
+      {
+        "slot": "F01E11",
+        "task": "Revise the price and read the listing on the Vera shelf."
+      },
+      {
+        "slot": "F01E12",
+        "task": "Register the Albertina slip. Which two readings distinguish registration from a save?"
+      },
+      {
+        "slot": "F01E13",
+        "task": "Open the handover folder and match the edition, sheets and asking price."
+      }
+    ]
+  },
+  {
+    "id": "shawl",
+    "title": "One shawl, two licenses",
+    "intro": "Florentina’s first card identifies vicuña LQ-184. See what happens to its mark, price and weighing record when a second card arrives in Lucanas.",
+    "stops": [
+      {
+        "slot": "F02E01",
+        "task": "Read the constraint that identifies the animal."
+      },
+      {
+        "slot": "F02E02",
+        "task": "Compare the weigh photo with its storage setting."
+      },
+      {
+        "slot": "F02E03",
+        "task": "Inspect the search flag on the Puno lot."
+      },
+      {
+        "slot": "F02E04",
+        "task": "Check which dye notes carry a storage policy."
+      },
+      {
+        "slot": "F02E05",
+        "task": "Follow the agreed 480 soles into the retention setting."
+      },
+      {
+        "slot": "F02E06",
+        "task": "Find the old column underneath the new ledger name."
+      },
+      {
+        "slot": "F02E07",
+        "task": "Compare the two printings of the season’s ledger."
+      },
+      {
+        "slot": "F02E08",
+        "task": "Read the price alongside a markup spoken only at the counter."
+      },
+      {
+        "slot": "F02E09",
+        "task": "Inspect how the micron reading crosses the storage boundary."
+      },
+      {
+        "slot": "F02E10",
+        "task": "Check the options attached to the Puno bale code."
+      },
+      {
+        "slot": "F02E11",
+        "task": "Compare storage for the small seal and the weigh photo."
+      },
+      {
+        "slot": "F02E12",
+        "task": "File both licenses and check which identifier remains."
+      },
+      {
+        "slot": "F02E13",
+        "task": "Close the folder in La Paz. Separate the filed facts from the spoken markup."
+      }
+    ]
+  },
+  {
+    "id": "wheel",
+    "title": "A wheel for Besançon",
+    "intro": "At the farm, Hélène has a note for 86 litres of milk and no dairy name yet. Each relationship adds a new way to find the finished wheel.",
+    "stops": [
+      {
+        "slot": "F03E01",
+        "task": "Connect the first milk note to the dairy and check the roll."
+      },
+      {
+        "slot": "F03E02",
+        "task": "Read back the dairy from each supplier’s own note."
+      },
+      {
+        "slot": "F03E03",
+        "task": "Put a visiting producer beside a member in the book."
+      },
+      {
+        "slot": "F03E04",
+        "task": "Fill the vat from one end of the relationship. Check the other end for duplicates."
+      },
+      {
+        "slot": "F03E05",
+        "task": "Take a young wheel off the rack and see what the cave still owns."
+      },
+      {
+        "slot": "F03E06",
+        "task": "Inspect both boards after the spruce changes hands."
+      },
+      {
+        "slot": "F03E07",
+        "task": "Compare the card’s minimum buyer count with what was actually filed."
+      },
+      {
+        "slot": "F03E08",
+        "task": "Ask the jury for its wheels through a predicate."
+      },
+      {
+        "slot": "F03E09",
+        "task": "Follow a tasting slip in both directions."
+      },
+      {
+        "slot": "F03E10",
+        "task": "Check which relationship name the older rack used."
+      },
+      {
+        "slot": "F03E11",
+        "task": "Compare the guest and member entries on a reprinted roll."
+      },
+      {
+        "slot": "F03E12",
+        "task": "Move Claire’s wheel and check both racks."
+      },
+      {
+        "slot": "F03E13",
+        "task": "Read the surviving links on Chantal’s supper counter."
+      }
+    ]
+  },
+  {
+    "id": "rosewater",
+    "title": "The rosewater that reached Yazd",
+    "intro": "Four baskets of petals become eighteen litres in Qamsar. Learn which cards a kitchen can still trace when a clerk tears up part of the record.",
+    "stops": [
+      {
+        "slot": "F04E01",
+        "task": "Remove the terrace book and check the tickets that remain."
+      },
+      {
+        "slot": "F04E02",
+        "task": "Read the filled jar after its lot has gone."
+      },
+      {
+        "slot": "F04E03",
+        "task": "Tear up the cook’s record and count the related slips."
+      },
+      {
+        "slot": "F04E04",
+        "task": "Tear a slip instead. Check the cook’s list."
+      },
+      {
+        "slot": "F04E05",
+        "task": "Compare the seal and chit counts after one is removed."
+      },
+      {
+        "slot": "F04E06",
+        "task": "Try the still’s deny rule and inspect the actual result of saving."
+      },
+      {
+        "slot": "F04E07",
+        "task": "Wipe the wall tally and look for the orphaned mark."
+      },
+      {
+        "slot": "F04E08",
+        "task": "Check the still and slips after removing their cook."
+      },
+      {
+        "slot": "F04E09",
+        "task": "Follow the correction through the linked records."
+      },
+      {
+        "slot": "F04E10",
+        "task": "Void the duplicate wedding tray and check the lot on its place cards."
+      },
+      {
+        "slot": "F04E11",
+        "task": "Remove one of the sister jars and check on the other."
+      },
+      {
+        "slot": "F04E12",
+        "task": "Start with a blank card to test the empty case."
+      },
+      {
+        "slot": "F04E13",
+        "task": "Open the Yazd folder and account for the records left behind."
+      }
+    ]
+  },
+  {
+    "id": "grey-seam",
+    "title": "The warning about the grey seam",
+    "intro": "Kemal warns the carver about a grey seam in lump EB-7. Follow the pipe from Sepetçi to the bedesten to find out which workshop notes a buyer could recover.",
+    "stops": [
+      {
+        "slot": "F05E01",
+        "task": "Find the warning on Kemal’s card. Look for it again after filing."
+      },
+      {
+        "slot": "F05E02",
+        "task": "Count the bowl’s openings at the bench and on a freshly read card."
+      },
+      {
+        "slot": "F05E03",
+        "task": "Whisper a wax instruction. Check which part belongs to the filed lot."
+      },
+      {
+        "slot": "F05E04",
+        "task": "Compare a trial nick with the lasting record of the stem wood."
+      },
+      {
+        "slot": "F05E05",
+        "task": "Follow each carving state, then see which scratch notes return."
+      },
+      {
+        "slot": "F05E06",
+        "task": "Reopen the case and check both temporary defaults."
+      },
+      {
+        "slot": "F05E07",
+        "task": "Type an aside while watching the context’s change flag."
+      },
+      {
+        "slot": "F05E08",
+        "task": "Rewrite the price with an aside still on the card."
+      },
+      {
+        "slot": "F05E09",
+        "task": "Ask the same context and a new context for the counter reading."
+      },
+      {
+        "slot": "F05E10",
+        "task": "Match the two lumps by code before checking the seam remarks."
+      },
+      {
+        "slot": "F05E11",
+        "task": "File both bench cards. Which fields belong to the wax lot and which to the stem?"
+      },
+      {
+        "slot": "F05E12",
+        "task": "Choose a trial hour, then compare the clock on the card with its stored default."
+      },
+      {
+        "slot": "F05E13",
+        "task": "Give the buyer the stored copy and compare it with the counter copy."
+      }
+    ]
+  },
+  {
+    "id": "mezcal",
+    "title": "SC-26 goes to Madrid",
+    "intro": "A distiller, a printer and two importers all need to read the same lot. Test the records that preserve the choices made between roast and shipment.",
+    "stops": [
+      {
+        "slot": "F06E01",
+        "task": "Find the saved agave variety on lot SC-26."
+      },
+      {
+        "slot": "F06E02",
+        "task": "Extend the roast by six hours and compare the open and filed times."
+      },
+      {
+        "slot": "F06E03",
+        "task": "Sort the maestra’s signed cards by lot."
+      },
+      {
+        "slot": "F06E04",
+        "task": "Record a zero reading, then withdraw the sample. Compare the two receipts."
+      },
+      {
+        "slot": "F06E05",
+        "task": "Translate the still passes for the distiller."
+      },
+      {
+        "slot": "F06E06",
+        "task": "Read strength and volume for a heart cut with associated values."
+      },
+      {
+        "slot": "F06E07",
+        "task": "Inspect the two seals in the order they were checked."
+      },
+      {
+        "slot": "F06E08",
+        "task": "Choose roasted agave before wet clay and verify the order on the receipt."
+      },
+      {
+        "slot": "F06E09",
+        "task": "Compare the decoded proof with the printer’s field names."
+      },
+      {
+        "slot": "F06E10",
+        "task": "Check why the Mexico City allocation made the packed queue but the Paris order did not."
+      },
+      {
+        "slot": "F06E11",
+        "task": "Resize the Madrid flight. Check that Oaxaca’s original pours stayed the same."
+      },
+      {
+        "slot": "F06E12",
+        "task": "Pass the customs envelope to a second reader by identifier."
+      },
+      {
+        "slot": "F06E13",
+        "task": "Reopen the Madrid handover and check the complete lot as a single value."
+      }
+    ]
+  },
+  {
+    "id": "cork",
+    "title": "From Coruche bark to a Lisbon shelf",
+    "intro": "A consignment of cork crosses several desks. Some records must outlast the shift. Others belong only to a single proof tray or blending trial.",
+    "stops": [
+      {
+        "slot": "F07E01",
+        "task": "Identify where the oak tally lives."
+      },
+      {
+        "slot": "F07E02",
+        "task": "Reopen the stack book from the same file."
+      },
+      {
+        "slot": "F07E03",
+        "task": "Follow the planks that came in with the boiling record."
+      },
+      {
+        "slot": "F07E04",
+        "task": "Open the grading archive and try to amend its read-only copy."
+      },
+      {
+        "slot": "F07E05",
+        "task": "Check that each shelf sees its own punching records."
+      },
+      {
+        "slot": "F07E06",
+        "task": "Pull a fresh impression in the print room without reopening every shelf."
+      },
+      {
+        "slot": "F07E07",
+        "task": "Compare two equally named stores on the bottling line."
+      },
+      {
+        "slot": "F07E08",
+        "task": "Check the pallet order at the cellar."
+      },
+      {
+        "slot": "F07E09",
+        "task": "Arrange the lodge register by vintage."
+      },
+      {
+        "slot": "F07E10",
+        "task": "Inspect which trial codes remain after a new read."
+      },
+      {
+        "slot": "F07E11",
+        "task": "Choose the writable book that can prepare the lodge’s first price list."
+      },
+      {
+        "slot": "F07E12",
+        "task": "Sell from the till and check the old and new stockroom counts."
+      },
+      {
+        "slot": "F07E13",
+        "task": "Reopen the Lisbon folder. Which evening notes lasted overnight?"
+      }
+    ]
+  },
+  {
+    "id": "argan",
+    "title": "One morning at Maison d’Argane",
+    "intro": "Fadma cracks the kernels in Tamanar. A pan scorches on the way to the press. Leila needs a clean record before the tasting in Casablanca.",
+    "stops": [
+      {
+        "slot": "F08E01",
+        "task": "Try an insert before saving and check what a second desk can count."
+      },
+      {
+        "slot": "F08E02",
+        "task": "Reweigh the sack, replace the split one and check the three pending lists."
+      },
+      {
+        "slot": "F08E03",
+        "task": "Adjust Khadija’s roasting time and try rolling it back."
+      },
+      {
+        "slot": "F08E04",
+        "task": "Discard the scorched pan and inspect the detached card."
+      },
+      {
+        "slot": "F08E05",
+        "task": "Disable autosave for the press run and count the filed runs after saving."
+      },
+      {
+        "slot": "F08E06",
+        "task": "Jam the scale midway through a transaction. Check which products reached the book."
+      },
+      {
+        "slot": "F08E07",
+        "task": "Take a bottle from the rack, then put it back before confirming."
+      },
+      {
+        "slot": "F08E08",
+        "task": "Check the three save receipts for a cream batch and a soap batch."
+      },
+      {
+        "slot": "F08E09",
+        "task": "Withdraw ZT-312 from the label run and check the label numbers that remain."
+      },
+      {
+        "slot": "F08E10",
+        "task": "Raise prices only on jars containing argan. Look for the pending changes."
+      },
+      {
+        "slot": "F08E11",
+        "task": "Sell two jars at one desk and refresh the other desk’s order."
+      },
+      {
+        "slot": "F08E12",
+        "task": "Look up the courier slip before and after a void."
+      },
+      {
+        "slot": "F08E13",
+        "task": "Pass the three identifiers to the clerk and verify the folder in a fresh context."
+      }
+    ]
+  }
+]
