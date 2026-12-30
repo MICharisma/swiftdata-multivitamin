@@ -48,7 +48,7 @@ struct ConfigurationCard: Identifiable {
     init(_ configuration: ModelConfiguration) {
         id = configuration.name
         // region: modelconfiguration-allowssave
-        // focus: allowsSave
+        // focus: configuration.allowsSave
         fileName = configuration.url.lastPathComponent
         inMemory = configuration.isStoredInMemoryOnly
         allowsSave = configuration.allowsSave
