@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "StockCard.swift": {
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "startLine": 45,
+          "endLine": 46,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 23,
+            "endLine": 45,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 49,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 8,
+            "endLine": 49,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 53,
+          "endLine": 56,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 33,
+            "endLine": 53,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 59,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 12,
+            "endLine": 60,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "keypath",
+          "startLine": 62,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 28,
+            "endLine": 64,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

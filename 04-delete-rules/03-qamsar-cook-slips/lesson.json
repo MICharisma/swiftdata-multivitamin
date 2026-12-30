@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar cook slips",
+  "source": "CookBatch.swift",
+  "steps": [
+    {
+      "label": "Let each cook own its tasting slips",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Take down the cook’s card",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "cascade",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both the cook and the slips",
+      "api": "fetchCount",
+      "regions": [
+        {
+          "name": "fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the two counts together only on success",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "fetchcount",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

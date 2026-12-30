@@ -1,0 +1,44 @@
+{
+  "title": "Tifawin scorched pan",
+  "source": "PanBatch.swift",
+  "steps": [
+    {
+      "label": "Start the second pan without saving",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Discard the scorched kernels",
+      "api": "ModelContext.rollback",
+      "regions": [
+        {
+          "name": "modelcontext-rollback",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the store, the attachment and the detached card",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-rollback",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "SeasonReprint.swift": {
+      "regions": [
+        {
+          "name": "attribute-hashmodifier",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 15,
+            "endLine": 12,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "storedattribute-named",
+          "startLine": 73,
+          "endLine": 77,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 30,
+            "endLine": 77,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "schema-attribute-hashmodifier",
+          "startLine": 84,
+          "endLine": 85,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 49,
+            "endLine": 84,
+            "endColumn": 69
+          }
+        }
+      ]
+    }
+  }
+}

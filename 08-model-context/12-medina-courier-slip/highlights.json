@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "CourierSlip.swift": {
+      "regions": [
+        {
+          "name": "registeredmodel-for",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 35,
+            "endLine": 32,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "model-for",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 27,
+            "endLine": 33,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "registeredmodel-for-3",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 45,
+            "endLine": 35,
+            "endColumn": 65
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 37,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 40,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 61,
+            "endLine": 44,
+            "endColumn": 71
+          }
+        }
+      ]
+    }
+  }
+}

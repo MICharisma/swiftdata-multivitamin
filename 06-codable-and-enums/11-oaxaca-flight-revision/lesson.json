@@ -1,0 +1,58 @@
+{
+  "title": "Oaxaca flight revision",
+  "source": "FlightRecipe.swift",
+  "steps": [
+    {
+      "label": "Total a chosen pour measurement",
+      "api": "KeyPath",
+      "regions": [
+        {
+          "name": "keypath",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give Madrid a value copy of Oaxaca’s recipe",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        },
+        {
+          "name": "keypath",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resize the first pour in Madrid’s copy",
+      "api": "value semantics",
+      "regions": [
+        {
+          "name": "value-semantics",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fetch the two flights in service order",
+      "api": "SortDescriptor",
+      "regions": [
+        {
+          "name": "sortdescriptor",
+          "role": "primary"
+        },
+        {
+          "name": "value-semantics",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

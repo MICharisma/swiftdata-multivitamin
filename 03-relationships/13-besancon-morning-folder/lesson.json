@@ -1,0 +1,58 @@
+{
+  "title": "Besançon morning folder",
+  "source": "ComteHandover.swift",
+  "steps": [
+    {
+      "label": "Give the shop access to all four pairs",
+      "api": "inMemoryStore",
+      "regions": [
+        {
+          "name": "inmemorystore",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Assemble the links from different sides of the graph",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        },
+        {
+          "name": "inmemorystore",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the saved pairs through a separate context",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Display each surviving inverse on Chantal’s counter",
+      "api": "Optional chaining",
+      "regions": [
+        {
+          "name": "optional-chaining",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

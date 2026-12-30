@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ShelfCard.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "startLine": 63,
+          "endLine": 64,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 21,
+            "endLine": 63,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "bindable",
+          "startLine": 69,
+          "endLine": 69,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 4,
+            "endLine": 69,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "stepper",
+          "startLine": 75,
+          "endLine": 77,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 27,
+            "endLine": 75,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "text",
+          "startLine": 81,
+          "endLine": 82,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 64,
+            "endLine": 81,
+            "endColumn": 84
+          }
+        }
+      ]
+    }
+  }
+}

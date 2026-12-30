@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "StemFit.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 80,
+          "endLine": 81,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 12,
+            "endLine": 81,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "freshfirst",
+          "startLine": 82,
+          "endLine": 84,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 24,
+            "endLine": 84,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

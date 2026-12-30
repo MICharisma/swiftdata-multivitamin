@@ -1,0 +1,58 @@
+{
+  "title": "Plasne morning vat",
+  "source": "MorningVat.swift",
+  "steps": [
+    {
+      "label": "Allow a wheel to await its vat",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Define the vat’s inverse list",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        },
+        {
+          "name": "optional",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Assign the vat from PL-19’s side",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship-3",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the list without appending a second time",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "relationship-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

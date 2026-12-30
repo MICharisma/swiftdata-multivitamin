@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "ShearingLicense.swift": {
+      "regions": [
+        {
+          "name": "attribute-unique",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "schema-entity-uniquenessconstraints",
+          "startLine": 81,
+          "endLine": 84,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 75,
+            "endLine": 82,
+            "endColumn": 96
+          }
+        },
+        {
+          "name": "labeledcontent",
+          "startLine": 88,
+          "endLine": 90,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 46,
+            "endLine": 89,
+            "endColumn": 61
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar filled jar",
+  "source": "FilledJar.swift",
+  "steps": [
+    {
+      "label": "Clear the lot link on withdrawal",
+      "api": ".nullify",
+      "regions": [
+        {
+          "name": "nullify",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Withdraw QS-22 without deleting its filled jar",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "nullify",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the lot count and the jar through a fresh context",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the litres visible when the lot line is empty",
+      "api": "Optional.map",
+      "regions": [
+        {
+          "name": "optional-map",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Medina courier slip",
+  "source": "CourierSlip.swift",
+  "steps": [
+    {
+      "label": "Look for CK-18 without fetching",
+      "api": "registeredModel(for:)",
+      "regions": [
+        {
+          "name": "registeredmodel-for",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Materialize the slip and read its bottle count",
+      "api": "model(for:)",
+      "regions": [
+        {
+          "name": "model-for",
+          "role": "primary"
+        },
+        {
+          "name": "registeredmodel-for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Observe the newly registered slip",
+      "api": "registeredModel(for:)",
+      "regions": [
+        {
+          "name": "registeredmodel-for-3",
+          "role": "primary"
+        },
+        {
+          "name": "model-for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Void the original slip and save",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "registeredmodel-for-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the warehouse from a fresh context",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

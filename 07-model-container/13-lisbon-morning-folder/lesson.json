@@ -1,0 +1,58 @@
+{
+  "title": "Lisbon morning folder",
+  "source": "CellarListing.swift",
+  "steps": [
+    {
+      "label": "Split the Lisbon folder into file and memory shelves",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "File both the listing and its cork history",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save and reopen the mixed folder",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which evening notes survived reopening",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

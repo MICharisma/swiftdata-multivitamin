@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "FiberSample.swift": {
+      "regions": [
+        {
+          "name": "valuetransformer",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 24,
+            "endLine": 33,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "valuetransformer-setvaluetransformer",
+          "startLine": 36,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 25,
+            "endLine": 37,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "nskeyedarchiver",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 74,
+            "endLine": 42,
+            "endColumn": 95
+          }
+        },
+        {
+          "name": "nskeyedunarchiver",
+          "startLine": 45,
+          "endLine": 48,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 38,
+            "endLine": 47,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "attribute-transformable",
+          "startLine": 56,
+          "endLine": 56,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 15,
+            "endLine": 56,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

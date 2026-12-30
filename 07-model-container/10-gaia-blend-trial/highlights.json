@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "BlendSample.swift": {
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 24,
+            "endLine": 32,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 12,
+            "endLine": 38,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "modelcontext-delete-model",
+          "startLine": 43,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 34,
+            "endLine": 43,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 50,
+          "endLine": 52,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 12,
+            "endLine": 51,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

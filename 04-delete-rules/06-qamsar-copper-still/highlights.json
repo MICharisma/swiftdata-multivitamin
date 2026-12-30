@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CopperStill.swift": {
+      "regions": [
+        {
+          "name": "deny",
+          "startLine": 27,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 30,
+            "endLine": 27,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 113,
+          "endLine": 117,
+          "focus": {
+            "startLine": 116,
+            "startColumn": 21,
+            "endLine": 116,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "predicate",
+          "startLine": 119,
+          "endLine": 123,
+          "focus": {
+            "startLine": 120,
+            "startColumn": 52,
+            "endLine": 120,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "freshfetch",
+          "startLine": 124,
+          "endLine": 127,
+          "focus": {
+            "startLine": 126,
+            "startColumn": 45,
+            "endLine": 126,
+            "endColumn": 66
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Odunpazarı bowl",
+  "source": "CarvedBowl.swift",
+  "steps": [
+    {
+      "label": "Give the temporary count a zero default",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the fourteen openings from the same bowl after saving",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the freshly loaded count and the retained name",
+      "api": "Optional binding",
+      "regions": [
+        {
+          "name": "optional-binding",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

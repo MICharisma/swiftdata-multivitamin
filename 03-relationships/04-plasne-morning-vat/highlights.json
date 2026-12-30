@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "MorningVat.swift": {
+      "regions": [
+        {
+          "name": "optional",
+          "startLine": 13,
+          "endLine": 13,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 13,
+            "endLine": 13,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "relationship",
+          "startLine": 25,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 18,
+            "endLine": 25,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "relationship-3",
+          "startLine": 71,
+          "endLine": 73,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 8,
+            "endLine": 71,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 87,
+          "endLine": 89,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 17,
+            "endLine": 88,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

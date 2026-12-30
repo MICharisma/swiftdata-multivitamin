@@ -1,0 +1,44 @@
+{
+  "title": "Wax whisper",
+  "source": "WaxCook.swift",
+  "steps": [
+    {
+      "label": "Give the wax cook a whisper that may be absent",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Preserve Yusuf’s words on the live object",
+      "api": "nil coalescing",
+      "regions": [
+        {
+          "name": "nil-coalescing",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the optional value from the filed lot",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "nil-coalescing",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

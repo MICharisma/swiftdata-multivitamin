@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "PipeHandover.swift": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 127,
+          "endLine": 129,
+          "focus": {
+            "startLine": 129,
+            "startColumn": 23,
+            "endLine": 129,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "generics",
+          "startLine": 136,
+          "endLine": 137,
+          "focus": {
+            "startLine": 136,
+            "startColumn": 25,
+            "endLine": 136,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "optional-map",
+          "startLine": 139,
+          "endLine": 142,
+          "focus": {
+            "startLine": 142,
+            "startColumn": 23,
+            "endLine": 142,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

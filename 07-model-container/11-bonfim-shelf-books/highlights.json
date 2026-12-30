@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ShelfBottle.swift": {
+      "regions": [
+        {
+          "name": "enum",
+          "startLine": 26,
+          "endLine": 30,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 0,
+            "endLine": 26,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 31,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "if-case",
+          "startLine": 97,
+          "endLine": 100,
+          "focus": {
+            "startLine": 97,
+            "startColumn": 12,
+            "endLine": 97,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "modelconfiguration",
+          "startLine": 107,
+          "endLine": 110,
+          "focus": {
+            "startLine": 107,
+            "startColumn": 97,
+            "endLine": 107,
+            "endColumn": 105
+          }
+        }
+      ]
+    }
+  }
+}

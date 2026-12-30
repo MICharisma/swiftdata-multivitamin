@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "LatticeBowl.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 45,
+            "endLine": 36,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "schema",
+          "startLine": 74,
+          "endLine": 77,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 29,
+            "endLine": 75,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "optional-map",
+          "startLine": 87,
+          "endLine": 88,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 83,
+            "endLine": 88,
+            "endColumn": 87
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 125,
+          "endLine": 129,
+          "focus": {
+            "startLine": 128,
+            "startColumn": 21,
+            "endLine": 128,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CounterReading.swift": {
+      "regions": [
+        {
+          "name": "query",
+          "startLine": 20,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "fetchdescriptor",
+          "startLine": 99,
+          "endLine": 101,
+          "focus": {
+            "startLine": 101,
+            "startColumn": 25,
+            "endLine": 101,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "dictionary",
+          "startLine": 102,
+          "endLine": 104,
+          "focus": {
+            "startLine": 102,
+            "startColumn": 69,
+            "endLine": 102,
+            "endColumn": 86
+          }
+        },
+        {
+          "name": "expression",
+          "startLine": 108,
+          "endLine": 112,
+          "focus": {
+            "startLine": 110,
+            "startColumn": 42,
+            "endLine": 110,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

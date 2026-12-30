@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "BalePack.swift": {
+      "regions": [
+        {
+          "name": "attribute-externalstorage",
+          "startLine": 18,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "schema-attribute-options",
+          "startLine": 74,
+          "endLine": 76,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 64,
+            "endLine": 75,
+            "endColumn": 81
+          }
+        },
+        {
+          "name": "data-count",
+          "startLine": 80,
+          "endLine": 81,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 84,
+            "endLine": 81,
+            "endColumn": 106
+          }
+        }
+      ]
+    }
+  }
+}

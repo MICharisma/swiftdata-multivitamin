@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "FilledJar.swift": {
+      "regions": [
+        {
+          "name": "nullify",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 30,
+            "endLine": 26,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 92,
+          "endLine": 94,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 21,
+            "endLine": 92,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 95,
+          "endLine": 97,
+          "focus": {
+            "startLine": 97,
+            "startColumn": 42,
+            "endLine": 97,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "optional-map",
+          "startLine": 98,
+          "endLine": 98,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 22,
+            "endLine": 98,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

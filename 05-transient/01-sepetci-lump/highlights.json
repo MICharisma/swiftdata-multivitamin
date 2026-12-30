@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "SepetciLump.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 81,
+          "endLine": 83,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 28,
+            "endLine": 83,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "schema",
+          "startLine": 119,
+          "endLine": 120,
+          "focus": {
+            "startLine": 120,
+            "startColumn": 69,
+            "endLine": 120,
+            "endColumn": 89
+          }
+        }
+      ]
+    }
+  }
+}

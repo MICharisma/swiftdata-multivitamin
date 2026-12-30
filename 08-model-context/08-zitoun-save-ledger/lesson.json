@@ -1,0 +1,58 @@
+{
+  "title": "Zitoun save ledger",
+  "source": "CreamBatch.swift",
+  "steps": [
+    {
+      "label": "Make a first receipt for cream and soap",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Amend the cream and remove the soap in separate saves",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept only this atelier’s notifications",
+      "api": "ModelContext.didSave",
+      "regions": [
+        {
+          "name": "modelcontext-didsave",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the identifiers for each kind of change",
+      "api": "ModelContext.NotificationKey",
+      "regions": [
+        {
+          "name": "modelcontext-notificationkey",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-didsave",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

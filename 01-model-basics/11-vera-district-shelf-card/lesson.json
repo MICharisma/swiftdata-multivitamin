@@ -1,0 +1,58 @@
+{
+  "title": "Vera District shelf card",
+  "source": "ShelfCard.swift",
+  "steps": [
+    {
+      "label": "Keep the Vera District shop’s card",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the price control that same reference",
+      "api": "@Bindable",
+      "regions": [
+        {
+          "name": "bindable",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Change the asking price in lari",
+      "api": "Stepper",
+      "regions": [
+        {
+          "name": "stepper",
+          "role": "primary"
+        },
+        {
+          "name": "bindable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the new figure back on the shelf",
+      "api": "Text",
+      "regions": [
+        {
+          "name": "text",
+          "role": "primary"
+        },
+        {
+          "name": "stepper",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

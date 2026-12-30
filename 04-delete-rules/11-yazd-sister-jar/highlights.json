@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "SisterJar.swift": {
+      "regions": [
+        {
+          "name": "nullify",
+          "startLine": 25,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 30,
+            "endLine": 25,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 93,
+          "endLine": 95,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 21,
+            "endLine": 93,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 96,
+          "endLine": 100,
+          "focus": {
+            "startLine": 100,
+            "startColumn": 22,
+            "endLine": 100,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "AromaFlight.swift": {
+      "regions": [
+        {
+          "name": "caseiterable",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 35,
+            "endLine": 10,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "array",
+          "startLine": 20,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 16,
+            "endLine": 20,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "array-filter",
+          "startLine": 27,
+          "endLine": 33,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 21,
+            "endLine": 29,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "binding",
+          "startLine": 79,
+          "endLine": 85,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 79,
+            "endLine": 83,
+            "endColumn": 99
+          }
+        }
+      ]
+    }
+  }
+}

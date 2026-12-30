@@ -1,0 +1,44 @@
+{
+  "title": "Haarlem bite note",
+  "source": "BiteNote.swift",
+  "steps": [
+    {
+      "label": "Leave room for a fault and a later bath",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Store no note for a clean bite and no date for an unscheduled bath",
+      "api": "nil",
+      "regions": [
+        {
+          "name": "nil",
+          "role": "primary"
+        },
+        {
+          "name": "optional",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read a missing date without inventing a booking",
+      "api": "Optional chaining",
+      "regions": [
+        {
+          "name": "optional-chaining",
+          "role": "primary"
+        },
+        {
+          "name": "nil",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

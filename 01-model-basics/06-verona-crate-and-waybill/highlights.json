@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "VeronaDeparture.swift": {
+      "regions": [
+        {
+          "name": "model",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 0,
+            "endLine": 10,
+            "endColumn": 6
+          }
+        },
+        {
+          "name": "model-2",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 0,
+            "endLine": 23,
+            "endColumn": 6
+          }
+        },
+        {
+          "name": "inmemorystore",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 32,
+            "endLine": 39,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 79,
+          "endLine": 80,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 21,
+            "endLine": 80,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

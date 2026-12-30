@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "MilkNote.swift": {
+      "regions": [
+        {
+          "name": "optional",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 19,
+            "endLine": 16,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "relationship",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 18,
+            "endLine": 38,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "optional-3",
+          "startLine": 73,
+          "endLine": 75,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 24,
+            "endLine": 74,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "optional-binding",
+          "startLine": 122,
+          "endLine": 125,
+          "focus": {
+            "startLine": 124,
+            "startColumn": 57,
+            "endLine": 124,
+            "endColumn": 78
+          }
+        }
+      ]
+    }
+  }
+}

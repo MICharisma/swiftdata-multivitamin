@@ -1,0 +1,58 @@
+{
+  "title": "Minas roast",
+  "source": "RoastCard.swift",
+  "steps": [
+    {
+      "label": "Pack the roast measurements in a value",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the lot one snapshot of the roast",
+      "api": "@Model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Extend the covered hours by replacing the measurement",
+      "api": "value semantics",
+      "regions": [
+        {
+          "name": "value-semantics",
+          "role": "primary"
+        },
+        {
+          "name": "model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the revised roast in a new context",
+      "api": "freshFirst",
+      "regions": [
+        {
+          "name": "freshfirst",
+          "role": "primary"
+        },
+        {
+          "name": "value-semantics",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

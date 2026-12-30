@@ -1,0 +1,44 @@
+{
+  "title": "Sucre dye note",
+  "source": "DyeFormula.swift",
+  "steps": [
+    {
+      "label": "Mark the Sucre recipe for a synced copy",
+      "api": "@Attribute(.allowsCloudEncryption)",
+      "regions": [
+        {
+          "name": "attribute-allowscloudencryption",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a missing recipe from an unmarked recipe",
+      "api": "guard",
+      "regions": [
+        {
+          "name": "guard",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-allowscloudencryption",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the policy beside the local dye formula",
+      "api": "LabeledContent",
+      "regions": [
+        {
+          "name": "labeledcontent",
+          "role": "primary"
+        },
+        {
+          "name": "guard",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "TwinLumps.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "startLine": 60,
+          "endLine": 63,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 21,
+            "endLine": 61,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "fetchdescriptor",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 24,
+            "endLine": 64,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "sorted",
+          "startLine": 74,
+          "endLine": 79,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 12,
+            "endLine": 74,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

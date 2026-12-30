@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "YoungCave.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 25,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 18,
+            "endLine": 25,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "array-append",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 20,
+            "endLine": 75,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "removeall",
+          "startLine": 76,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 20,
+            "endLine": 76,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "optional-chaining",
+          "startLine": 94,
+          "endLine": 100,
+          "focus": {
+            "startLine": 99,
+            "startColumn": 42,
+            "endLine": 99,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

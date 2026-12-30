@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "LabelProof.swift": {
+      "regions": [
+        {
+          "name": "codingkeys",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 9,
+            "endLine": 22,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "codable",
+          "startLine": 34,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 15,
+            "endLine": 34,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "jsondecoder",
+          "startLine": 49,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 38,
+            "endLine": 50,
+            "endColumn": 70
+          }
+        },
+        {
+          "name": "jsonencoder",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 33,
+            "endLine": 55,
+            "endColumn": 60
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "BoneBlackBatch.swift": {
+      "regions": [
+        {
+          "name": "static-let",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "init",
+          "startLine": 21,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 27,
+            "endLine": 23,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "self",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 22,
+            "endLine": 35,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

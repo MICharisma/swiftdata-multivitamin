@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "QuinceCommission.swift": {
+      "regions": [
+        {
+          "name": "model",
+          "startLine": 10,
+          "endLine": 17,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 0,
+            "endLine": 10,
+            "endColumn": 6
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 68,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 21,
+            "endLine": 76,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "bindable",
+          "startLine": 82,
+          "endLine": 82,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 4,
+            "endLine": 82,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

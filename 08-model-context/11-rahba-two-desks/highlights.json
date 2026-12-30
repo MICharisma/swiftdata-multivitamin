@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "JarOrder.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 38,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 29,
+            "endLine": 40,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 12,
+            "endLine": 44,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "jarorder-jars",
+          "startLine": 46,
+          "endLine": 46,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 26,
+            "endLine": 46,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "modelcontext-fetch-4",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 32,
+            "endLine": 47,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

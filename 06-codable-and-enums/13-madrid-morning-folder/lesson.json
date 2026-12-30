@@ -1,0 +1,58 @@
+{
+  "title": "Madrid morning folder",
+  "source": "MezcalHandover.swift",
+  "steps": [
+    {
+      "label": "File the harvest, jar and Madrid allocation",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require all three records before packing the manifest",
+      "api": "guard",
+      "regions": [
+        {
+          "name": "guard",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Gather the variety, seal notes and distribution stage",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "guard",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reload the finished handover as a single value",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

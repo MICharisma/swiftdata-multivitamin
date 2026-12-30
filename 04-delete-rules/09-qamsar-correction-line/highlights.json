@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CorrectionLine.swift": {
+      "regions": [
+        {
+          "name": "cascade-2",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 30,
+            "endLine": 24,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "cascade",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 30,
+            "endLine": 36,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 112,
+          "endLine": 114,
+          "focus": {
+            "startLine": 112,
+            "startColumn": 21,
+            "endLine": 112,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 115,
+          "endLine": 118,
+          "focus": {
+            "startLine": 118,
+            "startColumn": 61,
+            "endLine": 118,
+            "endColumn": 75
+          }
+        }
+      ]
+    }
+  }
+}

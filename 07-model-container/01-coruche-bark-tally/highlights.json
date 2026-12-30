@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "BarkTally.swift": {
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 47,
+            "endLine": 32,
+            "endColumn": 67
+          }
+        },
+        {
+          "name": "result",
+          "startLine": 38,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 30,
+            "endLine": 38,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 42,
+          "endLine": 46,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 13,
+            "endLine": 42,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "modelconfiguration-isstoredinmemoryonly",
+          "startLine": 52,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 29,
+            "endLine": 53,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

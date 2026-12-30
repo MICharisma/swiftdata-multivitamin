@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "PlateJob.swift": {
+      "regions": [
+        {
+          "name": "persistentidentifier",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 42,
+            "endLine": 35,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "persistentmodelid",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 32,
+            "endLine": 65,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "picker",
+          "startLine": 82,
+          "endLine": 85,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 39,
+            "endLine": 82,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "equatable",
+          "startLine": 88,
+          "endLine": 90,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 17,
+            "endLine": 89,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

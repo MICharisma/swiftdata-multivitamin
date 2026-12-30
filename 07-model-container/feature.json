@@ -1,0 +1,31 @@
+{
+  "feature": "model-container",
+  "title": "ModelContainer and ModelConfiguration",
+  "covers": [
+    "ModelConfiguration",
+    "Result",
+    "switch",
+    "ModelConfiguration.isStoredInMemoryOnly",
+    "ModelConfiguration(url:)",
+    "ModelContext.save",
+    "ModelContext.fetch",
+    "@Relationship",
+    "ModelContainer",
+    "ModelContainer.schema",
+    "@Query",
+    "@resultBuilder",
+    "ModelContext",
+    "ModelConfiguration.allowsSave",
+    "FileManager",
+    "ModelContext.fetchCount",
+    "actor",
+    "async let",
+    "Schema",
+    "Schema.version",
+    "ModelContext.delete(model:)",
+    "enum",
+    "if case",
+    "ModelContext.insert",
+    "KeyPath"
+  ]
+}

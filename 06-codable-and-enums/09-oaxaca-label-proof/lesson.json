@@ -1,0 +1,58 @@
+{
+  "title": "Oaxaca label proof",
+  "source": "LabelProof.swift",
+  "steps": [
+    {
+      "label": "Translate the printer’s three Spanish document keys",
+      "api": "CodingKeys",
+      "regions": [
+        {
+          "name": "codingkeys",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Convert the incoming document into a label value",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        },
+        {
+          "name": "codingkeys",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Import the proof into its own model",
+      "api": "JSONDecoder",
+      "regions": [
+        {
+          "name": "jsondecoder",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Export the label back through the printer’s format",
+      "api": "JSONEncoder",
+      "regions": [
+        {
+          "name": "jsonencoder",
+          "role": "primary"
+        },
+        {
+          "name": "jsondecoder",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

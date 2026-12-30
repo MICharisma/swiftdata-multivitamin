@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "OilDrum.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-transaction",
+          "startLine": 43,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 12,
+            "endLine": 43,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "throw",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 12,
+            "endLine": 52,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "freshcount",
+          "startLine": 98,
+          "endLine": 100,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 41,
+            "endLine": 98,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "modelcontext-rollback",
+          "startLine": 104,
+          "endLine": 107,
+          "focus": {
+            "startLine": 105,
+            "startColumn": 12,
+            "endLine": 105,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

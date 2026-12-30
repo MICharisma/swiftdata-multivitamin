@@ -1,0 +1,58 @@
+{
+  "title": "Zitoun label purge",
+  "source": "ProductLabel.swift",
+  "steps": [
+    {
+      "label": "Print a numbered label for each language",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Select every label for the withdrawn batch",
+      "api": "ModelContext.delete(model:where:)",
+      "regions": [
+        {
+          "name": "modelcontext-delete-model-where",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Commit the purge",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete-model-where",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the surviving labels in number order",
+      "api": "freshFetch",
+      "regions": [
+        {
+          "name": "freshfetch",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

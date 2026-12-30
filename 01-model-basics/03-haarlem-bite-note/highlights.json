@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "BiteNote.swift": {
+      "regions": [
+        {
+          "name": "optional",
+          "startLine": 12,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 22,
+            "endLine": 15,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "nil",
+          "startLine": 86,
+          "endLine": 87,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 75,
+            "endLine": 86,
+            "endColumn": 78
+          }
+        },
+        {
+          "name": "optional-chaining",
+          "startLine": 101,
+          "endLine": 105,
+          "focus": {
+            "startLine": 104,
+            "startColumn": 28,
+            "endLine": 104,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

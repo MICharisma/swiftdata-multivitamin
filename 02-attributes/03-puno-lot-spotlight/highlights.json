@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "RoadLot.swift": {
+      "regions": [
+        {
+          "name": "attribute-spotlight",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 4,
+            "endLine": 12,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "schema-attribute-options",
+          "startLine": 72,
+          "endLine": 74,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 77,
+            "endLine": 73,
+            "endColumn": 97
+          }
+        },
+        {
+          "name": "labeledcontent",
+          "startLine": 79,
+          "endLine": 81,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 47,
+            "endLine": 81,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

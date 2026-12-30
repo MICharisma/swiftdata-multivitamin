@@ -1,0 +1,58 @@
+{
+  "title": "Poligny tasting slip",
+  "source": "TastingSlip.swift",
+  "steps": [
+    {
+      "label": "Collect each person’s tasting slips",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the wheel a second inverse",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship-2",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Make one slip connect the taster and wheel",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship-3",
+          "role": "primary"
+        },
+        {
+          "name": "relationship-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the slip count from both ends",
+      "api": "Array.count",
+      "regions": [
+        {
+          "name": "array-count",
+          "role": "primary"
+        },
+        {
+          "name": "relationship-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

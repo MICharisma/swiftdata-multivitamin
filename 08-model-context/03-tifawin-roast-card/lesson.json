@@ -1,0 +1,72 @@
+{
+  "title": "Tifawin roast card",
+  "source": "KernelRoast.swift",
+  "steps": [
+    {
+      "label": "Give the roaster editable fields",
+      "api": "@Bindable",
+      "regions": [
+        {
+          "name": "bindable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Change the time on the pan",
+      "api": "Stepper",
+      "regions": [
+        {
+          "name": "stepper",
+          "role": "primary"
+        },
+        {
+          "name": "bindable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Restore Khadija’s filed minutes",
+      "api": "ModelContext.rollback",
+      "regions": [
+        {
+          "name": "modelcontext-rollback",
+          "role": "primary"
+        },
+        {
+          "name": "stepper",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the next change",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "stepper",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the saved time on a fresh card",
+      "api": "freshFirst",
+      "regions": [
+        {
+          "name": "freshfirst",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

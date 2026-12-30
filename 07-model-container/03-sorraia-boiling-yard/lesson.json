@@ -1,0 +1,58 @@
+{
+  "title": "Sorraia boiling yard",
+  "source": "BoilingBatch.swift",
+  "steps": [
+    {
+      "label": "Link the boiling batch to its planks",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Name only the batch when opening the yard",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hand the inferred schema to the screen",
+      "api": "ModelContainer.schema",
+      "regions": [
+        {
+          "name": "modelcontainer-schema",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the planks that entered by relationship",
+      "api": "@Query",
+      "regions": [
+        {
+          "name": "query",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

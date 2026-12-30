@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "TrialFit.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 19,
+            "endLine": 35,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "hoursafteropening",
+          "startLine": 49,
+          "endLine": 52,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 8,
+            "endLine": 49,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "freshfirst",
+          "startLine": 120,
+          "endLine": 123,
+          "focus": {
+            "startLine": 122,
+            "startColumn": 56,
+            "endLine": 122,
+            "endColumn": 79
+          }
+        }
+      ]
+    }
+  }
+}

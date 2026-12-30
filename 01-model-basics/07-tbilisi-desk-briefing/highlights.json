@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "DeskBriefing.swift": {
+      "regions": [
+        {
+          "name": "date",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 8,
+            "endLine": 17,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "date-formatstyle",
+          "startLine": 35,
+          "endLine": 43,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 27,
+            "endLine": 36,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "spokensummary",
+          "startLine": 80,
+          "endLine": 80,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 33,
+            "endLine": 80,
+            "endColumn": 57
+          }
+        }
+      ]
+    }
+  }
+}

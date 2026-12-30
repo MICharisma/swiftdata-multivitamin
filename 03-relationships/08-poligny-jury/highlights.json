@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "JuryWheel.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 18,
+            "endLine": 14,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "array-append",
+          "startLine": 90,
+          "endLine": 91,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 8,
+            "endLine": 91,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "predicate",
+          "startLine": 109,
+          "endLine": 114,
+          "focus": {
+            "startLine": 111,
+            "startColumn": 16,
+            "endLine": 111,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

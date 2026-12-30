@@ -1,0 +1,44 @@
+{
+  "title": "Rousses renamed rack",
+  "source": "CheeseRack.swift",
+  "steps": [
+    {
+      "label": "Carry the previous rack name meules forward",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Add the wheel through the current property",
+      "api": "Array.append",
+      "regions": [
+        {
+          "name": "array-append",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show when a related field has no earlier name",
+      "api": "Schema.Relationship.originalName",
+      "regions": [
+        {
+          "name": "schema-relationship-originalname",
+          "role": "primary"
+        },
+        {
+          "name": "array-append",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

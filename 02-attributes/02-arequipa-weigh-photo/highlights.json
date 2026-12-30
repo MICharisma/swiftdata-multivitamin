@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "WeighTicket.swift": {
+      "regions": [
+        {
+          "name": "data",
+          "startLine": 10,
+          "endLine": 12,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 23,
+            "endLine": 11,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "attribute-externalstorage",
+          "startLine": 19,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "schema-attribute-options",
+          "startLine": 79,
+          "endLine": 81,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 84,
+            "endLine": 80,
+            "endColumn": 110
+          }
+        },
+        {
+          "name": "data-count",
+          "startLine": 88,
+          "endLine": 89,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 58,
+            "endLine": 88,
+            "endColumn": 74
+          }
+        }
+      ]
+    }
+  }
+}

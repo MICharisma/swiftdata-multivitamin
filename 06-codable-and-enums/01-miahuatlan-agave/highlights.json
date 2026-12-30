@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "AgaveHarvest.swift": {
+      "regions": [
+        {
+          "name": "caseiterable",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 36,
+            "endLine": 10,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "codable",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 8,
+            "endLine": 20,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "freshfirst",
+          "startLine": 54,
+          "endLine": 55,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 54,
+            "endLine": 55,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "picker",
+          "startLine": 78,
+          "endLine": 82,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 24,
+            "endLine": 79,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

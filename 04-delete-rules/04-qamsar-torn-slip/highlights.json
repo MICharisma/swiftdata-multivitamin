@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "TornSlip.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "startLine": 72,
+          "endLine": 74,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 21,
+            "endLine": 72,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 75,
+          "endLine": 77,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 28,
+            "endLine": 76,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 78,
+          "endLine": 79,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 62,
+            "endLine": 78,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "schema-relationship-deleterule",
+          "startLine": 111,
+          "endLine": 112,
+          "focus": {
+            "startLine": 111,
+            "startColumn": 83,
+            "endLine": 111,
+            "endColumn": 93
+          }
+        }
+      ]
+    }
+  }
+}

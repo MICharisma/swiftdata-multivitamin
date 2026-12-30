@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "CarvedBowl.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 85,
+          "endLine": 86,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 27,
+            "endLine": 86,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "optional-binding",
+          "startLine": 87,
+          "endLine": 91,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 12,
+            "endLine": 91,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

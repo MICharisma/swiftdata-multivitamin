@@ -1,0 +1,58 @@
+{
+  "title": "Plasne member book",
+  "source": "CoopRoll.swift",
+  "steps": [
+    {
+      "label": "Give a hand separate membership and visit links",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Link the member list to membership",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        },
+        {
+          "name": "optional",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Link the guest list to visits",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship-3",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File a visiting producer alongside a member",
+      "api": "Array.append",
+      "regions": [
+        {
+          "name": "array-append",
+          "role": "primary"
+        },
+        {
+          "name": "relationship-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

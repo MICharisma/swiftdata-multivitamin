@@ -1,0 +1,44 @@
+{
+  "title": "Puno bale code",
+  "source": "BalePlate.swift",
+  "steps": [
+    {
+      "label": "Give PU-77 both a uniqueness constraint and a search mark",
+      "api": "@Attribute",
+      "regions": [
+        {
+          "name": "attribute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the single field that carries both options",
+      "api": "Schema.Attribute",
+      "regions": [
+        {
+          "name": "schema-attribute",
+          "role": "primary"
+        },
+        {
+          "name": "attribute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the direct property with option membership",
+      "api": "Schema.Attribute.isUnique",
+      "regions": [
+        {
+          "name": "schema-attribute-isunique",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

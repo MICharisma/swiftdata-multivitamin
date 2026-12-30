@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "BlankCard.swift": {
+      "regions": [
+        {
+          "name": "cascade",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 30,
+            "endLine": 24,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 86,
+          "endLine": 88,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 21,
+            "endLine": 86,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 89,
+          "endLine": 90,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 34,
+            "endLine": 90,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

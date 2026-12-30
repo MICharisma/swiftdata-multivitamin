@@ -1,0 +1,44 @@
+{
+  "title": "Twin lumps",
+  "source": "TwinLumps.swift",
+  "steps": [
+    {
+      "label": "Save both the first and spare lump",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use one request for the two contexts",
+      "api": "FetchDescriptor",
+      "regions": [
+        {
+          "name": "fetchdescriptor",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the cards in code order before comparing seam notes",
+      "api": "sorted",
+      "regions": [
+        {
+          "name": "sorted",
+          "role": "primary"
+        },
+        {
+          "name": "fetchdescriptor",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Bedesten morning folder",
+  "source": "PipeHandover.swift",
+  "steps": [
+    {
+      "label": "Open the four counter cards one at a time",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch a concrete type from a heterogeneous collection",
+      "api": "generics",
+      "regions": [
+        {
+          "name": "generics",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show the counter copy and the stored copy side by side",
+      "api": "Optional.map",
+      "regions": [
+        {
+          "name": "optional-map",
+          "role": "primary"
+        },
+        {
+          "name": "generics",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ScouredWeight.swift": {
+      "regions": [
+        {
+          "name": "attribute-originalname",
+          "startLine": 14,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 15,
+            "endLine": 14,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "storedattribute-named",
+          "startLine": 73,
+          "endLine": 77,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 30,
+            "endLine": 77,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "schema-attribute-originalname",
+          "startLine": 81,
+          "endLine": 82,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 23,
+            "endLine": 81,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "schema-attribute-originalname-4",
+          "startLine": 90,
+          "endLine": 90,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 53,
+            "endLine": 90,
+            "endColumn": 74
+          }
+        }
+      ]
+    }
+  }
+}

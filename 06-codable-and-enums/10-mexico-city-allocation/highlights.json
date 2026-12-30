@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "DistributorAllocation.swift": {
+      "regions": [
+        {
+          "name": "rawrepresentable",
+          "startLine": 28,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 14,
+            "endLine": 29,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "guard",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 12,
+            "endLine": 31,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "predicate",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 39,
+            "endLine": 38,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "fetchlimit",
+          "startLine": 41,
+          "endLine": 41,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 14,
+            "endLine": 41,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

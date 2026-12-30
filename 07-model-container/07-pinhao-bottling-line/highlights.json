@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "BottlingPass.swift": {
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "startLine": 25,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 47,
+            "endLine": 27,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 36,
+            "endLine": 32,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 37,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 12,
+            "endLine": 40,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "modelcontainer",
+          "startLine": 42,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 25,
+            "endLine": 42,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

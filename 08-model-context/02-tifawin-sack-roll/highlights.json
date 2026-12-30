@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "KernelSack.swift": {
+      "regions": [
+        {
+          "name": "changedmodelsarray",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 32,
+            "endLine": 33,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 42,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 12,
+            "endLine": 47,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 51,
+          "endLine": 56,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 8,
+            "endLine": 53,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "modelcontext-save-4",
+          "startLine": 111,
+          "endLine": 113,
+          "focus": {
+            "startLine": 111,
+            "startColumn": 32,
+            "endLine": 111,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

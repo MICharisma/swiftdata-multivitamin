@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "SupperOrder.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 28,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 18,
+            "endLine": 28,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 98,
+          "endLine": 103,
+          "focus": {
+            "startLine": 100,
+            "startColumn": 34,
+            "endLine": 100,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "optional-chaining",
+          "startLine": 104,
+          "endLine": 104,
+          "focus": {
+            "startLine": 104,
+            "startColumn": 31,
+            "endLine": 104,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "schema-relationship-minimummodelcount",
+          "startLine": 145,
+          "endLine": 146,
+          "focus": {
+            "startLine": 145,
+            "startColumn": 34,
+            "endLine": 145,
+            "endColumn": 51
+          }
+        }
+      ]
+    }
+  }
+}

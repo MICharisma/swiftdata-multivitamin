@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CookBatch.swift": {
+      "regions": [
+        {
+          "name": "cascade",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 30,
+            "endLine": 24,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 71,
+          "endLine": 78,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 21,
+            "endLine": 73,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 114,
+          "endLine": 116,
+          "focus": {
+            "startLine": 114,
+            "startColumn": 21,
+            "endLine": 114,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "fetchcount",
+          "startLine": 117,
+          "endLine": 120,
+          "focus": {
+            "startLine": 119,
+            "startColumn": 40,
+            "endLine": 119,
+            "endColumn": 66
+          }
+        }
+      ]
+    }
+  }
+}

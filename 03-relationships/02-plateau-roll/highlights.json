@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "PlateauRoll.swift": {
+      "regions": [
+        {
+          "name": "array-append",
+          "startLine": 62,
+          "endLine": 63,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 18,
+            "endLine": 62,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "schema-relationship-maximummodelcount",
+          "startLine": 79,
+          "endLine": 81,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 61,
+            "endLine": 80,
+            "endColumn": 78
+          }
+        },
+        {
+          "name": "foreach",
+          "startLine": 85,
+          "endLine": 87,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 43,
+            "endLine": 85,
+            "endColumn": 60
+          }
+        }
+      ]
+    }
+  }
+}

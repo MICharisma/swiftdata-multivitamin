@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "BedestenCard.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "optional-map",
+          "startLine": 62,
+          "endLine": 63,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 54,
+            "endLine": 63,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 78,
+          "endLine": 80,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 28,
+            "endLine": 79,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "binding",
+          "startLine": 112,
+          "endLine": 117,
+          "focus": {
+            "startLine": 116,
+            "startColumn": 33,
+            "endLine": 116,
+            "endColumn": 56
+          }
+        }
+      ]
+    }
+  }
+}

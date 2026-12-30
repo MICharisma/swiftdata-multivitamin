@@ -1,0 +1,58 @@
+{
+  "title": "Lattice scratch",
+  "source": "LatticeBowl.swift",
+  "steps": [
+    {
+      "label": "Use an enum for the unfiled carving sketch",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare the columns with the sketch on the counter",
+      "api": "Schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Take a named pair from the newly opened bowl",
+      "api": "Optional.map",
+      "regions": [
+        {
+          "name": "optional-map",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read each associated value according to the carving state",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "optional-map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

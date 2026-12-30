@@ -1,0 +1,44 @@
+{
+  "title": "Qamsar wall tally",
+  "source": "WallTally.swift",
+  "steps": [
+    {
+      "label": "Keep the mark relationship free of an explicit cleanup",
+      "api": ".noAction",
+      "regions": [
+        {
+          "name": "noaction",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Wipe Hossein’s wall tally",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "noaction",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for the chalk mark and inspect its tally link",
+      "api": "Optional.map",
+      "regions": [
+        {
+          "name": "optional-map",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

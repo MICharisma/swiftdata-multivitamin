@@ -1,0 +1,58 @@
+{
+  "title": "Rahba shelf reprice",
+  "source": "SpiceJar.swift",
+  "steps": [
+    {
+      "label": "Pick only the jars containing argan",
+      "api": "FetchDescriptor",
+      "regions": [
+        {
+          "name": "fetchdescriptor",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Walk in batches and count each price rise",
+      "api": "ModelContext.enumerate",
+      "regions": [
+        {
+          "name": "modelcontext-enumerate",
+          "role": "primary"
+        },
+        {
+          "name": "fetchdescriptor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Show that the new prices are still pending",
+      "api": "ModelContext.hasChanges",
+      "regions": [
+        {
+          "name": "modelcontext-haschanges",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-enumerate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the new shelf prices",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-haschanges",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

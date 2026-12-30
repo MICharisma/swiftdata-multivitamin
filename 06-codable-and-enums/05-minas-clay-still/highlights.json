@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ClayRun.swift": {
+      "regions": [
+        {
+          "name": "codable",
+          "startLine": 10,
+          "endLine": 12,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 15,
+            "endLine": 10,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 8,
+            "endLine": 15,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "predicate",
+          "startLine": 43,
+          "endLine": 46,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 16,
+            "endLine": 44,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "enumerated",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 42,
+            "endLine": 59,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

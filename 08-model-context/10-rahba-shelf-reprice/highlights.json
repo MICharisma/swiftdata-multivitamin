@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "SpiceJar.swift": {
+      "regions": [
+        {
+          "name": "fetchdescriptor",
+          "startLine": 46,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 23,
+            "endLine": 47,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "modelcontext-enumerate",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 12,
+            "endLine": 50,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "modelcontext-haschanges",
+          "startLine": 99,
+          "endLine": 99,
+          "focus": {
+            "startLine": 99,
+            "startColumn": 111,
+            "endLine": 99,
+            "endColumn": 134
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 100,
+          "endLine": 100,
+          "focus": {
+            "startLine": 100,
+            "startColumn": 65,
+            "endLine": 100,
+            "endColumn": 82
+          }
+        }
+      ]
+    }
+  }
+}

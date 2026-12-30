@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "RagDampSlip.swift": {
+      "regions": [
+        {
+          "name": "double",
+          "startLine": 12,
+          "endLine": 16,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 8,
+            "endLine": 14,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 66,
+          "endLine": 66,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 21,
+            "endLine": 66,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "stepper",
+          "startLine": 76,
+          "endLine": 84,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 59,
+            "endLine": 80,
+            "endColumn": 68
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "CopperBlankTicket.swift": {
+      "regions": [
+        {
+          "name": "init",
+          "startLine": 18,
+          "endLine": 24,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "guard",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 8,
+            "endLine": 35,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "optional",
+          "startLine": 108,
+          "endLine": 117,
+          "focus": {
+            "startLine": 108,
+            "startColumn": 8,
+            "endLine": 108,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

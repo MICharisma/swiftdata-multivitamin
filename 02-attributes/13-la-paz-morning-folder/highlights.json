@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ShawlHandover.swift": {
+      "regions": [
+        {
+          "name": "inmemorystore",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 32,
+            "endLine": 22,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "schema-attribute-originalname",
+          "startLine": 89,
+          "endLine": 94,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 99,
+            "endLine": 93,
+            "endColumn": 111
+          }
+        },
+        {
+          "name": "attribute-ephemeral",
+          "startLine": 96,
+          "endLine": 100,
+          "focus": {
+            "startLine": 100,
+            "startColumn": 66,
+            "endLine": 100,
+            "endColumn": 76
+          }
+        },
+        {
+          "name": "schema-attribute-option",
+          "startLine": 104,
+          "endLine": 106,
+          "focus": {
+            "startLine": 104,
+            "startColumn": 67,
+            "endLine": 104,
+            "endColumn": 90
+          }
+        }
+      ]
+    }
+  }
+}

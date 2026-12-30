@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "MezcalHandover.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 16,
+            "endLine": 22,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "guard",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 45,
+            "endLine": 24,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 30,
+          "endLine": 37,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 32,
+            "endLine": 33,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 20,
+            "endLine": 39,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

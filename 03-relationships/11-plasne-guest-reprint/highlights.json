@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "GuestReprint.swift": {
+      "regions": [
+        {
+          "name": "array-append",
+          "startLine": 48,
+          "endLine": 49,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 8,
+            "endLine": 49,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "hashmodifier",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 48,
+            "endLine": 62,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "schema-relationship-hashmodifier",
+          "startLine": 72,
+          "endLine": 74,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 66,
+            "endLine": 73,
+            "endColumn": 78
+          }
+        }
+      ]
+    }
+  }
+}

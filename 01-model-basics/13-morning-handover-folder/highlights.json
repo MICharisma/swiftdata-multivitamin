@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "MorningHandover.swift": {
+      "regions": [
+        {
+          "name": "persistentmodel-type",
+          "startLine": 10,
+          "endLine": 16,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 27,
+            "endLine": 11,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "inmemorystore",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 32,
+            "endLine": 22,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "string-interpolation",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 110,
+            "endLine": 61,
+            "endColumn": 135
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 99,
+          "endLine": 102,
+          "focus": {
+            "startLine": 102,
+            "startColumn": 21,
+            "endLine": 102,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

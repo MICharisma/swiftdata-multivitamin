@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "SpruceBoard.swift": {
+      "regions": [
+        {
+          "name": "relationship-unique",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 18,
+            "endLine": 24,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "relationship-3",
+          "startLine": 67,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 24,
+            "endLine": 67,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "relationship",
+          "startLine": 86,
+          "endLine": 86,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 8,
+            "endLine": 86,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "optional-chaining",
+          "startLine": 113,
+          "endLine": 119,
+          "focus": {
+            "startLine": 113,
+            "startColumn": 43,
+            "endLine": 113,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

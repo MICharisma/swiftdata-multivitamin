@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "AgedCave.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 41,
+          "endLine": 41,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 24,
+            "endLine": 41,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 8,
+            "endLine": 60,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "persistentmodelid",
+          "startLine": 69,
+          "endLine": 69,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 25,
+            "endLine": 69,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "persistentidentifier",
+          "startLine": 84,
+          "endLine": 84,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 14,
+            "endLine": 84,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "array-isempty",
+          "startLine": 94,
+          "endLine": 100,
+          "focus": {
+            "startLine": 94,
+            "startColumn": 17,
+            "endLine": 94,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

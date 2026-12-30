@@ -1,0 +1,58 @@
+{
+  "title": "Counter reading",
+  "source": "CounterReading.swift",
+  "steps": [
+    {
+      "label": "Read the open counter in pipe-code order",
+      "api": "@Query",
+      "regions": [
+        {
+          "name": "query",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Run one descriptor against the current and fresh contexts",
+      "api": "FetchDescriptor",
+      "regions": [
+        {
+          "name": "fetchdescriptor",
+          "role": "primary"
+        },
+        {
+          "name": "query",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match cards by identifier even if both codes are EB-7",
+      "api": "Dictionary",
+      "regions": [
+        {
+          "name": "dictionary",
+          "role": "primary"
+        },
+        {
+          "name": "fetchdescriptor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare object identity separately from the quoted price",
+      "api": "===",
+      "regions": [
+        {
+          "name": "expression",
+          "role": "primary"
+        },
+        {
+          "name": "dictionary",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

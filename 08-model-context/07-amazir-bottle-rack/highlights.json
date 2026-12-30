@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "RackBottle.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 12,
+            "endLine": 32,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "ondelete",
+          "startLine": 56,
+          "endLine": 59,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 56,
+            "endLine": 57,
+            "endColumn": 75
+          }
+        },
+        {
+          "name": "modelcontext-rollback",
+          "startLine": 68,
+          "endLine": 69,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 20,
+            "endLine": 68,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "modelcontext-save-4",
+          "startLine": 72,
+          "endLine": 72,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 38,
+            "endLine": 72,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "freshcount",
+          "startLine": 88,
+          "endLine": 88,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 42,
+            "endLine": 88,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CreamBatch.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-notificationkey",
+          "startLine": 30,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 31,
+            "endLine": 33,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 8,
+            "endLine": 47,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 51,
+          "endLine": 55,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 12,
+            "endLine": 52,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "modelcontext-didsave",
+          "startLine": 92,
+          "endLine": 95,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 61,
+            "endLine": 92,
+            "endColumn": 81
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Minas tina",
+  "source": "FermentCard.swift",
+  "steps": [
+    {
+      "label": "Allow a tina to have no measurement",
+      "api": "Optional",
+      "regions": [
+        {
+          "name": "optional",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save a measured zero for a dry tina",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        },
+        {
+          "name": "optional",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Withdraw the reading without deleting the tina",
+      "api": "nil",
+      "regions": [
+        {
+          "name": "nil",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a missing card from a missing reading",
+      "api": "Optional.map",
+      "regions": [
+        {
+          "name": "optional-map",
+          "role": "primary"
+        },
+        {
+          "name": "nil",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

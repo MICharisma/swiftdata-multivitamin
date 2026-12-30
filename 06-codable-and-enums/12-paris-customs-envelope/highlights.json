@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CustomsEnvelope.swift": {
+      "regions": [
+        {
+          "name": "jsonencoder-dateencodingstrategy",
+          "startLine": 17,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 39,
+            "endLine": 19,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "jsondecoder-datedecodingstrategy",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 39,
+            "endLine": 26,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "data",
+          "startLine": 34,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 35,
+            "endLine": 38,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "modelactor",
+          "startLine": 42,
+          "endLine": 49,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 0,
+            "endLine": 42,
+            "endColumn": 11
+          }
+        }
+      ]
+    }
+  }
+}

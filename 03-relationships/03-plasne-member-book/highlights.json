@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CoopRoll.swift": {
+      "regions": [
+        {
+          "name": "optional",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 8,
+            "endLine": 14,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "relationship",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 36,
+            "endLine": 26,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "relationship-3",
+          "startLine": 29,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 36,
+            "endLine": 29,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "array-append",
+          "startLine": 77,
+          "endLine": 78,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 8,
+            "endLine": 78,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

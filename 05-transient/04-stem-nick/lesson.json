@@ -1,0 +1,44 @@
+{
+  "title": "Stem nick",
+  "source": "StemFit.swift",
+  "steps": [
+    {
+      "label": "Start a fresh stem with the cloth still on",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the fitter’s nick visible on her own card",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the default nick with the filed wood",
+      "api": "freshFirst",
+      "regions": [
+        {
+          "name": "freshfirst",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

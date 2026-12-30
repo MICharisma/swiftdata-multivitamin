@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "WallTally.swift": {
+      "regions": [
+        {
+          "name": "noaction",
+          "startLine": 25,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 30,
+            "endLine": 25,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 91,
+          "endLine": 93,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 21,
+            "endLine": 91,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "optional-map",
+          "startLine": 94,
+          "endLine": 98,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 23,
+            "endLine": 98,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

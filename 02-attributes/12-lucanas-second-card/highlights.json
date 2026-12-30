@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "SecondLicense.swift": {
+      "regions": [
+        {
+          "name": "sendable",
+          "startLine": 11,
+          "endLine": 16,
+          "focus": {
+            "startLine": 11,
+            "startColumn": 21,
+            "endLine": 11,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "modelactor",
+          "startLine": 19,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 0,
+            "endLine": 19,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "persistentmodelid",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 23,
+            "endLine": 31,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "equatable",
+          "startLine": 69,
+          "endLine": 75,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 62,
+            "endLine": 74,
+            "endColumn": 90
+          }
+        },
+        {
+          "name": "predicate",
+          "startLine": 97,
+          "endLine": 98,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 86,
+            "endLine": 98,
+            "endColumn": 96
+          }
+        }
+      ]
+    }
+  }
+}

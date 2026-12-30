@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "CrackingTally.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "startLine": 51,
+          "endLine": 55,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 20,
+            "endLine": 51,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 61,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 28,
+            "endLine": 61,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "modelcontext-haschanges",
+          "startLine": 75,
+          "endLine": 78,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 44,
+            "endLine": 78,
+            "endColumn": 67
+          }
+        }
+      ]
+    }
+  }
+}

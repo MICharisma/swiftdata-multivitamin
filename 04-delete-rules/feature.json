@@ -1,0 +1,25 @@
+{
+  "feature": "delete-rules",
+  "title": "Delete rules",
+  "covers": [
+    "@Relationship",
+    "Schema.Relationship.deleteRule",
+    "ModelContext.delete",
+    "@Query",
+    ".nullify",
+    "ModelContext.fetchCount",
+    "Optional.map",
+    ".cascade",
+    "fetchCount",
+    "switch",
+    "ModelContext.fetch",
+    "map",
+    ".deny",
+    "#Predicate",
+    "freshFetch",
+    ".noAction",
+    "persistentModelID",
+    "@ModelActor",
+    "ModelContext.model(for:)"
+  ]
+}

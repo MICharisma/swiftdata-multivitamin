@@ -1,0 +1,58 @@
+{
+  "title": "Qamsar copper still",
+  "source": "CopperStill.swift",
+  "steps": [
+    {
+      "label": "Inspect the still’s declared rule",
+      "api": ".deny",
+      "regions": [
+        {
+          "name": "deny",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Warn about the charged cook before attempting the removal",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "deny",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Limit the search to cooks missing a still",
+      "api": "#Predicate",
+      "regions": [
+        {
+          "name": "predicate",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the book’s actual result with the requested rule",
+      "api": "freshFetch",
+      "regions": [
+        {
+          "name": "freshfetch",
+          "role": "primary"
+        },
+        {
+          "name": "predicate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

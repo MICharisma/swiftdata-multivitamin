@@ -1,0 +1,58 @@
+{
+  "title": "Feira print room",
+  "source": "BrandProof.swift",
+  "steps": [
+    {
+      "label": "Describe the tray, floor book and archive before opening anything",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read each destination and permission into a comparison card",
+      "api": "ModelConfiguration.allowsSave",
+      "regions": [
+        {
+          "name": "modelconfiguration-allowssave",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect whether describing the archive created it",
+      "api": "FileManager",
+      "regions": [
+        {
+          "name": "filemanager",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration-allowssave",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open only the proof tray and pull a fresh impression",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        },
+        {
+          "name": "filemanager",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

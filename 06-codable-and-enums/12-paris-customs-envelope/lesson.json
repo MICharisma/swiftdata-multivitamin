@@ -1,0 +1,58 @@
+{
+  "title": "Paris customs envelope",
+  "source": "CustomsEnvelope.swift",
+  "steps": [
+    {
+      "label": "Choose the wire date for the Paris declaration",
+      "api": "JSONEncoder.dateEncodingStrategy",
+      "regions": [
+        {
+          "name": "jsonencoder-dateencodingstrategy",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use the matching date strategy on arrival",
+      "api": "JSONDecoder.dateDecodingStrategy",
+      "regions": [
+        {
+          "name": "jsondecoder-datedecodingstrategy",
+          "role": "primary"
+        },
+        {
+          "name": "jsonencoder-dateencodingstrategy",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the declaration bytes inside the envelope",
+      "api": "Data",
+      "regions": [
+        {
+          "name": "data",
+          "role": "primary"
+        },
+        {
+          "name": "jsondecoder-datedecodingstrategy",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open the envelope by identifier and return the decoded value",
+      "api": "@ModelActor",
+      "regions": [
+        {
+          "name": "modelactor",
+          "role": "primary"
+        },
+        {
+          "name": "data",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

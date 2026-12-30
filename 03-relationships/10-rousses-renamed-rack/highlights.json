@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "CheeseRack.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 37,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 18,
+            "endLine": 37,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "array-append",
+          "startLine": 84,
+          "endLine": 84,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 8,
+            "endLine": 84,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "schema-relationship-originalname",
+          "startLine": 109,
+          "endLine": 110,
+          "focus": {
+            "startLine": 109,
+            "startColumn": 81,
+            "endLine": 109,
+            "endColumn": 93
+          }
+        }
+      ]
+    }
+  }
+}

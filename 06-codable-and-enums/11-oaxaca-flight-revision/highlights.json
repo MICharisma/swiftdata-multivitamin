@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "FlightRecipe.swift": {
+      "regions": [
+        {
+          "name": "keypath",
+          "startLine": 15,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 34,
+            "endLine": 19,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "value-semantics",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "codable",
+          "startLine": 71,
+          "endLine": 73,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 81,
+            "endLine": 73,
+            "endColumn": 102
+          }
+        },
+        {
+          "name": "sortdescriptor",
+          "startLine": 78,
+          "endLine": 79,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 98,
+            "endLine": 79,
+            "endColumn": 112
+          }
+        }
+      ]
+    }
+  }
+}

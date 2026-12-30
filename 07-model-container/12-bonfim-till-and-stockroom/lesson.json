@@ -1,0 +1,72 @@
+{
+  "title": "Bonfim till and stockroom",
+  "source": "StockCard.swift",
+  "steps": [
+    {
+      "label": "Open two containers over the Bonfim file",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stock the till before the first stockroom read",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retain a card at each desk",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the new count only at the till",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the held quantity with a newly read quantity",
+      "api": "KeyPath",
+      "regions": [
+        {
+          "name": "keypath",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

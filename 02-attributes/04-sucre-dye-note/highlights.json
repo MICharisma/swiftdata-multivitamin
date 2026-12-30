@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "DyeFormula.swift": {
+      "regions": [
+        {
+          "name": "attribute-allowscloudencryption",
+          "startLine": 14,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 4,
+            "endLine": 14,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "guard",
+          "startLine": 72,
+          "endLine": 75,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 8,
+            "endLine": 73,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "labeledcontent",
+          "startLine": 81,
+          "endLine": 82,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 48,
+            "endLine": 82,
+            "endColumn": 56
+          }
+        }
+      ]
+    }
+  }
+}

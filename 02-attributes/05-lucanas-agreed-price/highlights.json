@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "AgreedPrice.swift": {
+      "regions": [
+        {
+          "name": "attribute-preservevalueondeletion",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 75,
+          "endLine": 81,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 8,
+            "endLine": 77,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "labeledcontent",
+          "startLine": 88,
+          "endLine": 89,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 59,
+            "endLine": 89,
+            "endColumn": 68
+          }
+        }
+      ]
+    }
+  }
+}

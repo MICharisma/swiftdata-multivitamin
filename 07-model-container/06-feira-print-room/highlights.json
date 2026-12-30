@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "BrandProof.swift": {
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "startLine": 25,
+          "endLine": 35,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 27,
+            "endLine": 26,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "modelconfiguration-allowssave",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 8,
+            "endLine": 49,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "filemanager",
+          "startLine": 76,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 77,
+            "endLine": 76,
+            "endColumn": 87
+          }
+        },
+        {
+          "name": "modelcontainer",
+          "startLine": 91,
+          "endLine": 95,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 91,
+            "endLine": 91,
+            "endColumn": 115
+          }
+        }
+      ]
+    }
+  }
+}

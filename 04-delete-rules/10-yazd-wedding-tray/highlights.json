@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "WeddingTray.swift": {
+      "regions": [
+        {
+          "name": "nullify",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 30,
+            "endLine": 26,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "cascade",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 30,
+            "endLine": 38,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 112,
+          "endLine": 114,
+          "focus": {
+            "startLine": 112,
+            "startColumn": 21,
+            "endLine": 112,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 115,
+          "endLine": 119,
+          "focus": {
+            "startLine": 119,
+            "startColumn": 22,
+            "endLine": 119,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Tbilisi plate receipt",
+  "source": "PlateJob.swift",
+  "steps": [
+    {
+      "label": "Keep a typed copy of the receipt’s opening identity",
+      "api": "PersistentIdentifier",
+      "regions": [
+        {
+          "name": "persistentidentifier",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record that identity after registration",
+      "api": "persistentModelID",
+      "regions": [
+        {
+          "name": "persistentmodelid",
+          "role": "primary"
+        },
+        {
+          "name": "persistentidentifier",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mark HV-6 received without replacing the job",
+      "api": "Picker",
+      "regions": [
+        {
+          "name": "picker",
+          "role": "primary"
+        },
+        {
+          "name": "persistentmodelid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the identifiers before formatting one for display",
+      "api": "Equatable",
+      "regions": [
+        {
+          "name": "equatable",
+          "role": "primary"
+        },
+        {
+          "name": "picker",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

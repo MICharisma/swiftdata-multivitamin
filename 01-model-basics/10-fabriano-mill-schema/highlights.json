@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "FioravantiMillBook.swift": {
+      "regions": [
+        {
+          "name": "schema",
+          "startLine": 34,
+          "endLine": 36,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 24,
+            "endLine": 35,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "inmemorystore",
+          "startLine": 41,
+          "endLine": 41,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 33,
+            "endLine": 41,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "schema-entities",
+          "startLine": 50,
+          "endLine": 52,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 31,
+            "endLine": 51,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

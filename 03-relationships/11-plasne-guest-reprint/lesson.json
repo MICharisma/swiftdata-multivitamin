@@ -1,0 +1,44 @@
+{
+  "title": "Plasne guest reprint",
+  "source": "GuestReprint.swift",
+  "steps": [
+    {
+      "label": "Register a member and a visitor separately",
+      "api": "Array.append",
+      "regions": [
+        {
+          "name": "array-append",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the relationship’s own hash",
+      "api": "Schema.Relationship.hashModifier",
+      "regions": [
+        {
+          "name": "schema-relationship-hashmodifier",
+          "role": "primary"
+        },
+        {
+          "name": "array-append",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the guest hash with the member and inverse hashes",
+      "api": "hashModifier",
+      "regions": [
+        {
+          "name": "hashmodifier",
+          "role": "primary"
+        },
+        {
+          "name": "schema-relationship-hashmodifier",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

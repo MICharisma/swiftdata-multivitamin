@@ -1,0 +1,58 @@
+{
+  "title": "Minas maestra",
+  "source": "MaestraCard.swift",
+  "steps": [
+    {
+      "label": "Keep the village and district together",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Nest the address in Lucía’s signature",
+      "api": "Codable",
+      "regions": [
+        {
+          "name": "codable-2",
+          "role": "primary"
+        },
+        {
+          "name": "codable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Sign SC-26 with that whole value",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        },
+        {
+          "name": "codable-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Sort the signed cards by lot",
+      "api": "@Query",
+      "regions": [
+        {
+          "name": "query",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

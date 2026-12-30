@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "HarvestBook.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 30,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 18,
+            "endLine": 30,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "query",
+          "startLine": 49,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 34,
+            "endLine": 50,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "schema-relationship-deleterule",
+          "startLine": 99,
+          "endLine": 101,
+          "focus": {
+            "startLine": 99,
+            "startColumn": 116,
+            "endLine": 99,
+            "endColumn": 126
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 123,
+          "endLine": 126,
+          "focus": {
+            "startLine": 123,
+            "startColumn": 21,
+            "endLine": 123,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

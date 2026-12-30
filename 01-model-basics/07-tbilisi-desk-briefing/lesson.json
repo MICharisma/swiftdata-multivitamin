@@ -1,0 +1,44 @@
+{
+  "title": "Tbilisi desk briefing",
+  "source": "DeskBriefing.swift",
+  "steps": [
+    {
+      "label": "Store the order date alongside the counts",
+      "api": "Date",
+      "regions": [
+        {
+          "name": "date",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Format the day in Tbilisi when the curator speaks",
+      "api": "Date.FormatStyle",
+      "regions": [
+        {
+          "name": "date-formatstyle",
+          "role": "primary"
+        },
+        {
+          "name": "date",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the briefing without adding a column",
+      "api": "spokenSummary",
+      "regions": [
+        {
+          "name": "spokensummary",
+          "role": "primary"
+        },
+        {
+          "name": "date-formatstyle",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

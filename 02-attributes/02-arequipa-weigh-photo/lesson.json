@@ -1,0 +1,58 @@
+{
+  "title": "Arequipa weigh photo",
+  "source": "WeighTicket.swift",
+  "steps": [
+    {
+      "label": "Keep the scale-face fixture as bytes",
+      "api": "Data",
+      "regions": [
+        {
+          "name": "data",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark only the photograph for external storage",
+      "api": "@Attribute(.externalStorage)",
+      "regions": [
+        {
+          "name": "attribute-externalstorage",
+          "role": "primary"
+        },
+        {
+          "name": "data",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the compiled field’s storage option",
+      "api": "Schema.Attribute.options",
+      "regions": [
+        {
+          "name": "schema-attribute-options",
+          "role": "primary"
+        },
+        {
+          "name": "attribute-externalstorage",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the byte count with the storage hint",
+      "api": "Data.count",
+      "regions": [
+        {
+          "name": "data-count",
+          "role": "primary"
+        },
+        {
+          "name": "schema-attribute-options",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

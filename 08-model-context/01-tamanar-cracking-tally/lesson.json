@@ -1,0 +1,44 @@
+{
+  "title": "Tamanar cracking tally",
+  "source": "CrackingTally.swift",
+  "steps": [
+    {
+      "label": "Bring Fadma’s 9.5 kilos into the context",
+      "api": "ModelContext.insert",
+      "regions": [
+        {
+          "name": "modelcontext-insert",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "File the cracking tally",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-insert",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare pending changes with a fresh count",
+      "api": "ModelContext.hasChanges",
+      "regions": [
+        {
+          "name": "modelcontext-haschanges",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

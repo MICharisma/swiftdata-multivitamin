@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "PanBatch.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-rollback",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 8,
+            "endLine": 33,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 30,
+            "endLine": 35,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 83,
+          "endLine": 85,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 20,
+            "endLine": 84,
+            "endColumn": 39
+          }
+        }
+      ]
+    }
+  }
+}

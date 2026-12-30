@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "GradingSheet.swift": {
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 28,
+            "endLine": 32,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "modelconfiguration",
+          "startLine": 41,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 61,
+            "endLine": 43,
+            "endColumn": 72
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 49,
+          "endLine": 52,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 16,
+            "endLine": 52,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "result",
+          "startLine": 59,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 37,
+            "endLine": 60,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

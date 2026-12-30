@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "BalePlate.swift": {
+      "regions": [
+        {
+          "name": "attribute",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 15,
+            "endLine": 12,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "schema-attribute",
+          "startLine": 72,
+          "endLine": 74,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 8,
+            "endLine": 73,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "schema-attribute-isunique",
+          "startLine": 81,
+          "endLine": 82,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 44,
+            "endLine": 81,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

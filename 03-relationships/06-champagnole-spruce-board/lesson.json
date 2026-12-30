@@ -1,0 +1,58 @@
+{
+  "title": "Champagnole spruce board",
+  "source": "SpruceBoard.swift",
+  "steps": [
+    {
+      "label": "Reserve one position for a wheel",
+      "api": "@Relationship(.unique)",
+      "regions": [
+        {
+          "name": "relationship-unique",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Lay PL-19 on the first spruce board",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        },
+        {
+          "name": "relationship-unique",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Move the same wheel onto the second board",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship-3",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect what is left on both boards",
+      "api": "Optional chaining",
+      "regions": [
+        {
+          "name": "optional-chaining",
+          "role": "primary"
+        },
+        {
+          "name": "relationship-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

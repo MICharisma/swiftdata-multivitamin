@@ -1,0 +1,72 @@
+{
+  "title": "Lucanas second card",
+  "source": "SecondLicense.swift",
+  "steps": [
+    {
+      "label": "Send the clerk a draft with a stable ear mark",
+      "api": "Sendable",
+      "regions": [
+        {
+          "name": "sendable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Let the clerk own the writing context",
+      "api": "@ModelActor",
+      "regions": [
+        {
+          "name": "modelactor",
+          "role": "primary"
+        },
+        {
+          "name": "sendable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Take the identifier only after the save",
+      "api": "persistentModelID",
+      "regions": [
+        {
+          "name": "persistentmodelid",
+          "role": "primary"
+        },
+        {
+          "name": "modelactor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find LQ-184 after filing the changed condition",
+      "api": "#Predicate",
+      "regions": [
+        {
+          "name": "predicate",
+          "role": "primary"
+        },
+        {
+          "name": "persistentmodelid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the survivor’s identity as well as the row count",
+      "api": "Equatable",
+      "regions": [
+        {
+          "name": "equatable",
+          "role": "primary"
+        },
+        {
+          "name": "predicate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

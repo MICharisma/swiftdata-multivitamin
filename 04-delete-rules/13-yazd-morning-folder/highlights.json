@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "RosewaterHandover.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-model-for",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 45,
+            "endLine": 35,
+            "endColumn": 59
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 39,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 67,
+            "endLine": 43,
+            "endColumn": 76
+          }
+        },
+        {
+          "name": "modelactor",
+          "startLine": 87,
+          "endLine": 94,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 34,
+            "endLine": 91,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "persistentmodelid",
+          "startLine": 104,
+          "endLine": 112,
+          "focus": {
+            "startLine": 112,
+            "startColumn": 32,
+            "endLine": 112,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

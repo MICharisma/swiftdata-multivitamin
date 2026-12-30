@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "LodgeEntry.swift": {
+      "regions": [
+        {
+          "name": "schema",
+          "startLine": 29,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 34,
+            "endLine": 29,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "modelcontainer",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 12,
+            "endLine": 36,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "schema-version",
+          "startLine": 53,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 39,
+            "endLine": 54,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "query",
+          "startLine": 64,
+          "endLine": 64,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 4,
+            "endLine": 64,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

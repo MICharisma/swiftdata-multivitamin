@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "WaxCook.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "nil-coalescing",
+          "startLine": 80,
+          "endLine": 82,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 26,
+            "endLine": 81,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 84,
+          "endLine": 87,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 12,
+            "endLine": 85,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

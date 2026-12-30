@@ -1,0 +1,58 @@
+{
+  "title": "Bedesten price",
+  "source": "BedestenPrice.swift",
+  "steps": [
+    {
+      "label": "Change the spoken hold and the durable price together",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Fetch a second card after the price change",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Capture the two readings at the same moment",
+      "api": "CardReading",
+      "regions": [
+        {
+          "name": "cardreading",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the surviving price beside the two different asides",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "cardreading",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

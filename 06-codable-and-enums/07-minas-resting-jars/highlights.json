@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "RestingJar.swift": {
+      "regions": [
+        {
+          "name": "codable",
+          "startLine": 10,
+          "endLine": 14,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 21,
+            "endLine": 10,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "array",
+          "startLine": 19,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 16,
+            "endLine": 19,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "array-3",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 17,
+            "endLine": 27,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "lazy-filter",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 33,
+            "endLine": 30,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

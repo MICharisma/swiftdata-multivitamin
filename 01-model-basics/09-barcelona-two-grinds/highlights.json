@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "GrindEntry.swift": {
+      "regions": [
+        {
+          "name": "grindentry",
+          "startLine": 58,
+          "endLine": 63,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 20,
+            "endLine": 58,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "grindentry-2",
+          "startLine": 64,
+          "endLine": 69,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 21,
+            "endLine": 64,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 70,
+          "endLine": 71,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 21,
+            "endLine": 71,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "bindable",
+          "startLine": 90,
+          "endLine": 92,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 27,
+            "endLine": 90,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Rousses aged cave",
+  "source": "AgedCave.swift",
+  "steps": [
+    {
+      "label": "Save PL-19 on the young rack",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Capture a stable identifier after the save",
+      "api": "persistentModelID",
+      "regions": [
+        {
+          "name": "persistentmodelid",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Move the wheel by setting one reference",
+      "api": "@Relationship",
+      "regions": [
+        {
+          "name": "relationship",
+          "role": "primary"
+        },
+        {
+          "name": "persistentmodelid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the typed identifiers",
+      "api": "PersistentIdentifier",
+      "regions": [
+        {
+          "name": "persistentidentifier",
+          "role": "primary"
+        },
+        {
+          "name": "relationship",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect both racks after Claire’s move",
+      "api": "Array.isEmpty",
+      "regions": [
+        {
+          "name": "array-isempty",
+          "role": "primary"
+        },
+        {
+          "name": "persistentidentifier",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

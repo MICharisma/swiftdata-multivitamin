@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CellarPallet.swift": {
+      "regions": [
+        {
+          "name": "actor",
+          "startLine": 32,
+          "endLine": 37,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 0,
+            "endLine": 32,
+            "endColumn": 5
+          }
+        },
+        {
+          "name": "modelcontext",
+          "startLine": 39,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 22,
+            "endLine": 40,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "async-let",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 8,
+            "endLine": 59,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "query",
+          "startLine": 73,
+          "endLine": 73,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 4,
+            "endLine": 73,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

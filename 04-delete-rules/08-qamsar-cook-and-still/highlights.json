@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "CookAndStill.swift": {
+      "regions": [
+        {
+          "name": "nullify",
+          "startLine": 34,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 30,
+            "endLine": 34,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "cascade",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 30,
+            "endLine": 36,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 108,
+          "endLine": 110,
+          "focus": {
+            "startLine": 108,
+            "startColumn": 21,
+            "endLine": 108,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 111,
+          "endLine": 115,
+          "focus": {
+            "startLine": 112,
+            "startColumn": 16,
+            "endLine": 112,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

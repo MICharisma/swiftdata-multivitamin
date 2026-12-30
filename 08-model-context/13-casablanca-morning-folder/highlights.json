@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "OilHandover.swift": {
+      "regions": [
+        {
+          "name": "persistentmodelid",
+          "startLine": 26,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 22,
+            "endLine": 30,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "modelactor",
+          "startLine": 56,
+          "endLine": 57,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 0,
+            "endLine": 56,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "modelactor-subscript",
+          "startLine": 59,
+          "endLine": 63,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 26,
+            "endLine": 60,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "modelcontext-delete",
+          "startLine": 66,
+          "endLine": 66,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 8,
+            "endLine": 66,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 12,
+            "endLine": 75,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "modelcontext-fetchcount",
+          "startLine": 77,
+          "endLine": 82,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 31,
+            "endLine": 79,
+            "endColumn": 50
+          }
+        }
+      ]
+    }
+  }
+}

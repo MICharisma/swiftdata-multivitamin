@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "ShawlCounter.swift": {
+      "regions": [
+        {
+          "name": "attribute-ephemeral",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "string",
+          "startLine": 76,
+          "endLine": 77,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 12,
+            "endLine": 77,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 86,
+          "endLine": 91,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 33,
+            "endLine": 88,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "modelcontext",
+          "startLine": 92,
+          "endLine": 93,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 26,
+            "endLine": 93,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "schema-attribute-istransient",
+          "startLine": 116,
+          "endLine": 116,
+          "focus": {
+            "startLine": 116,
+            "startColumn": 58,
+            "endLine": 116,
+            "endColumn": 69
+          }
+        }
+      ]
+    }
+  }
+}

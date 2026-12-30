@@ -1,0 +1,58 @@
+{
+  "title": "Oaxaca aroma flight",
+  "source": "AromaFlight.swift",
+  "steps": [
+    {
+      "label": "Define the tasting vocabulary",
+      "api": "CaseIterable",
+      "regions": [
+        {
+          "name": "caseiterable",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the order Elena selected",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        },
+        {
+          "name": "caseiterable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove one selection or append it at the end",
+      "api": "Array.filter",
+      "regions": [
+        {
+          "name": "array-filter",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Connect the sheet’s toggles to that ordered list",
+      "api": "Binding",
+      "regions": [
+        {
+          "name": "binding",
+          "role": "primary"
+        },
+        {
+          "name": "array-filter",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

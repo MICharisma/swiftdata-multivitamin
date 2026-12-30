@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "BenchSlip.swift": {
+      "regions": [
+        {
+          "name": "modelcontext-haschanges",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 31,
+            "endLine": 53,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "benchslip",
+          "startLine": 65,
+          "endLine": 70,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 19,
+            "endLine": 65,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "modelcontext-insert",
+          "startLine": 71,
+          "endLine": 72,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 8,
+            "endLine": 72,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

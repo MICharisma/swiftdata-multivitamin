@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "HeartCut.swift": {
+      "regions": [
+        {
+          "name": "codable",
+          "startLine": 11,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "switch",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 8,
+            "endLine": 19,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "jsonencoder",
+          "startLine": 28,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 45,
+            "endLine": 32,
+            "endColumn": 60
+          }
+        },
+        {
+          "name": "jsondecoder",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 26,
+            "endLine": 36,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

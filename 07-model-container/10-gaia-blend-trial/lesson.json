@@ -1,0 +1,58 @@
+{
+  "title": "Gaia blend trial",
+  "source": "BlendSample.swift",
+  "steps": [
+    {
+      "label": "Open the trial book once",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "File and reread the current blend",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the trial rows while retaining the container",
+      "api": "ModelContext.delete(model:)",
+      "regions": [
+        {
+          "name": "modelcontext-delete-model",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the remaining codes in a new context",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete-model",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

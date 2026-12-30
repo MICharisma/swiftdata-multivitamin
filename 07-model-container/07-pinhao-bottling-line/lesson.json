@@ -1,0 +1,58 @@
+{
+  "title": "Pinhão bottling line",
+  "source": "BottlingPass.swift",
+  "steps": [
+    {
+      "label": "Give a station an in-memory book with a name",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record one pass at the filler",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open a second station under the same name and a third under another",
+      "api": "ModelContainer",
+      "regions": [
+        {
+          "name": "modelcontainer",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare each station’s actual count",
+      "api": "ModelContext.fetchCount",
+      "regions": [
+        {
+          "name": "modelcontext-fetchcount",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontainer",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Bedesten aside",
+  "source": "BedestenCard.swift",
+  "steps": [
+    {
+      "label": "Leave Aylin’s collection note on the open card",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "File EB-7 before adding the note",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Observe the context immediately after the write",
+      "api": "Binding",
+      "regions": [
+        {
+          "name": "binding",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fetch the price and aside as a pair",
+      "api": "Optional.map",
+      "regions": [
+        {
+          "name": "optional-map",
+          "role": "primary"
+        },
+        {
+          "name": "binding",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

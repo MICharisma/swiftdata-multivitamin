@@ -1,0 +1,58 @@
+{
+  "title": "Yazd wedding tray",
+  "source": "WeddingTray.swift",
+  "steps": [
+    {
+      "label": "Tie each place card to the wedding tray",
+      "api": ".cascade",
+      "regions": [
+        {
+          "name": "cascade",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Let the rosewater lot outlive a place card",
+      "api": ".nullify",
+      "regions": [
+        {
+          "name": "nullify",
+          "role": "primary"
+        },
+        {
+          "name": "cascade",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Withdraw the tray at Shirini Farahi",
+      "api": "ModelContext.delete",
+      "regions": [
+        {
+          "name": "modelcontext-delete",
+          "role": "primary"
+        },
+        {
+          "name": "nullify",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the removed cards and inspect the kept litres",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-delete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

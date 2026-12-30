@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "PunchRun.swift": {
+      "regions": [
+        {
+          "name": "resultbuilder",
+          "startLine": 39,
+          "endLine": 46,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 0,
+            "endLine": 39,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "modelconfiguration",
+          "startLine": 58,
+          "endLine": 62,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 27,
+            "endLine": 61,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "modelcontainer",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 74,
+            "endLine": 65,
+            "endColumn": 97
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 105,
+          "endLine": 108,
+          "focus": {
+            "startLine": 108,
+            "startColumn": 16,
+            "endLine": 108,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "modelcontext",
+          "startLine": 110,
+          "endLine": 111,
+          "focus": {
+            "startLine": 110,
+            "startColumn": 46,
+            "endLine": 110,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

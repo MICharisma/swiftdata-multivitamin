@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "HideCase.swift": {
+      "regions": [
+        {
+          "name": "transient",
+          "startLine": 15,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "schema",
+          "startLine": 79,
+          "endLine": 79,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 34,
+            "endLine": 79,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 85,
+          "endLine": 87,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 26,
+            "endLine": 86,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "optional-binding",
+          "startLine": 89,
+          "endLine": 92,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 28,
+            "endLine": 90,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

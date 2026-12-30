@@ -1,0 +1,2619 @@
+{
+  "formatVersion": 1,
+  "builder": {
+    "name": "@micharisma/multivitamin-build",
+    "version": "0.1.0"
+  },
+  "multivitamin": {
+    "name": "swiftdata",
+    "title": "SwiftData Multivitamin",
+    "language": "swift",
+    "grammar": "swift",
+    "repo": "MICharisma/swiftdata-multivitamin",
+    "features": [
+      "01-model-basics",
+      "02-attributes",
+      "03-relationships",
+      "04-delete-rules",
+      "05-transient",
+      "06-codable-and-enums",
+      "07-model-container",
+      "08-model-context"
+    ]
+  },
+  "commit": "aa4e7df984a4f8937b5e718e0889ef1789a3856c",
+  "builtAt": "2026-12-30T02:00:18.598Z",
+  "features": [
+    {
+      "folder": "01-model-basics",
+      "feature": "model-basics",
+      "title": "@Model basics",
+      "covers": [
+        "@Model",
+        "ModelContext.insert",
+        "@Bindable",
+        "init",
+        "guard",
+        "Optional",
+        "nil",
+        "Optional chaining",
+        "static let",
+        "Self",
+        "Double",
+        "Stepper",
+        "inMemoryStore",
+        "Date",
+        "Date.FormatStyle",
+        "spokenSummary",
+        "PersistentIdentifier",
+        "persistentModelID",
+        "Picker",
+        "Equatable",
+        "GrindEntry",
+        "Schema",
+        "Schema.entities",
+        "Text",
+        "BenchSlip",
+        "ModelContext.hasChanges",
+        "PersistentModel.Type",
+        "String interpolation"
+      ],
+      "examples": [
+        {
+          "folder": "01-tbilisi-quince-commission",
+          "title": "Tbilisi quince commission",
+          "source": "01-model-basics/01-tbilisi-quince-commission/QuinceCommission.swift",
+          "html": "01-model-basics/01-tbilisi-quince-commission/QuinceCommission.swift.html",
+          "highlights": "01-model-basics/01-tbilisi-quince-commission/highlights.json",
+          "lesson": "01-model-basics/01-tbilisi-quince-commission/lesson.json",
+          "stepCount": 3,
+          "story": "Nino Beridze opens a commission at the Works on Paper room of the Georgian National Museum: six copper plates and forty impressions of \"Quince branch, Vera courtyard\", ordered 3 March 2026.",
+          "apis": [
+            "@Model",
+            "ModelContext.insert",
+            "@Bindable"
+          ]
+        },
+        {
+          "folder": "02-legnica-copper-blank",
+          "title": "Legnica copper blank",
+          "source": "01-model-basics/02-legnica-copper-blank/CopperBlankTicket.swift",
+          "html": "01-model-basics/02-legnica-copper-blank/CopperBlankTicket.swift.html",
+          "highlights": "01-model-basics/02-legnica-copper-blank/highlights.json",
+          "lesson": "01-model-basics/02-legnica-copper-blank/lesson.json",
+          "stepCount": 3,
+          "story": "Oliwia Wróbel cuts the blanks for Nino's six plates. Lot LG-220 does not open until the lot code, the count, the thickness, and the alloy are filled in. The bench has no house default for a blank.",
+          "apis": [
+            "init",
+            "guard",
+            "Optional"
+          ]
+        },
+        {
+          "folder": "03-haarlem-bite-note",
+          "title": "Haarlem bite note",
+          "source": "01-model-basics/03-haarlem-bite-note/BiteNote.swift",
+          "html": "01-model-basics/03-haarlem-bite-note/BiteNote.swift.html",
+          "highlights": "01-model-basics/03-haarlem-bite-note/highlights.json",
+          "lesson": "01-model-basics/03-haarlem-bite-note/lesson.json",
+          "stepCount": 3,
+          "story": "The Legnica blanks reach Bram Visser's etching loft. He pulls plate HV-6 from an 18-minute bath in hard ground. The foul-bite line and the next bath can stay blank.",
+          "apis": [
+            "Optional",
+            "nil",
+            "Optional chaining"
+          ]
+        },
+        {
+          "folder": "04-barcelona-bone-black",
+          "title": "Barcelona bone black",
+          "source": "01-model-basics/04-barcelona-bone-black/BoneBlackBatch.swift",
+          "html": "01-model-basics/04-barcelona-bone-black/BoneBlackBatch.swift.html",
+          "highlights": "01-model-basics/04-barcelona-bone-black/highlights.json",
+          "lesson": "01-model-basics/04-barcelona-bone-black/lesson.json",
+          "stepCount": 3,
+          "story": "Joana Puig opens batch BP-19 on 8 March for the ink the quince impressions will use. An unordered batch starts as bone black, four passes, not yet approved. She can override those values and put the house formula back.",
+          "apis": [
+            "static let",
+            "init",
+            "Self"
+          ]
+        },
+        {
+          "folder": "05-fabriano-damp-pack",
+          "title": "Fabriano damp pack",
+          "source": "01-model-basics/05-fabriano-damp-pack/RagDampSlip.swift",
+          "html": "01-model-basics/05-fabriano-damp-pack/RagDampSlip.swift.html",
+          "highlights": "01-model-basics/05-fabriano-damp-pack/highlights.json",
+          "lesson": "01-model-basics/05-fabriano-damp-pack/lesson.json",
+          "stepCount": 3,
+          "story": "Chiara Fioravanti damps the sheets that will take the impressions: 80 sheets of cotton offcuts from the Prato mills, 42.5 percent damp, sized, on 9 March.",
+          "apis": [
+            "Double",
+            "ModelContext.insert",
+            "Stepper"
+          ]
+        },
+        {
+          "folder": "06-verona-crate-and-waybill",
+          "title": "Verona crate and waybill",
+          "source": "01-model-basics/06-verona-crate-and-waybill/VeronaDeparture.swift",
+          "html": "01-model-basics/06-verona-crate-and-waybill/VeronaDeparture.swift.html",
+          "highlights": "01-model-basics/06-verona-crate-and-waybill/highlights.json",
+          "lesson": "01-model-basics/06-verona-crate-and-waybill/lesson.json",
+          "stepCount": 4,
+          "story": "Giulia Bruni's road desk in Verona has the bitten plates and a departure on 11 March. She writes crate label VR-14 and waybill BR-338 for the Brenner road desk. Neither slip points at the other.",
+          "apis": [
+            "@Model",
+            "inMemoryStore",
+            "ModelContext.insert"
+          ]
+        },
+        {
+          "folder": "07-tbilisi-desk-briefing",
+          "title": "Tbilisi desk briefing",
+          "source": "01-model-basics/07-tbilisi-desk-briefing/DeskBriefing.swift",
+          "html": "01-model-basics/07-tbilisi-desk-briefing/DeskBriefing.swift.html",
+          "highlights": "01-model-basics/07-tbilisi-desk-briefing/highlights.json",
+          "lesson": "01-model-basics/07-tbilisi-desk-briefing/lesson.json",
+          "stepCount": 3,
+          "story": "On the evening of 11 March, Nino Beridze reads the commission back to the Works on Paper room: six plates, forty impressions, ordered 3 March 2026. The sentence is a method on the model.",
+          "apis": [
+            "Date",
+            "Date.FormatStyle",
+            "spokenSummary"
+          ]
+        },
+        {
+          "folder": "08-tbilisi-plate-receipt",
+          "title": "Tbilisi plate receipt",
+          "source": "01-model-basics/08-tbilisi-plate-receipt/PlateJob.swift",
+          "html": "01-model-basics/08-tbilisi-plate-receipt/PlateJob.swift.html",
+          "highlights": "01-model-basics/08-tbilisi-plate-receipt/highlights.json",
+          "lesson": "01-model-basics/08-tbilisi-plate-receipt/lesson.json",
+          "stepCount": 4,
+          "story": "Mariam Gelashvili opens the job card that travelled in crate VR-14. The card still says bitten. She marks HV-6 in the Works on Paper room. The identity on the card does not change.",
+          "apis": [
+            "PersistentIdentifier",
+            "persistentModelID",
+            "Picker",
+            "Equatable"
+          ]
+        },
+        {
+          "folder": "09-barcelona-two-grinds",
+          "title": "Barcelona two grinds",
+          "source": "01-model-basics/09-barcelona-two-grinds/GrindEntry.swift",
+          "html": "01-model-basics/09-barcelona-two-grinds/GrindEntry.swift.html",
+          "highlights": "01-model-basics/09-barcelona-two-grinds/highlights.json",
+          "lesson": "01-model-basics/09-barcelona-two-grinds/lesson.json",
+          "stepCount": 4,
+          "story": "After the briefing, Nino asks for a warmer black. On 15 March Joana Puig logs two grind lines: BP-19-A stays four passes of bone black, and BP-19-B starts at two passes of bone black with burnt sienna.",
+          "apis": [
+            "GrindEntry",
+            "ModelContext.insert",
+            "@Bindable"
+          ]
+        },
+        {
+          "folder": "10-fabriano-mill-schema",
+          "title": "Fabriano mill schema",
+          "source": "01-model-basics/10-fabriano-mill-schema/FioravantiMillBook.swift",
+          "html": "01-model-basics/10-fabriano-mill-schema/FioravantiMillBook.swift.html",
+          "highlights": "01-model-basics/10-fabriano-mill-schema/highlights.json",
+          "lesson": "01-model-basics/10-fabriano-mill-schema/lesson.json",
+          "stepCount": 3,
+          "story": "On 16 March Paolo Fioravanti opens the mill book. It keeps rag lot FA-80 and deckle proof FA-80-D. QuinceCommission is a model class in this catalog, and this store's schema does not list it.",
+          "apis": [
+            "Schema",
+            "inMemoryStore",
+            "Schema.entities"
+          ]
+        },
+        {
+          "folder": "11-vera-district-shelf-card",
+          "title": "Vera District shelf card",
+          "source": "01-model-basics/11-vera-district-shelf-card/ShelfCard.swift",
+          "html": "01-model-basics/11-vera-district-shelf-card/ShelfCard.swift.html",
+          "highlights": "01-model-basics/11-vera-district-shelf-card/highlights.json",
+          "lesson": "01-model-basics/11-vera-district-shelf-card/lesson.json",
+          "stepCount": 4,
+          "story": "Luka Katsitadze puts an overrun impression of the quince study on the counter at the Vera District Print Room for 85 lari. When the warmer black is confirmed, he changes that same card to 90.",
+          "apis": [
+            "ModelContext.insert",
+            "@Bindable",
+            "Stepper",
+            "Text"
+          ]
+        },
+        {
+          "folder": "12-albertina-bench-slip",
+          "title": "Albertina bench slip",
+          "source": "01-model-basics/12-albertina-bench-slip/BenchSlip.swift",
+          "html": "01-model-basics/12-albertina-bench-slip/BenchSlip.swift.html",
+          "highlights": "01-model-basics/12-albertina-bench-slip/highlights.json",
+          "lesson": "01-model-basics/12-albertina-bench-slip/lesson.json",
+          "stepCount": 3,
+          "story": "One impression, AP 2/6, reaches Elif Berger at the Albertina study room. She writes the foxing note on the slip in her hand, then registers that same slip with the bench context. Autosave is off on this screen so the registration stays visible as an unsaved change.",
+          "apis": [
+            "BenchSlip",
+            "ModelContext.insert",
+            "ModelContext.hasChanges"
+          ]
+        },
+        {
+          "folder": "13-morning-handover-folder",
+          "title": "Morning handover folder",
+          "source": "01-model-basics/13-morning-handover-folder/MorningHandover.swift",
+          "html": "01-model-basics/13-morning-handover-folder/MorningHandover.swift.html",
+          "highlights": "01-model-basics/13-morning-handover-folder/highlights.json",
+          "lesson": "01-model-basics/13-morning-handover-folder/lesson.json",
+          "stepCount": 4,
+          "story": "On 21 March, before the study day, Nino Beridze lays four slips on one desk: the commission, Chiara's damp pack, the plate job as Mariam left it, and Luka's shelf card at 90 lari. The screen reads across them. None of the models points at another.",
+          "apis": [
+            "PersistentModel.Type",
+            "inMemoryStore",
+            "ModelContext.insert",
+            "String interpolation"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "02-attributes",
+      "feature": "attributes",
+      "title": "Attributes",
+      "covers": [
+        "@Attribute(.unique)",
+        "Schema.Entity.uniquenessConstraints",
+        "LabeledContent",
+        "Data",
+        "@Attribute(.externalStorage)",
+        "Schema.Attribute.options",
+        "Data.count",
+        "@Attribute(.spotlight)",
+        "@Attribute(.allowsCloudEncryption)",
+        "guard",
+        "@Attribute(.preserveValueOnDeletion)",
+        "switch",
+        "@Attribute(originalName:)",
+        "StoredAttribute.named",
+        "Schema.Attribute.originalName",
+        "@Attribute(hashModifier:)",
+        "Schema.Attribute.hashModifier",
+        "@Attribute(.ephemeral)",
+        "String",
+        "ModelContext.fetch",
+        "ModelContext",
+        "Schema.Attribute.isTransient",
+        "ValueTransformer",
+        "ValueTransformer.setValueTransformer",
+        "NSKeyedArchiver",
+        "NSKeyedUnarchiver",
+        "@Attribute(.transformable)",
+        "@Attribute",
+        "Schema.Attribute",
+        "Schema.Attribute.isUnique",
+        "Sendable",
+        "@ModelActor",
+        "persistentModelID",
+        "#Predicate",
+        "Equatable",
+        "inMemoryStore",
+        "Schema.Attribute.Option"
+      ],
+      "examples": [
+        {
+          "folder": "01-lucanas-ear-mark",
+          "title": "Lucanas ear mark",
+          "source": "02-attributes/01-lucanas-ear-mark/ShearingLicense.swift",
+          "html": "02-attributes/01-lucanas-ear-mark/ShearingLicense.swift.html",
+          "highlights": "02-attributes/01-lucanas-ear-mark/highlights.json",
+          "lesson": "02-attributes/01-lucanas-ear-mark/lesson.json",
+          "stepCount": 3,
+          "story": "On 8 June 2026 Florentina Quispe opens the chaccu book at the Lucanas corral in Ayacucho. Vicuña LQ-184 is licensed for the shawl that will end in La Paz.",
+          "apis": [
+            "@Attribute(.unique)",
+            "Schema.Entity.uniquenessConstraints",
+            "LabeledContent"
+          ]
+        },
+        {
+          "folder": "02-arequipa-weigh-photo",
+          "title": "Arequipa weigh photo",
+          "source": "02-attributes/02-arequipa-weigh-photo/WeighTicket.swift",
+          "html": "02-attributes/02-arequipa-weigh-photo/WeighTicket.swift.html",
+          "highlights": "02-attributes/02-arequipa-weigh-photo/highlights.json",
+          "lesson": "02-attributes/02-arequipa-weigh-photo/lesson.json",
+          "stepCount": 4,
+          "story": "On 10 June Raúl Mamani weighs the Lucanas fleece at Lavadero Mamani: lot AQ-10, 1.25 kg. The scale-face bytes are marked @Attribute(.externalStorage).",
+          "apis": [
+            "Data",
+            "@Attribute(.externalStorage)",
+            "Schema.Attribute.options",
+            "Data.count"
+          ]
+        },
+        {
+          "folder": "03-puno-lot-spotlight",
+          "title": "Puno lot spotlight",
+          "source": "02-attributes/03-puno-lot-spotlight/RoadLot.swift",
+          "html": "02-attributes/03-puno-lot-spotlight/RoadLot.swift.html",
+          "highlights": "02-attributes/03-puno-lot-spotlight/highlights.json",
+          "lesson": "02-attributes/03-puno-lot-spotlight/lesson.json",
+          "stepCount": 3,
+          "story": "On 12 June Soledad Condori writes the lot name at the Condori road desk in Puno: \"Lucanas chaccu, shawl for La Paz\".",
+          "apis": [
+            "@Attribute(.spotlight)",
+            "Schema.Attribute.options",
+            "LabeledContent"
+          ]
+        },
+        {
+          "folder": "04-sucre-dye-note",
+          "title": "Sucre dye note",
+          "source": "02-attributes/04-sucre-dye-note/DyeFormula.swift",
+          "html": "02-attributes/04-sucre-dye-note/DyeFormula.swift.html",
+          "highlights": "02-attributes/04-sucre-dye-note/highlights.json",
+          "lesson": "02-attributes/04-sucre-dye-note/lesson.json",
+          "stepCount": 3,
+          "story": "On 14 June Rosario Choque writes the chilca and cochineal bath at Taller Choque. The recipe is the private line.",
+          "apis": [
+            "@Attribute(.allowsCloudEncryption)",
+            "guard",
+            "LabeledContent"
+          ]
+        },
+        {
+          "folder": "05-lucanas-agreed-price",
+          "title": "Lucanas agreed price",
+          "source": "02-attributes/05-lucanas-agreed-price/AgreedPrice.swift",
+          "html": "02-attributes/05-lucanas-agreed-price/AgreedPrice.swift.html",
+          "highlights": "02-attributes/05-lucanas-agreed-price/highlights.json",
+          "lesson": "02-attributes/05-lucanas-agreed-price/lesson.json",
+          "stepCount": 3,
+          "story": "The morning of the chaccu, Nélida Apaza locks 480 soles for the comunidad, to be paid by Casa Rojas in La Paz.",
+          "apis": [
+            "@Attribute(.preserveValueOnDeletion)",
+            "switch",
+            "LabeledContent"
+          ]
+        },
+        {
+          "folder": "06-arequipa-renamed-kilos",
+          "title": "Arequipa renamed kilos",
+          "source": "02-attributes/06-arequipa-renamed-kilos/ScouredWeight.swift",
+          "html": "02-attributes/06-arequipa-renamed-kilos/ScouredWeight.swift.html",
+          "highlights": "02-attributes/06-arequipa-renamed-kilos/highlights.json",
+          "lesson": "02-attributes/06-arequipa-renamed-kilos/lesson.json",
+          "stepCount": 4,
+          "story": "On 11 June Raúl Mamani reprints the mill card. The old column was fleece kilos. The card now records scoured kilos, 1.1 for lot AQ-10.",
+          "apis": [
+            "@Attribute(originalName:)",
+            "StoredAttribute.named",
+            "Schema.Attribute.originalName"
+          ]
+        },
+        {
+          "folder": "07-arequipa-ledger-reprint",
+          "title": "Arequipa ledger reprint",
+          "source": "02-attributes/07-arequipa-ledger-reprint/SeasonReprint.swift",
+          "html": "02-attributes/07-arequipa-ledger-reprint/SeasonReprint.swift.html",
+          "highlights": "02-attributes/07-arequipa-ledger-reprint/highlights.json",
+          "lesson": "02-attributes/07-arequipa-ledger-reprint/lesson.json",
+          "stepCount": 3,
+          "story": "The same morning, the season column on the reprinted ledger carries hash modifier mill-ledger-2026. The desk note beside it has none.",
+          "apis": [
+            "@Attribute(hashModifier:)",
+            "StoredAttribute.named",
+            "Schema.Attribute.hashModifier"
+          ]
+        },
+        {
+          "folder": "08-la-paz-spoken-markup",
+          "title": "La Paz spoken markup",
+          "source": "02-attributes/08-la-paz-spoken-markup/ShawlCounter.swift",
+          "html": "02-attributes/08-la-paz-spoken-markup/ShawlCounter.swift.html",
+          "highlights": "02-attributes/08-la-paz-spoken-markup/highlights.json",
+          "lesson": "02-attributes/08-la-paz-spoken-markup/lesson.json",
+          "stepCount": 5,
+          "story": "On 18 June Mariela Rojas opens a counter card at Casa Rojas, Calle Linares: 920 bolivianos. She says to add forty bolivianos. That sentence is ephemeral.",
+          "apis": [
+            "@Attribute(.ephemeral)",
+            "String",
+            "ModelContext.fetch",
+            "ModelContext",
+            "Schema.Attribute.isTransient"
+          ]
+        },
+        {
+          "folder": "09-tarabuco-micron-reading",
+          "title": "Tarabuco micron reading",
+          "source": "02-attributes/09-tarabuco-micron-reading/FiberSample.swift",
+          "html": "02-attributes/09-tarabuco-micron-reading/FiberSample.swift.html",
+          "highlights": "02-attributes/09-tarabuco-micron-reading/highlights.json",
+          "lesson": "02-attributes/09-tarabuco-micron-reading/lesson.json",
+          "stepCount": 5,
+          "story": "On 16 June Edwin Cruz records a mean of 12.5 microns on sample TB-16 before he warps the shawl. The reading is a MicronReading, archived by MicronReadingTransformer.",
+          "apis": [
+            "ValueTransformer",
+            "ValueTransformer.setValueTransformer",
+            "NSKeyedArchiver",
+            "NSKeyedUnarchiver",
+            "@Attribute(.transformable)"
+          ]
+        },
+        {
+          "folder": "10-puno-bale-code",
+          "title": "Puno bale code",
+          "source": "02-attributes/10-puno-bale-code/BalePlate.swift",
+          "html": "02-attributes/10-puno-bale-code/BalePlate.swift.html",
+          "highlights": "02-attributes/10-puno-bale-code/highlights.json",
+          "lesson": "02-attributes/10-puno-bale-code/lesson.json",
+          "stepCount": 3,
+          "story": "On 12 June Soledad Condori nails plate PU-77 on the bale bound for Taller Choque. The code is unique and marked for Spotlight.",
+          "apis": [
+            "@Attribute",
+            "Schema.Attribute",
+            "Schema.Attribute.isUnique"
+          ]
+        },
+        {
+          "folder": "11-puno-seal-and-photo",
+          "title": "Puno seal and photo",
+          "source": "02-attributes/11-puno-seal-and-photo/BalePack.swift",
+          "html": "02-attributes/11-puno-seal-and-photo/BalePack.swift.html",
+          "highlights": "02-attributes/11-puno-seal-and-photo/highlights.json",
+          "lesson": "02-attributes/11-puno-seal-and-photo/lesson.json",
+          "stepCount": 3,
+          "story": "The wax seal for PU-77 stays in the row. The copied scale-face bytes are marked external. Both sit on one pack record.",
+          "apis": [
+            "@Attribute(.externalStorage)",
+            "Schema.Attribute.options",
+            "Data.count"
+          ]
+        },
+        {
+          "folder": "12-lucanas-second-card",
+          "title": "Lucanas second card",
+          "source": "02-attributes/12-lucanas-second-card/SecondLicense.swift",
+          "html": "02-attributes/12-lucanas-second-card/SecondLicense.swift.html",
+          "highlights": "02-attributes/12-lucanas-second-card/highlights.json",
+          "lesson": "02-attributes/12-lucanas-second-card/lesson.json",
+          "stepCount": 5,
+          "story": "Later on 8 June a second card is offered for LQ-184. The new condition is a cut on the left shoulder. The book keeps the first license.",
+          "apis": [
+            "Sendable",
+            "@ModelActor",
+            "persistentModelID",
+            "#Predicate",
+            "Equatable"
+          ]
+        },
+        {
+          "folder": "13-la-paz-morning-folder",
+          "title": "La Paz morning folder",
+          "source": "02-attributes/13-la-paz-morning-folder/ShawlHandover.swift",
+          "html": "02-attributes/13-la-paz-morning-folder/ShawlHandover.swift.html",
+          "highlights": "02-attributes/13-la-paz-morning-folder/highlights.json",
+          "lesson": "02-attributes/13-la-paz-morning-folder/lesson.json",
+          "stepCount": 4,
+          "story": "On 20 June Mariela Rojas lays four slips on the counter: the Lucanas license, the scoured weight, the Sucre recipe, and the Casa Rojas card.",
+          "apis": [
+            "inMemoryStore",
+            "Schema.Attribute.Option",
+            "Schema.Attribute.originalName",
+            "@Attribute(.ephemeral)"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "03-relationships",
+      "feature": "relationships",
+      "title": "Relationships",
+      "covers": [
+        "Optional",
+        "@Relationship",
+        "Optional binding",
+        "Array.append",
+        "Schema.Relationship.maximumModelCount",
+        "ForEach",
+        "map",
+        "removeAll",
+        "Optional chaining",
+        "@Relationship(.unique)",
+        "ModelContext.fetch",
+        "Schema.Relationship.minimumModelCount",
+        "#Predicate",
+        "Array.count",
+        "Schema.Relationship.originalName",
+        "Schema.Relationship.hashModifier",
+        "hashModifier",
+        "ModelContext.save",
+        "persistentModelID",
+        "PersistentIdentifier",
+        "Array.isEmpty",
+        "inMemoryStore"
+      ],
+      "examples": [
+        {
+          "folder": "01-plasne-milk-note",
+          "title": "Plasne milk note",
+          "source": "03-relationships/01-plasne-milk-note/MilkNote.swift",
+          "html": "03-relationships/01-plasne-milk-note/MilkNote.swift.html",
+          "highlights": "03-relationships/01-plasne-milk-note/highlights.json",
+          "lesson": "03-relationships/01-plasne-milk-note/lesson.json",
+          "stepCount": 4,
+          "story": "On 2 September Hélène Pellier writes 86 litres at Ferme Pellier. The fruitière line is blank until she names Lucien Morel's desk, Fruitière du Plateau de Plasne.",
+          "apis": [
+            "Optional",
+            "@Relationship",
+            "Optional binding"
+          ]
+        },
+        {
+          "folder": "02-plateau-roll",
+          "title": "Plateau roll",
+          "source": "03-relationships/02-plateau-roll/PlateauRoll.swift",
+          "html": "03-relationships/02-plateau-roll/PlateauRoll.swift.html",
+          "highlights": "03-relationships/02-plateau-roll/highlights.json",
+          "lesson": "03-relationships/02-plateau-roll/lesson.json",
+          "stepCount": 3,
+          "story": "The same morning Lucien Morel posts two deliveries: 86 litres from Ferme Pellier and 74 from Ferme Gaillard in Le Fied.",
+          "apis": [
+            "Array.append",
+            "Schema.Relationship.maximumModelCount",
+            "ForEach"
+          ]
+        },
+        {
+          "folder": "03-plasne-member-book",
+          "title": "Plasne member book",
+          "source": "03-relationships/03-plasne-member-book/CoopRoll.swift",
+          "html": "03-relationships/03-plasne-member-book/CoopRoll.swift.html",
+          "highlights": "03-relationships/03-plasne-member-book/highlights.json",
+          "lesson": "03-relationships/03-plasne-member-book/lesson.json",
+          "stepCount": 4,
+          "story": "Lucien Morel opens the member book beside the milk roll. Hélène Pellier is a member. Antoine Gaillard is a guest for this morning only.",
+          "apis": [
+            "Optional",
+            "@Relationship",
+            "Array.append"
+          ]
+        },
+        {
+          "folder": "04-plasne-morning-vat",
+          "title": "Plasne morning vat",
+          "source": "03-relationships/04-plasne-morning-vat/MorningVat.swift",
+          "html": "03-relationships/04-plasne-morning-vat/MorningVat.swift.html",
+          "highlights": "03-relationships/04-plasne-morning-vat/highlights.json",
+          "lesson": "03-relationships/04-plasne-morning-vat/lesson.json",
+          "stepCount": 4,
+          "story": "On 3 September Lucien Morel marks wheel PL-19 with the morning vat. He sets the wheel's vat. He does not append to the vat's list.",
+          "apis": [
+            "Optional",
+            "@Relationship",
+            "map"
+          ]
+        },
+        {
+          "folder": "05-rousses-young-cave",
+          "title": "Rousses young cave",
+          "source": "03-relationships/05-rousses-young-cave/YoungCave.swift",
+          "html": "03-relationships/05-rousses-young-cave/YoungCave.swift.html",
+          "highlights": "03-relationships/05-rousses-young-cave/highlights.json",
+          "lesson": "03-relationships/05-rousses-young-cave/lesson.json",
+          "stepCount": 4,
+          "story": "On 4 September Claire Roux puts PL-19 on the young rack at Les Rousses and takes cracked PL-03 off it. PL-03 stays in the cave office with no cave named.",
+          "apis": [
+            "@Relationship",
+            "Array.append",
+            "removeAll",
+            "Optional chaining"
+          ]
+        },
+        {
+          "folder": "06-champagnole-spruce-board",
+          "title": "Champagnole spruce board",
+          "source": "03-relationships/06-champagnole-spruce-board/SpruceBoard.swift",
+          "html": "03-relationships/06-champagnole-spruce-board/SpruceBoard.swift.html",
+          "highlights": "03-relationships/06-champagnole-spruce-board/highlights.json",
+          "lesson": "03-relationships/06-champagnole-spruce-board/lesson.json",
+          "stepCount": 4,
+          "story": "On 6 September Marc Bouvet sends boards SP-1 and SP-2 for wheel PL-19. The wheel sits on SP-1, then SP-2 takes it. SP-1 remains, with no wheel.",
+          "apis": [
+            "@Relationship(.unique)",
+            "@Relationship",
+            "Optional chaining"
+          ]
+        },
+        {
+          "folder": "07-besancon-supper-card",
+          "title": "Besançon supper card",
+          "source": "03-relationships/07-besancon-supper-card/SupperOrder.swift",
+          "html": "03-relationships/07-besancon-supper-card/SupperOrder.swift.html",
+          "highlights": "03-relationships/07-besancon-supper-card/highlights.json",
+          "lesson": "03-relationships/07-besancon-supper-card/lesson.json",
+          "stepCount": 4,
+          "story": "On 7 September Chantal Vercel opens a card at Fromagerie Vercel, Grande Rue, for Odile Marchand's supper on 20 September. The buyer line is empty.",
+          "apis": [
+            "@Relationship",
+            "ModelContext.fetch",
+            "Optional chaining",
+            "Schema.Relationship.minimumModelCount"
+          ]
+        },
+        {
+          "folder": "08-poligny-jury",
+          "title": "Poligny jury",
+          "source": "03-relationships/08-poligny-jury/JuryWheel.swift",
+          "html": "03-relationships/08-poligny-jury/JuryWheel.swift.html",
+          "highlights": "03-relationships/08-poligny-jury/highlights.json",
+          "lesson": "03-relationships/08-poligny-jury/lesson.json",
+          "stepCount": 3,
+          "story": "On 8 September Inès Garnier and Paul Besnard taste wheel PL-19 at the Maison du Comté in Poligny. Inès is added from the wheel. Paul is added from his own list.",
+          "apis": [
+            "@Relationship",
+            "Array.append",
+            "#Predicate"
+          ]
+        },
+        {
+          "folder": "09-poligny-tasting-slip",
+          "title": "Poligny tasting slip",
+          "source": "03-relationships/09-poligny-tasting-slip/TastingSlip.swift",
+          "html": "03-relationships/09-poligny-tasting-slip/TastingSlip.swift.html",
+          "highlights": "03-relationships/09-poligny-tasting-slip/highlights.json",
+          "lesson": "03-relationships/09-poligny-tasting-slip/lesson.json",
+          "stepCount": 4,
+          "story": "On 9 September Inès Garnier writes one slip for PL-19: supple paste, fruit long, no hole.",
+          "apis": [
+            "@Relationship",
+            "Array.count"
+          ]
+        },
+        {
+          "folder": "10-rousses-renamed-rack",
+          "title": "Rousses renamed rack",
+          "source": "03-relationships/10-rousses-renamed-rack/CheeseRack.swift",
+          "html": "03-relationships/10-rousses-renamed-rack/CheeseRack.swift.html",
+          "highlights": "03-relationships/10-rousses-renamed-rack/highlights.json",
+          "lesson": "03-relationships/10-rousses-renamed-rack/lesson.json",
+          "stepCount": 3,
+          "story": "On 10 September Claire Roux reprints the cave book. The rack list that was meules is now wheels. PL-19 still names its rack. The shelf label has no previous name.",
+          "apis": [
+            "@Relationship",
+            "Array.append",
+            "Schema.Relationship.originalName"
+          ]
+        },
+        {
+          "folder": "11-plasne-guest-reprint",
+          "title": "Plasne guest reprint",
+          "source": "03-relationships/11-plasne-guest-reprint/GuestReprint.swift",
+          "html": "03-relationships/11-plasne-guest-reprint/GuestReprint.swift.html",
+          "highlights": "03-relationships/11-plasne-guest-reprint/highlights.json",
+          "lesson": "03-relationships/11-plasne-guest-reprint/lesson.json",
+          "stepCount": 3,
+          "story": "On 11 September Lucien Morel reprints the guest book. Antoine Gaillard is still the guest. The reprint marks the guest list.",
+          "apis": [
+            "Array.append",
+            "Schema.Relationship.hashModifier",
+            "hashModifier"
+          ]
+        },
+        {
+          "folder": "12-rousses-aged-cave",
+          "title": "Rousses aged cave",
+          "source": "03-relationships/12-rousses-aged-cave/AgedCave.swift",
+          "html": "03-relationships/12-rousses-aged-cave/AgedCave.swift.html",
+          "highlights": "03-relationships/12-rousses-aged-cave/highlights.json",
+          "lesson": "03-relationships/12-rousses-aged-cave/lesson.json",
+          "stepCount": 5,
+          "story": "On 12 September Claire Roux moves PL-19 from the young cave to the aging cave at Les Rousses.",
+          "apis": [
+            "ModelContext.save",
+            "persistentModelID",
+            "@Relationship",
+            "PersistentIdentifier",
+            "Array.isEmpty"
+          ]
+        },
+        {
+          "folder": "13-besancon-morning-folder",
+          "title": "Besançon morning folder",
+          "source": "03-relationships/13-besancon-morning-folder/ComteHandover.swift",
+          "html": "03-relationships/13-besancon-morning-folder/ComteHandover.swift.html",
+          "highlights": "03-relationships/13-besancon-morning-folder/highlights.json",
+          "lesson": "03-relationships/13-besancon-morning-folder/lesson.json",
+          "stepCount": 4,
+          "story": "On 14 September Chantal Vercel lays four pairs on the counter at Fromagerie Vercel: the Plasne milk note, the morning vat, the aged cave, and spruce board SP-2. Odile Marchand's supper is 20 September.",
+          "apis": [
+            "inMemoryStore",
+            "@Relationship",
+            "ModelContext.fetch",
+            "Optional chaining"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "04-delete-rules",
+      "feature": "delete-rules",
+      "title": "Delete rules",
+      "covers": [
+        "@Relationship",
+        "Schema.Relationship.deleteRule",
+        "ModelContext.delete",
+        "@Query",
+        ".nullify",
+        "ModelContext.fetchCount",
+        "Optional.map",
+        ".cascade",
+        "fetchCount",
+        "switch",
+        "ModelContext.fetch",
+        "map",
+        ".deny",
+        "#Predicate",
+        "freshFetch",
+        ".noAction",
+        "persistentModelID",
+        "@ModelActor",
+        "ModelContext.model(for:)"
+      ],
+      "examples": [
+        {
+          "folder": "01-qamsar-terrace-book",
+          "title": "Qamsar terrace book",
+          "source": "04-delete-rules/01-qamsar-terrace-book/HarvestBook.swift",
+          "html": "04-delete-rules/01-qamsar-terrace-book/HarvestBook.swift.html",
+          "highlights": "04-delete-rules/01-qamsar-terrace-book/highlights.json",
+          "lesson": "04-delete-rules/01-qamsar-terrace-book/lesson.json",
+          "stepCount": 4,
+          "story": "On 12 May Leila Amini lists four baskets from the upper terrace in Qamsar. A duplicate book is torn up.",
+          "apis": [
+            "@Relationship",
+            "Schema.Relationship.deleteRule",
+            "ModelContext.delete",
+            "@Query"
+          ]
+        },
+        {
+          "folder": "02-qamsar-filled-jar",
+          "title": "Qamsar filled jar",
+          "source": "04-delete-rules/02-qamsar-filled-jar/FilledJar.swift",
+          "html": "04-delete-rules/02-qamsar-filled-jar/FilledJar.swift.html",
+          "highlights": "04-delete-rules/02-qamsar-filled-jar/highlights.json",
+          "lesson": "04-delete-rules/02-qamsar-filled-jar/lesson.json",
+          "stepCount": 4,
+          "story": "On 13 May Hossein Nazeri fills jar J-1 with 18 litres from cook QS-22. The lot card is withdrawn.",
+          "apis": [
+            ".nullify",
+            "ModelContext.delete",
+            "ModelContext.fetchCount",
+            "Optional.map"
+          ]
+        },
+        {
+          "folder": "03-qamsar-cook-slips",
+          "title": "Qamsar cook slips",
+          "source": "04-delete-rules/03-qamsar-cook-slips/CookBatch.swift",
+          "html": "04-delete-rules/03-qamsar-cook-slips/CookBatch.swift.html",
+          "highlights": "04-delete-rules/03-qamsar-cook-slips/highlights.json",
+          "lesson": "04-delete-rules/03-qamsar-cook-slips/lesson.json",
+          "stepCount": 4,
+          "story": "On 14 May two slips hang on cook QS-22: clear, and a long rose. Hossein voids the cook card.",
+          "apis": [
+            ".cascade",
+            "ModelContext.delete",
+            "fetchCount",
+            "switch"
+          ]
+        },
+        {
+          "folder": "04-qamsar-torn-slip",
+          "title": "Qamsar torn slip",
+          "source": "04-delete-rules/04-qamsar-torn-slip/TornSlip.swift",
+          "html": "04-delete-rules/04-qamsar-torn-slip/TornSlip.swift.html",
+          "highlights": "04-delete-rules/04-qamsar-torn-slip/highlights.json",
+          "lesson": "04-delete-rules/04-qamsar-torn-slip/lesson.json",
+          "stepCount": 4,
+          "story": "The same afternoon the clear slip is torn. The long-rose slip stays on the cook.",
+          "apis": [
+            "Schema.Relationship.deleteRule",
+            "ModelContext.delete",
+            "ModelContext.fetch",
+            "map"
+          ]
+        },
+        {
+          "folder": "05-kashan-seal-chit",
+          "title": "Kashan seal chit",
+          "source": "04-delete-rules/05-kashan-seal-chit/SealChit.swift",
+          "html": "04-delete-rules/05-kashan-seal-chit/SealChit.swift.html",
+          "highlights": "04-delete-rules/05-kashan-seal-chit/highlights.json",
+          "lesson": "04-delete-rules/05-kashan-seal-chit/lesson.json",
+          "stepCount": 3,
+          "story": "On 15 May Farhad Golshan writes a seal chit in the Kashan bazaar copper row for cook QS-22.",
+          "apis": [
+            ".cascade",
+            "ModelContext.delete",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "06-qamsar-copper-still",
+          "title": "Qamsar copper still",
+          "source": "04-delete-rules/06-qamsar-copper-still/CopperStill.swift",
+          "html": "04-delete-rules/06-qamsar-copper-still/CopperStill.swift.html",
+          "highlights": "04-delete-rules/06-qamsar-copper-still/highlights.json",
+          "lesson": "04-delete-rules/06-qamsar-copper-still/lesson.json",
+          "stepCount": 4,
+          "story": "On 16 May the card for Still 2 is pulled while cook QS-22 is charged. Farhad Golshan made the still. Hossein Nazeri runs it.",
+          "apis": [
+            ".deny",
+            "ModelContext.delete",
+            "#Predicate",
+            "freshFetch"
+          ]
+        },
+        {
+          "folder": "07-qamsar-wall-tally",
+          "title": "Qamsar wall tally",
+          "source": "04-delete-rules/07-qamsar-wall-tally/WallTally.swift",
+          "html": "04-delete-rules/07-qamsar-wall-tally/WallTally.swift.html",
+          "highlights": "04-delete-rules/07-qamsar-wall-tally/highlights.json",
+          "lesson": "04-delete-rules/07-qamsar-wall-tally/lesson.json",
+          "stepCount": 3,
+          "story": "On 17 May Hossein Nazeri wipes the heading on the still-house wall. The chalk mark under it is QS-22.",
+          "apis": [
+            ".noAction",
+            "ModelContext.delete",
+            "Optional.map"
+          ]
+        },
+        {
+          "folder": "08-qamsar-cook-and-still",
+          "title": "Qamsar cook and still",
+          "source": "04-delete-rules/08-qamsar-cook-and-still/CookAndStill.swift",
+          "html": "04-delete-rules/08-qamsar-cook-and-still/CookAndStill.swift.html",
+          "highlights": "04-delete-rules/08-qamsar-cook-and-still/highlights.json",
+          "lesson": "04-delete-rules/08-qamsar-cook-and-still/lesson.json",
+          "stepCount": 4,
+          "story": "On 18 May Hossein voids the cook card for QS-22. The slips belong to that card. Still 2 is the house still.",
+          "apis": [
+            ".nullify",
+            ".cascade",
+            "ModelContext.delete",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "09-qamsar-correction-line",
+          "title": "Qamsar correction line",
+          "source": "04-delete-rules/09-qamsar-correction-line/CorrectionLine.swift",
+          "html": "04-delete-rules/09-qamsar-correction-line/CorrectionLine.swift.html",
+          "highlights": "04-delete-rules/09-qamsar-correction-line/highlights.json",
+          "lesson": "04-delete-rules/09-qamsar-correction-line/lesson.json",
+          "stepCount": 4,
+          "story": "The same day the clear slip is corrected to \"bright\", and the long rose to \"shorter rose\".",
+          "apis": [
+            ".cascade",
+            "ModelContext.delete",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "10-yazd-wedding-tray",
+          "title": "Yazd wedding tray",
+          "source": "04-delete-rules/10-yazd-wedding-tray/WeddingTray.swift",
+          "html": "04-delete-rules/10-yazd-wedding-tray/WeddingTray.swift.html",
+          "highlights": "04-delete-rules/10-yazd-wedding-tray/highlights.json",
+          "lesson": "04-delete-rules/10-yazd-wedding-tray/lesson.json",
+          "stepCount": 4,
+          "story": "On 19 May Maryam Farahi voids a duplicate tray at Shirini Farahi. The place cards name Maryam and Soraya Dehghan, and both cards name lot QS-22.",
+          "apis": [
+            ".cascade",
+            ".nullify",
+            "ModelContext.delete",
+            "ModelContext.fetch"
+          ]
+        },
+        {
+          "folder": "11-yazd-sister-jar",
+          "title": "Yazd sister jar",
+          "source": "04-delete-rules/11-yazd-sister-jar/SisterJar.swift",
+          "html": "04-delete-rules/11-yazd-sister-jar/SisterJar.swift.html",
+          "highlights": "04-delete-rules/11-yazd-sister-jar/highlights.json",
+          "lesson": "04-delete-rules/11-yazd-sister-jar/lesson.json",
+          "stepCount": 3,
+          "story": "The same day at Shirini Farahi, jar J-1 cracks. Jar J-2 is the other jar of QS-22.",
+          "apis": [
+            ".nullify",
+            "ModelContext.delete",
+            "map"
+          ]
+        },
+        {
+          "folder": "12-qamsar-blank-card",
+          "title": "Qamsar blank card",
+          "source": "04-delete-rules/12-qamsar-blank-card/BlankCard.swift",
+          "html": "04-delete-rules/12-qamsar-blank-card/BlankCard.swift.html",
+          "highlights": "04-delete-rules/12-qamsar-blank-card/highlights.json",
+          "lesson": "04-delete-rules/12-qamsar-blank-card/lesson.json",
+          "stepCount": 3,
+          "story": "On 19 May Hossein writes cook QS-23 and voids it before a slip is hung.",
+          "apis": [
+            ".cascade",
+            "ModelContext.delete",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "13-yazd-morning-folder",
+          "title": "Yazd morning folder",
+          "source": "04-delete-rules/13-yazd-morning-folder/RosewaterHandover.swift",
+          "html": "04-delete-rules/13-yazd-morning-folder/RosewaterHandover.swift.html",
+          "highlights": "04-delete-rules/13-yazd-morning-folder/highlights.json",
+          "lesson": "04-delete-rules/13-yazd-morning-folder/lesson.json",
+          "stepCount": 4,
+          "story": "On 20 May Maryam Farahi pulls four cards before the Farahi supper: the cook, the lot, Still 2, and the wall tally.",
+          "apis": [
+            "persistentModelID",
+            "@ModelActor",
+            "ModelContext.model(for:)",
+            "ModelContext.fetchCount"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "05-transient",
+      "feature": "transient",
+      "title": "@Transient",
+      "covers": [
+        "@Transient",
+        "ModelContext.fetch",
+        "Schema",
+        "ModelContext.save",
+        "Optional binding",
+        "nil coalescing",
+        "switch",
+        "freshFirst",
+        "Optional.map",
+        "Binding",
+        "CardReading",
+        "@Query",
+        "FetchDescriptor",
+        "Dictionary",
+        "===",
+        "ModelContext.insert",
+        "sorted",
+        "Optional chaining",
+        "hoursAfterOpening",
+        "map",
+        "generics"
+      ],
+      "examples": [
+        {
+          "folder": "01-sepetci-lump",
+          "title": "Sepetçi lump card",
+          "source": "05-transient/01-sepetci-lump/SepetciLump.swift",
+          "html": "05-transient/01-sepetci-lump/SepetciLump.swift.html",
+          "highlights": "05-transient/01-sepetci-lump/highlights.json",
+          "lesson": "05-transient/01-sepetci-lump/lesson.json",
+          "stepCount": 3,
+          "story": "On 2 April Kemal Aydın cuts lump EB-7 at the pit in Sepetçi, 180 grams. He says to avoid the grey seam.",
+          "apis": [
+            "@Transient",
+            "ModelContext.fetch",
+            "Schema"
+          ]
+        },
+        {
+          "folder": "02-odunpazari-bowl",
+          "title": "Odunpazarı bowl",
+          "source": "05-transient/02-odunpazari-bowl/CarvedBowl.swift",
+          "html": "05-transient/02-odunpazari-bowl/CarvedBowl.swift.html",
+          "highlights": "05-transient/02-odunpazari-bowl/highlights.json",
+          "lesson": "05-transient/02-odunpazari-bowl/lesson.json",
+          "stepCount": 3,
+          "story": "On 3 April Nesrin Kaya names the bowl lattice egg in the Odunpazarı carving room and counts 14 openings.",
+          "apis": [
+            "@Transient",
+            "ModelContext.save",
+            "Optional binding"
+          ]
+        },
+        {
+          "folder": "03-wax-whisper",
+          "title": "Wax whisper",
+          "source": "05-transient/03-wax-whisper/WaxCook.swift",
+          "html": "05-transient/03-wax-whisper/WaxCook.swift.html",
+          "highlights": "05-transient/03-wax-whisper/highlights.json",
+          "lesson": "05-transient/03-wax-whisper/lesson.json",
+          "stepCount": 3,
+          "story": "On 4 April Yusuf Demir cooks wax lot WX-7 and whispers that it should run cooler than yesterday.",
+          "apis": [
+            "@Transient",
+            "nil coalescing",
+            "switch"
+          ]
+        },
+        {
+          "folder": "04-stem-nick",
+          "title": "Stem nick",
+          "source": "05-transient/04-stem-nick/StemFit.swift",
+          "html": "05-transient/04-stem-nick/StemFit.swift.html",
+          "highlights": "05-transient/04-stem-nick/highlights.json",
+          "lesson": "05-transient/04-stem-nick/lesson.json",
+          "stepCount": 3,
+          "story": "On 5 April Halime Öztürk fits a cherry stem. The nick starts as still in the cloth. She sets it to tight on the tenon.",
+          "apis": [
+            "@Transient",
+            "ModelContext.save",
+            "freshFirst"
+          ]
+        },
+        {
+          "folder": "05-lattice-scratch",
+          "title": "Lattice scratch",
+          "source": "05-transient/05-lattice-scratch/LatticeBowl.swift",
+          "html": "05-transient/05-lattice-scratch/LatticeBowl.swift.html",
+          "highlights": "05-transient/05-lattice-scratch/highlights.json",
+          "lesson": "05-transient/05-lattice-scratch/lesson.json",
+          "stepCount": 4,
+          "story": "On 6 April Nesrin Kaya keeps a scratch for the lattice egg: 14 openings, stop before the grey.",
+          "apis": [
+            "@Transient",
+            "Schema",
+            "Optional.map",
+            "switch"
+          ]
+        },
+        {
+          "folder": "06-hide-case",
+          "title": "Hide case",
+          "source": "05-transient/06-hide-case/HideCase.swift",
+          "html": "05-transient/06-hide-case/HideCase.swift.html",
+          "highlights": "05-transient/06-hide-case/highlights.json",
+          "lesson": "05-transient/06-hide-case/lesson.json",
+          "stepCount": 4,
+          "story": "On 7 April Cemil Arslan cuts an oxhide case. He sets aside three spare thongs and says the stitch should stay proud of the seam.",
+          "apis": [
+            "@Transient",
+            "Schema",
+            "ModelContext.save",
+            "Optional binding"
+          ]
+        },
+        {
+          "folder": "07-bedesten-aside",
+          "title": "Bedesten aside",
+          "source": "05-transient/07-bedesten-aside/BedestenCard.swift",
+          "html": "05-transient/07-bedesten-aside/BedestenCard.swift.html",
+          "highlights": "05-transient/07-bedesten-aside/highlights.json",
+          "lesson": "05-transient/07-bedesten-aside/lesson.json",
+          "stepCount": 4,
+          "story": "On 8 April Aylin Şahin files pipe EB-7 at 4000 lira in the Eskişehir bedesten. She then writes that Emre will collect at dusk.",
+          "apis": [
+            "@Transient",
+            "ModelContext.save",
+            "Binding",
+            "Optional.map"
+          ]
+        },
+        {
+          "folder": "08-bedesten-price",
+          "title": "Bedesten price",
+          "source": "05-transient/08-bedesten-price/BedestenPrice.swift",
+          "html": "05-transient/08-bedesten-price/BedestenPrice.swift.html",
+          "highlights": "05-transient/08-bedesten-price/highlights.json",
+          "lesson": "05-transient/08-bedesten-price/lesson.json",
+          "stepCount": 4,
+          "story": "On 9 April Aylin Şahin raises pipe EB-7 from 4000 lira to 4500 and writes to hold it for Emre.",
+          "apis": [
+            "@Transient",
+            "ModelContext.save",
+            "CardReading",
+            "switch"
+          ]
+        },
+        {
+          "folder": "09-counter-reading",
+          "title": "Counter reading",
+          "source": "05-transient/09-counter-reading/CounterReading.swift",
+          "html": "05-transient/09-counter-reading/CounterReading.swift.html",
+          "highlights": "05-transient/09-counter-reading/highlights.json",
+          "lesson": "05-transient/09-counter-reading/lesson.json",
+          "stepCount": 4,
+          "story": "On 10 April Aylin Şahin writes that pipe EB-7 is wrapped in newspaper. She reads the open counter, then a fresh copy of the book.",
+          "apis": [
+            "@Query",
+            "FetchDescriptor",
+            "Dictionary",
+            "==="
+          ]
+        },
+        {
+          "folder": "10-twin-lumps",
+          "title": "Twin lumps",
+          "source": "05-transient/10-twin-lumps/TwinLumps.swift",
+          "html": "05-transient/10-twin-lumps/TwinLumps.swift.html",
+          "highlights": "05-transient/10-twin-lumps/highlights.json",
+          "lesson": "05-transient/10-twin-lumps/lesson.json",
+          "stepCount": 3,
+          "story": "On 11 April Kemal Aydın cuts spare lump EB-8, 210 grams, while EB-7 is already at the bedesten.",
+          "apis": [
+            "ModelContext.insert",
+            "FetchDescriptor",
+            "sorted"
+          ]
+        },
+        {
+          "folder": "11-two-benches",
+          "title": "Two benches",
+          "source": "05-transient/11-two-benches/TwoBenches.swift",
+          "html": "05-transient/11-two-benches/TwoBenches.swift.html",
+          "highlights": "05-transient/11-two-benches/highlights.json",
+          "lesson": "05-transient/11-two-benches/lesson.json",
+          "stepCount": 4,
+          "story": "On 12 April the wax card WX-7 and the cherry stem card sit in one book.",
+          "apis": [
+            "ModelContext.insert",
+            "Schema",
+            "ModelContext.fetch",
+            "Optional chaining"
+          ]
+        },
+        {
+          "folder": "12-trial-hour",
+          "title": "Trial hour",
+          "source": "05-transient/12-trial-hour/TrialFit.swift",
+          "html": "05-transient/12-trial-hour/TrialFit.swift.html",
+          "highlights": "05-transient/12-trial-hour/highlights.json",
+          "lesson": "05-transient/12-trial-hour/lesson.json",
+          "stepCount": 3,
+          "story": "On 13 April Halime Öztürk tries the cherry tenon at 16:00. The unmarked hour on the card is 08:00, when the bench opened.",
+          "apis": [
+            "@Transient",
+            "hoursAfterOpening",
+            "freshFirst"
+          ]
+        },
+        {
+          "folder": "13-bedesten-morning",
+          "title": "Bedesten morning folder",
+          "source": "05-transient/13-bedesten-morning/PipeHandover.swift",
+          "html": "05-transient/13-bedesten-morning/PipeHandover.swift.html",
+          "highlights": "05-transient/13-bedesten-morning/highlights.json",
+          "lesson": "05-transient/13-bedesten-morning/lesson.json",
+          "stepCount": 3,
+          "story": "On 14 April Aylin Şahin lays the lump, the bowl, the wax lot, and the stem on the counter before Emre Yılmaz collects pipe EB-7.",
+          "apis": [
+            "map",
+            "generics",
+            "Optional.map"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "06-codable-and-enums",
+      "feature": "codable-and-enums",
+      "title": "Codable and enum properties",
+      "covers": [
+        "CaseIterable",
+        "Codable",
+        "Picker",
+        "freshFirst",
+        "@Model",
+        "value semantics",
+        "ModelContext.insert",
+        "@Query",
+        "Optional",
+        "nil",
+        "Optional.map",
+        "#Predicate",
+        "enumerated",
+        "switch",
+        "JSONEncoder",
+        "JSONDecoder",
+        "Array",
+        "lazy.filter",
+        "Array.filter",
+        "Binding",
+        "CodingKeys",
+        "RawRepresentable",
+        "guard",
+        "fetchLimit",
+        "KeyPath",
+        "SortDescriptor",
+        "JSONEncoder.dateEncodingStrategy",
+        "JSONDecoder.dateDecodingStrategy",
+        "Data",
+        "@ModelActor",
+        "map",
+        "ModelContext.save"
+      ],
+      "examples": [
+        {
+          "folder": "01-miahuatlan-agave",
+          "title": "Miahuatlán agave",
+          "source": "06-codable-and-enums/01-miahuatlan-agave/AgaveHarvest.swift",
+          "html": "06-codable-and-enums/01-miahuatlan-agave/AgaveHarvest.swift.html",
+          "highlights": "06-codable-and-enums/01-miahuatlan-agave/highlights.json",
+          "lesson": "06-codable-and-enums/01-miahuatlan-agave/lesson.json",
+          "stepCount": 4,
+          "story": "On 2 March 2026 Inés Santiago cuts espadín near Miahuatlán for lot SC-26. Palenque del Guayabo in Santa Catarina Minas receives the piñas.",
+          "apis": [
+            "CaseIterable",
+            "Codable",
+            "Picker",
+            "freshFirst"
+          ]
+        },
+        {
+          "folder": "02-minas-roast",
+          "title": "Minas roast",
+          "source": "06-codable-and-enums/02-minas-roast/RoastCard.swift",
+          "html": "06-codable-and-enums/02-minas-roast/RoastCard.swift.html",
+          "highlights": "06-codable-and-enums/02-minas-roast/highlights.json",
+          "lesson": "06-codable-and-enums/02-minas-roast/lesson.json",
+          "stepCount": 4,
+          "story": "On 3 March Lucía Hernández covers 840 kilos from SC-26 in the earth oven at Palenque del Guayabo in Santa Catarina Minas. The roast starts at 72 hours.",
+          "apis": [
+            "Codable",
+            "@Model",
+            "value semantics",
+            "freshFirst"
+          ]
+        },
+        {
+          "folder": "03-minas-maestra",
+          "title": "Minas maestra",
+          "source": "06-codable-and-enums/03-minas-maestra/MaestraCard.swift",
+          "html": "06-codable-and-enums/03-minas-maestra/MaestraCard.swift.html",
+          "highlights": "06-codable-and-enums/03-minas-maestra/highlights.json",
+          "lesson": "06-codable-and-enums/03-minas-maestra/lesson.json",
+          "stepCount": 4,
+          "story": "On 6 March Lucía signs the SC-26 fermentation book at Palenque del Guayabo. Her address is Santa Catarina Minas, district of Ocotlán.",
+          "apis": [
+            "Codable",
+            "ModelContext.insert",
+            "@Query"
+          ]
+        },
+        {
+          "folder": "04-minas-tina",
+          "title": "Minas tina",
+          "source": "06-codable-and-enums/04-minas-tina/FermentCard.swift",
+          "html": "06-codable-and-enums/04-minas-tina/FermentCard.swift.html",
+          "highlights": "06-codable-and-enums/04-minas-tina/highlights.json",
+          "lesson": "06-codable-and-enums/04-minas-tina/lesson.json",
+          "stepCount": 4,
+          "story": "On 9 March Mateo Cruz samples the Guayabo tina holding SC-26. A dry sample reads zero Brix at 29 °C; an empty line means no sample.",
+          "apis": [
+            "Optional",
+            "Codable",
+            "nil",
+            "Optional.map"
+          ]
+        },
+        {
+          "folder": "05-minas-clay-still",
+          "title": "Minas clay still",
+          "source": "06-codable-and-enums/05-minas-clay-still/ClayRun.swift",
+          "html": "06-codable-and-enums/05-minas-clay-still/ClayRun.swift.html",
+          "highlights": "06-codable-and-enums/05-minas-clay-still/highlights.json",
+          "lesson": "06-codable-and-enums/05-minas-clay-still/lesson.json",
+          "stepCount": 4,
+          "story": "On 10 March Lucía distills SC-26 twice in the clay pots at Palenque del Guayabo, Santa Catarina Minas. Ordinario precedes the finished spirit.",
+          "apis": [
+            "Codable",
+            "#Predicate",
+            "enumerated",
+            "switch"
+          ]
+        },
+        {
+          "folder": "06-minas-heart-cut",
+          "title": "Minas heart cut",
+          "source": "06-codable-and-enums/06-minas-heart-cut/HeartCut.swift",
+          "html": "06-codable-and-enums/06-minas-heart-cut/HeartCut.swift.html",
+          "highlights": "06-codable-and-enums/06-minas-heart-cut/highlights.json",
+          "lesson": "06-codable-and-enums/06-minas-heart-cut/lesson.json",
+          "stepCount": 4,
+          "story": "On 11 March Lucía cuts 96 litres of hearts at 47% ABV from SC-26 in Santa Catarina Minas. A held cut would carry a reason instead of volume and strength.",
+          "apis": [
+            "Codable",
+            "JSONEncoder",
+            "JSONDecoder",
+            "switch"
+          ]
+        },
+        {
+          "folder": "07-minas-resting-jars",
+          "title": "Minas resting jars",
+          "source": "06-codable-and-enums/07-minas-resting-jars/RestingJar.swift",
+          "html": "06-codable-and-enums/07-minas-resting-jars/RestingJar.swift.html",
+          "highlights": "06-codable-and-enums/07-minas-resting-jars/highlights.json",
+          "lesson": "06-codable-and-enums/07-minas-resting-jars/lesson.json",
+          "stepCount": 4,
+          "story": "On 12 and 19 March Mateo checks jar SC-26-A in the Guayabo resting room in Santa Catarina Minas. The wax remains intact, and the clay aroma softens.",
+          "apis": [
+            "Codable",
+            "Array",
+            "lazy.filter"
+          ]
+        },
+        {
+          "folder": "08-oaxaca-aroma-flight",
+          "title": "Oaxaca aroma flight",
+          "source": "06-codable-and-enums/08-oaxaca-aroma-flight/AromaFlight.swift",
+          "html": "06-codable-and-enums/08-oaxaca-aroma-flight/AromaFlight.swift.html",
+          "highlights": "06-codable-and-enums/08-oaxaca-aroma-flight/highlights.json",
+          "lesson": "06-codable-and-enums/08-oaxaca-aroma-flight/lesson.json",
+          "stepCount": 4,
+          "story": "On 20 March Elena Ruiz pours SC-26 at Sala del Tule in Oaxaca de Juárez. Roasted agave comes before wet clay in her distributor flight.",
+          "apis": [
+            "CaseIterable",
+            "Array",
+            "Array.filter",
+            "Binding"
+          ]
+        },
+        {
+          "folder": "09-oaxaca-label-proof",
+          "title": "Oaxaca label proof",
+          "source": "06-codable-and-enums/09-oaxaca-label-proof/LabelProof.swift",
+          "html": "06-codable-and-enums/09-oaxaca-label-proof/LabelProof.swift.html",
+          "highlights": "06-codable-and-enums/09-oaxaca-label-proof/highlights.json",
+          "lesson": "06-codable-and-enums/09-oaxaca-label-proof/lesson.json",
+          "stepCount": 4,
+          "story": "On 21 March Imprenta del Nopal in Oaxaca de Juárez sends Elena the SC-26 label proof: 47% ABV in a 700 ml bottle. The printer uses Spanish document keys.",
+          "apis": [
+            "CodingKeys",
+            "Codable",
+            "JSONDecoder",
+            "JSONEncoder"
+          ]
+        },
+        {
+          "folder": "10-mexico-city-allocation",
+          "title": "Mexico City allocation",
+          "source": "06-codable-and-enums/10-mexico-city-allocation/DistributorAllocation.swift",
+          "html": "06-codable-and-enums/10-mexico-city-allocation/DistributorAllocation.swift.html",
+          "highlights": "06-codable-and-enums/10-mexico-city-allocation/highlights.json",
+          "lesson": "06-codable-and-enums/10-mexico-city-allocation/lesson.json",
+          "stepCount": 4,
+          "story": "On 22 March Distribuidora del Sur in Mexico City packs eight cases of SC-26. Cave des Terres in Paris sends stage code quai for four more cases.",
+          "apis": [
+            "RawRepresentable",
+            "guard",
+            "#Predicate",
+            "fetchLimit"
+          ]
+        },
+        {
+          "folder": "11-oaxaca-flight-revision",
+          "title": "Oaxaca flight revision",
+          "source": "06-codable-and-enums/11-oaxaca-flight-revision/FlightRecipe.swift",
+          "html": "06-codable-and-enums/11-oaxaca-flight-revision/FlightRecipe.swift.html",
+          "highlights": "06-codable-and-enums/11-oaxaca-flight-revision/highlights.json",
+          "lesson": "06-codable-and-enums/11-oaxaca-flight-revision/lesson.json",
+          "stepCount": 4,
+          "story": "On 23 March Elena copies Sala del Tule’s Oaxaca flight for Mesa del Agave in Madrid. The SC-26 pour grows from 15 to 20 ml; the SC-25 reserve pour stays at 10 ml.",
+          "apis": [
+            "KeyPath",
+            "Codable",
+            "value semantics",
+            "SortDescriptor"
+          ]
+        },
+        {
+          "folder": "12-paris-customs-envelope",
+          "title": "Paris customs envelope",
+          "source": "06-codable-and-enums/12-paris-customs-envelope/CustomsEnvelope.swift",
+          "html": "06-codable-and-enums/12-paris-customs-envelope/CustomsEnvelope.swift.html",
+          "highlights": "06-codable-and-enums/12-paris-customs-envelope/highlights.json",
+          "lesson": "06-codable-and-enums/12-paris-customs-envelope/lesson.json",
+          "stepCount": 4,
+          "story": "On 24 March Cave des Terres in Paris receives the SC-26 envelope from Distribuidora del Sur. It carries certificate MX-SC-26 and the seal date from Mexico City.",
+          "apis": [
+            "JSONEncoder.dateEncodingStrategy",
+            "JSONDecoder.dateDecodingStrategy",
+            "Data",
+            "@ModelActor"
+          ]
+        },
+        {
+          "folder": "13-madrid-morning-folder",
+          "title": "Madrid morning folder",
+          "source": "06-codable-and-enums/13-madrid-morning-folder/MezcalHandover.swift",
+          "html": "06-codable-and-enums/13-madrid-morning-folder/MezcalHandover.swift.html",
+          "highlights": "06-codable-and-enums/13-madrid-morning-folder/highlights.json",
+          "lesson": "06-codable-and-enums/13-madrid-morning-folder/lesson.json",
+          "stepCount": 4,
+          "story": "On 25 March Rafael Vega receives six cases of SC-26 at Mesa del Agave in Madrid. Inés’s agave name, Mateo’s softened-clay note, and the dispatch code arrive with Elena’s flight revision.",
+          "apis": [
+            "ModelContext.insert",
+            "guard",
+            "map",
+            "ModelContext.save"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "07-model-container",
+      "feature": "model-container",
+      "title": "ModelContainer and ModelConfiguration",
+      "covers": [
+        "ModelConfiguration",
+        "Result",
+        "switch",
+        "ModelConfiguration.isStoredInMemoryOnly",
+        "ModelConfiguration(url:)",
+        "ModelContext.save",
+        "ModelContext.fetch",
+        "@Relationship",
+        "ModelContainer",
+        "ModelContainer.schema",
+        "@Query",
+        "@resultBuilder",
+        "ModelContext",
+        "ModelConfiguration.allowsSave",
+        "FileManager",
+        "ModelContext.fetchCount",
+        "actor",
+        "async let",
+        "Schema",
+        "Schema.version",
+        "ModelContext.delete(model:)",
+        "enum",
+        "if case",
+        "ModelContext.insert",
+        "KeyPath"
+      ],
+      "examples": [
+        {
+          "folder": "01-coruche-bark-tally",
+          "title": "Coruche bark tally",
+          "source": "07-model-container/01-coruche-bark-tally/BarkTally.swift",
+          "html": "07-model-container/01-coruche-bark-tally/BarkTally.swift.html",
+          "highlights": "07-model-container/01-coruche-bark-tally/highlights.json",
+          "lesson": "07-model-container/01-coruche-bark-tally/lesson.json",
+          "stepCount": 4,
+          "story": "On 14 July 2025 Joaquim Pires strips row 14 at Herdade do Sobral, outside Coruche. Manuel Cardoso weighs 42 arrobas on the cart.",
+          "apis": [
+            "ModelConfiguration",
+            "Result",
+            "switch",
+            "ModelConfiguration.isStoredInMemoryOnly"
+          ]
+        },
+        {
+          "folder": "02-sobral-stack-book",
+          "title": "Sobral stack book",
+          "source": "07-model-container/02-sobral-stack-book/CorkStack.swift",
+          "html": "07-model-container/02-sobral-stack-book/CorkStack.swift.html",
+          "highlights": "07-model-container/02-sobral-stack-book/highlights.json",
+          "lesson": "07-model-container/02-sobral-stack-book/lesson.json",
+          "stepCount": 3,
+          "story": "On 18 July 2025 Manuel Cardoso stacks Joaquim's bark in the north corner of the Sobral yard as stack P-14.",
+          "apis": [
+            "ModelConfiguration(url:)",
+            "ModelContext.save",
+            "ModelContext.fetch"
+          ]
+        },
+        {
+          "folder": "03-sorraia-boiling-yard",
+          "title": "Sorraia boiling yard",
+          "source": "07-model-container/03-sorraia-boiling-yard/BoilingBatch.swift",
+          "html": "07-model-container/03-sorraia-boiling-yard/BoilingBatch.swift.html",
+          "highlights": "07-model-container/03-sorraia-boiling-yard/highlights.json",
+          "lesson": "07-model-container/03-sorraia-boiling-yard/lesson.json",
+          "stepCount": 4,
+          "story": "On 9 February 2026 Ana Ribeiro of Corticeira do Sorraia boils stack P-14 as batch C-14.",
+          "apis": [
+            "@Relationship",
+            "ModelContainer",
+            "ModelContainer.schema",
+            "@Query"
+          ]
+        },
+        {
+          "folder": "04-feira-grading-archive",
+          "title": "Feira grading archive",
+          "source": "07-model-container/04-feira-grading-archive/GradingSheet.swift",
+          "html": "07-model-container/04-feira-grading-archive/GradingSheet.swift.html",
+          "highlights": "07-model-container/04-feira-grading-archive/highlights.json",
+          "lesson": "07-model-container/04-feira-grading-archive/lesson.json",
+          "stepCount": 4,
+          "story": "On 2 March 2026 Filipa Moura of Rolhas Vasconcelos in Santa Maria da Feira opens last season's grading file before grading the Sorraia planks.",
+          "apis": [
+            "ModelContainer",
+            "ModelConfiguration",
+            "ModelContext.save",
+            "Result"
+          ]
+        },
+        {
+          "folder": "05-feira-punching-floor",
+          "title": "Feira punching floor",
+          "source": "07-model-container/05-feira-punching-floor/PunchRun.swift",
+          "html": "07-model-container/05-feira-punching-floor/PunchRun.swift.html",
+          "highlights": "07-model-container/05-feira-punching-floor/highlights.json",
+          "lesson": "07-model-container/05-feira-punching-floor/lesson.json",
+          "stepCount": 5,
+          "story": "On 9 March 2026 Bruno Sá punches 24,000 stoppers and fills reject sack RJ-0309 for the granulate line.",
+          "apis": [
+            "@resultBuilder",
+            "ModelConfiguration",
+            "ModelContainer",
+            "ModelContext.save",
+            "ModelContext"
+          ]
+        },
+        {
+          "folder": "06-feira-print-room",
+          "title": "Feira print room",
+          "source": "07-model-container/06-feira-print-room/BrandProof.swift",
+          "html": "07-model-container/06-feira-print-room/BrandProof.swift.html",
+          "highlights": "07-model-container/06-feira-print-room/highlights.json",
+          "lesson": "07-model-container/06-feira-print-room/lesson.json",
+          "stepCount": 4,
+          "story": "On 12 March 2026 Carla Neves brands the RV-2603-A stoppers for Quinta do Vale Escuro.",
+          "apis": [
+            "ModelConfiguration",
+            "ModelConfiguration.allowsSave",
+            "FileManager",
+            "ModelContainer"
+          ]
+        },
+        {
+          "folder": "07-pinhao-bottling-line",
+          "title": "Pinhão bottling line",
+          "source": "07-model-container/07-pinhao-bottling-line/BottlingPass.swift",
+          "html": "07-model-container/07-pinhao-bottling-line/BottlingPass.swift.html",
+          "highlights": "07-model-container/07-pinhao-bottling-line/highlights.json",
+          "lesson": "07-model-container/07-pinhao-bottling-line/lesson.json",
+          "stepCount": 4,
+          "story": "On 6 April 2026 Tiago Rebelo bottles the 2022 vintage at Quinta do Vale Escuro in Pinhão on the filler, corker, and label table.",
+          "apis": [
+            "ModelConfiguration",
+            "ModelContext.save",
+            "ModelContainer",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "08-vale-escuro-cellar-book",
+          "title": "Vale Escuro cellar book",
+          "source": "07-model-container/08-vale-escuro-cellar-book/CellarPallet.swift",
+          "html": "07-model-container/08-vale-escuro-cellar-book/CellarPallet.swift.html",
+          "highlights": "07-model-container/08-vale-escuro-cellar-book/highlights.json",
+          "lesson": "07-model-container/08-vale-escuro-cellar-book/lesson.json",
+          "stepCount": 4,
+          "story": "On 7 April 2026 two cellar hands count the east and west aisles while Tiago watches the book.",
+          "apis": [
+            "actor",
+            "ModelContext",
+            "async let",
+            "@Query"
+          ]
+        },
+        {
+          "folder": "09-gaia-lodge-register",
+          "title": "Gaia lodge register",
+          "source": "07-model-container/09-gaia-lodge-register/LodgeEntry.swift",
+          "html": "07-model-container/09-gaia-lodge-register/LodgeEntry.swift.html",
+          "highlights": "07-model-container/09-gaia-lodge-register/highlights.json",
+          "lesson": "07-model-container/09-gaia-lodge-register/lesson.json",
+          "stepCount": 4,
+          "story": "On 20 April 2026 the Vale Escuro pallets reach Caves Sarmento in Vila Nova de Gaia under schema version 2.1.0.",
+          "apis": [
+            "Schema",
+            "ModelContainer",
+            "Schema.version",
+            "@Query"
+          ]
+        },
+        {
+          "folder": "10-gaia-blend-trial",
+          "title": "Gaia blend trial",
+          "source": "07-model-container/10-gaia-blend-trial/BlendSample.swift",
+          "html": "07-model-container/10-gaia-blend-trial/BlendSample.swift.html",
+          "highlights": "07-model-container/10-gaia-blend-trial/highlights.json",
+          "lesson": "07-model-container/10-gaia-blend-trial/lesson.json",
+          "stepCount": 4,
+          "story": "On 27 April 2026 Helena Sarmento pours morning blend trials, clears the book, and starts the afternoon trial.",
+          "apis": [
+            "ModelContainer",
+            "ModelContext.save",
+            "ModelContext.delete(model:)",
+            "ModelContext.fetch"
+          ]
+        },
+        {
+          "folder": "11-bonfim-shelf-books",
+          "title": "Bonfim shelf books",
+          "source": "07-model-container/11-bonfim-shelf-books/ShelfBottle.swift",
+          "html": "07-model-container/11-bonfim-shelf-books/ShelfBottle.swift.html",
+          "highlights": "07-model-container/11-bonfim-shelf-books/highlights.json",
+          "lesson": "07-model-container/11-bonfim-shelf-books/lesson.json",
+          "stepCount": 4,
+          "story": "On 4 May 2026 Rui Teixeira shelves Vale Escuro 2022 at Garrafeira do Bonfim, choosing among counter, shop, and lodge books.",
+          "apis": [
+            "enum",
+            "switch",
+            "if case",
+            "ModelConfiguration"
+          ]
+        },
+        {
+          "folder": "12-bonfim-till-and-stockroom",
+          "title": "Bonfim till and stockroom",
+          "source": "07-model-container/12-bonfim-till-and-stockroom/StockCard.swift",
+          "html": "07-model-container/12-bonfim-till-and-stockroom/StockCard.swift.html",
+          "highlights": "07-model-container/12-bonfim-till-and-stockroom/highlights.json",
+          "lesson": "07-model-container/12-bonfim-till-and-stockroom/lesson.json",
+          "stepCount": 5,
+          "story": "On 5 May 2026 Marta Lobo buys two bottles at the Bonfim till while the stockroom laptop holds the same file open.",
+          "apis": [
+            "ModelContainer",
+            "ModelContext.insert",
+            "ModelContext.fetch",
+            "ModelContext.save",
+            "KeyPath"
+          ]
+        },
+        {
+          "folder": "13-lisbon-morning-folder",
+          "title": "Lisbon morning folder",
+          "source": "07-model-container/13-lisbon-morning-folder/CellarListing.swift",
+          "html": "07-model-container/13-lisbon-morning-folder/CellarListing.swift.html",
+          "highlights": "07-model-container/13-lisbon-morning-folder/highlights.json",
+          "lesson": "07-model-container/13-lisbon-morning-folder/lesson.json",
+          "stepCount": 4,
+          "story": "On 9 May 2026 Marta Lobo lays out the morning folder at Tasca da Graça: cellar list and cork row in the file, pour notes in memory.",
+          "apis": [
+            "ModelConfiguration",
+            "ModelContext.insert",
+            "ModelContext.save",
+            "ModelContext.fetchCount"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "08-model-context",
+      "feature": "model-context",
+      "title": "ModelContext",
+      "covers": [
+        "ModelContext.insert",
+        "ModelContext.save",
+        "ModelContext.hasChanges",
+        "ModelContext.delete",
+        "changedModelsArray",
+        "@Bindable",
+        "Stepper",
+        "ModelContext.rollback",
+        "freshFirst",
+        "ModelContext.fetchCount",
+        "autosaveEnabled",
+        "freshCount",
+        "ModelContext.transaction",
+        "throw",
+        "onDelete",
+        "ModelContext.didSave",
+        "ModelContext.NotificationKey",
+        "ModelContext.delete(model:where:)",
+        "freshFetch",
+        "FetchDescriptor",
+        "ModelContext.enumerate",
+        "ModelContext.fetch",
+        "JarOrder.jars",
+        "registeredModel(for:)",
+        "model(for:)",
+        "persistentModelID",
+        "@ModelActor",
+        "ModelActor.subscript"
+      ],
+      "examples": [
+        {
+          "folder": "01-tamanar-cracking-tally",
+          "title": "Tamanar cracking tally",
+          "source": "08-model-context/01-tamanar-cracking-tally/CrackingTally.swift",
+          "html": "08-model-context/01-tamanar-cracking-tally/CrackingTally.swift.html",
+          "highlights": "08-model-context/01-tamanar-cracking-tally/highlights.json",
+          "lesson": "08-model-context/01-tamanar-cracking-tally/lesson.json",
+          "stepCount": 3,
+          "story": "On 5 October 2026 Fadma Aït Brahim cracks argan nuts at Coopérative Tifawin in Tamanar and tallies 9.5 kilos of kernels.",
+          "apis": [
+            "ModelContext.insert",
+            "ModelContext.save",
+            "ModelContext.hasChanges"
+          ]
+        },
+        {
+          "folder": "02-tifawin-sack-roll",
+          "title": "Tifawin sack roll",
+          "source": "08-model-context/02-tifawin-sack-roll/KernelSack.swift",
+          "html": "08-model-context/02-tifawin-sack-roll/KernelSack.swift.html",
+          "highlights": "08-model-context/02-tifawin-sack-roll/highlights.json",
+          "lesson": "08-model-context/02-tifawin-sack-roll/lesson.json",
+          "stepCount": 4,
+          "story": "On 6 October 2026 the cooperative reweighs, tears, and fills sacks before the roaster arrives.",
+          "apis": [
+            "ModelContext.save",
+            "ModelContext.delete",
+            "changedModelsArray"
+          ]
+        },
+        {
+          "folder": "03-tifawin-roast-card",
+          "title": "Tifawin roast card",
+          "source": "08-model-context/03-tifawin-roast-card/KernelRoast.swift",
+          "html": "08-model-context/03-tifawin-roast-card/KernelRoast.swift.html",
+          "highlights": "08-model-context/03-tifawin-roast-card/highlights.json",
+          "lesson": "08-model-context/03-tifawin-roast-card/lesson.json",
+          "stepCount": 5,
+          "story": "On 7 October 2026 Khadija Oubella roasts sack TF-0412 for twelve minutes; a helper nudges the card to twenty.",
+          "apis": [
+            "@Bindable",
+            "Stepper",
+            "ModelContext.rollback",
+            "ModelContext.save",
+            "freshFirst"
+          ]
+        },
+        {
+          "folder": "04-tifawin-scorched-pan",
+          "title": "Tifawin scorched pan",
+          "source": "08-model-context/04-tifawin-scorched-pan/PanBatch.swift",
+          "html": "08-model-context/04-tifawin-scorched-pan/PanBatch.swift.html",
+          "highlights": "08-model-context/04-tifawin-scorched-pan/highlights.json",
+          "lesson": "08-model-context/04-tifawin-scorched-pan/lesson.json",
+          "stepCount": 3,
+          "story": "Later on 7 October a second pan scorches. The batch was never saved.",
+          "apis": [
+            "ModelContext.insert",
+            "ModelContext.rollback",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "05-essaouira-press-autosave",
+          "title": "Essaouira press autosave",
+          "source": "08-model-context/05-essaouira-press-autosave/PressRun.swift",
+          "html": "08-model-context/05-essaouira-press-autosave/PressRun.swift.html",
+          "highlights": "08-model-context/05-essaouira-press-autosave/highlights.json",
+          "lesson": "08-model-context/05-essaouira-press-autosave/lesson.json",
+          "stepCount": 4,
+          "story": "On 9 October 2026 Youssef Bennani presses the roast at Huilerie Amazir in Essaouira without tapping save.",
+          "apis": [
+            "autosaveEnabled",
+            "freshCount",
+            "ModelContext.save"
+          ]
+        },
+        {
+          "folder": "06-amazir-press-transaction",
+          "title": "Amazir press transaction",
+          "source": "08-model-context/06-amazir-press-transaction/OilDrum.swift",
+          "html": "08-model-context/06-amazir-press-transaction/OilDrum.swift.html",
+          "highlights": "08-model-context/06-amazir-press-transaction/highlights.json",
+          "lesson": "08-model-context/06-amazir-press-transaction/lesson.json",
+          "stepCount": 4,
+          "story": "On 10 October Youssef drains a drum and bags press cake together; the next run's scale jams.",
+          "apis": [
+            "ModelContext.transaction",
+            "throw",
+            "freshCount",
+            "ModelContext.rollback"
+          ]
+        },
+        {
+          "folder": "07-amazir-bottle-rack",
+          "title": "Amazir bottle rack",
+          "source": "08-model-context/07-amazir-bottle-rack/RackBottle.swift",
+          "html": "08-model-context/07-amazir-bottle-rack/RackBottle.swift.html",
+          "highlights": "08-model-context/07-amazir-bottle-rack/highlights.json",
+          "lesson": "08-model-context/07-amazir-bottle-rack/lesson.json",
+          "stepCount": 5,
+          "story": "On 11 October an apprentice swipes bottle AM-1009-02 off the rack by mistake.",
+          "apis": [
+            "ModelContext.save",
+            "onDelete",
+            "ModelContext.rollback",
+            "freshCount"
+          ]
+        },
+        {
+          "folder": "08-zitoun-save-ledger",
+          "title": "Zitoun save ledger",
+          "source": "08-model-context/08-zitoun-save-ledger/CreamBatch.swift",
+          "html": "08-model-context/08-zitoun-save-ledger/CreamBatch.swift.html",
+          "highlights": "08-model-context/08-zitoun-save-ledger/highlights.json",
+          "lesson": "08-model-context/08-zitoun-save-ledger/lesson.json",
+          "stepCount": 4,
+          "story": "On 13 October Salma Idrissi of Atelier Zitoun mixes cream and soap, revises the cream, and pulls the soap.",
+          "apis": [
+            "ModelContext.insert",
+            "ModelContext.save",
+            "ModelContext.didSave",
+            "ModelContext.NotificationKey"
+          ]
+        },
+        {
+          "folder": "09-zitoun-label-purge",
+          "title": "Zitoun label purge",
+          "source": "08-model-context/09-zitoun-label-purge/ProductLabel.swift",
+          "html": "08-model-context/09-zitoun-label-purge/ProductLabel.swift.html",
+          "highlights": "08-model-context/09-zitoun-label-purge/highlights.json",
+          "lesson": "08-model-context/09-zitoun-label-purge/lesson.json",
+          "stepCount": 4,
+          "story": "On 14 October the soap labels have to leave the print run before the courier to Rahba Kedima.",
+          "apis": [
+            "ModelContext.insert",
+            "ModelContext.delete(model:where:)",
+            "ModelContext.save",
+            "freshFetch"
+          ]
+        },
+        {
+          "folder": "10-rahba-shelf-reprice",
+          "title": "Rahba shelf reprice",
+          "source": "08-model-context/10-rahba-shelf-reprice/SpiceJar.swift",
+          "html": "08-model-context/10-rahba-shelf-reprice/SpiceJar.swift.html",
+          "highlights": "08-model-context/10-rahba-shelf-reprice/highlights.json",
+          "lesson": "08-model-context/10-rahba-shelf-reprice/lesson.json",
+          "stepCount": 4,
+          "story": "On 16 October Hamid Ouazzani raises every argan jar by 10 dirhams at his Rahba Kedima shop.",
+          "apis": [
+            "FetchDescriptor",
+            "ModelContext.enumerate",
+            "ModelContext.hasChanges",
+            "ModelContext.save"
+          ]
+        },
+        {
+          "folder": "11-rahba-two-desks",
+          "title": "Rahba two desks",
+          "source": "08-model-context/11-rahba-two-desks/JarOrder.swift",
+          "html": "08-model-context/11-rahba-two-desks/JarOrder.swift.html",
+          "highlights": "08-model-context/11-rahba-two-desks/highlights.json",
+          "lesson": "08-model-context/11-rahba-two-desks/lesson.json",
+          "stepCount": 4,
+          "story": "On 17 October Hamid sells two bottles from Nadia's order while his nephew holds the same order at the back desk.",
+          "apis": [
+            "ModelContext.fetch",
+            "ModelContext.save",
+            "JarOrder.jars"
+          ]
+        },
+        {
+          "folder": "12-medina-courier-slip",
+          "title": "Medina courier slip",
+          "source": "08-model-context/12-medina-courier-slip/CourierSlip.swift",
+          "html": "08-model-context/12-medina-courier-slip/CourierSlip.swift.html",
+          "highlights": "08-model-context/12-medina-courier-slip/highlights.json",
+          "lesson": "08-model-context/12-medina-courier-slip/lesson.json",
+          "stepCount": 5,
+          "story": "On 18 October a courier collects two bottles for Riad des Oliviers; the warehouse desk looks up slip CK-18 by identifier.",
+          "apis": [
+            "registeredModel(for:)",
+            "model(for:)",
+            "ModelContext.delete",
+            "ModelContext.fetchCount"
+          ]
+        },
+        {
+          "folder": "13-casablanca-morning-folder",
+          "title": "Casablanca morning folder",
+          "source": "08-model-context/13-casablanca-morning-folder/OilHandover.swift",
+          "html": "08-model-context/13-casablanca-morning-folder/OilHandover.swift.html",
+          "highlights": "08-model-context/13-casablanca-morning-folder/highlights.json",
+          "lesson": "08-model-context/13-casablanca-morning-folder/lesson.json",
+          "stepCount": 6,
+          "story": "On 20 October Leila Amrani of Maison d'Argane in Casablanca closes the Tamanar-to-Essaouira folder before a tasting.",
+          "apis": [
+            "persistentModelID",
+            "@ModelActor",
+            "ModelActor.subscript",
+            "ModelContext.delete",
+            "ModelContext.save",
+            "ModelContext.fetchCount"
+          ]
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "quince-edition",
+      "title": "Forty impressions of a quince branch",
+      "intro": "Nino’s commission travels from the drawing desk to suppliers and back. The shop has to tell a batch, a proof and a registered impression apart.",
+      "stops": [
+        {
+          "feature": "01-model-basics",
+          "example": "01-tbilisi-quince-commission",
+          "title": "Tbilisi quince commission",
+          "task": "Open the commission in Tbilisi and change the number of plates."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "02-legnica-copper-blank",
+          "title": "Legnica copper blank",
+          "task": "Let the Legnica bench reject a ticket it cannot cut."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "03-haarlem-bite-note",
+          "title": "Haarlem bite note",
+          "task": "Write an etcher’s note with the optional lines blank. Try again with a foul-bite note."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "04-barcelona-bone-black",
+          "title": "Barcelona bone black",
+          "task": "Adjust the ink grind in Barcelona and restore the house batch."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "05-fabriano-damp-pack",
+          "title": "Fabriano damp pack",
+          "task": "Test half a point more moisture in the Fabriano paper."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "06-verona-crate-and-waybill",
+          "title": "Verona crate and waybill",
+          "task": "Check that the crate and waybill can leave Verona independently."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "07-tbilisi-desk-briefing",
+          "title": "Tbilisi desk briefing",
+          "task": "Read the briefing aloud. Look for the fields it draws on."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "08-tbilisi-plate-receipt",
+          "title": "Tbilisi plate receipt",
+          "task": "Match the returned plate to its original receipt."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "09-barcelona-two-grinds",
+          "title": "Barcelona two grinds",
+          "task": "Change the second grind and make sure the first mill stays put."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "10-fabriano-mill-schema",
+          "title": "Fabriano mill schema",
+          "task": "Ask which two records the mill store actually recognizes."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "11-vera-district-shelf-card",
+          "title": "Vera District shelf card",
+          "task": "Revise the price and read the listing on the Vera shelf."
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "12-albertina-bench-slip",
+          "title": "Albertina bench slip",
+          "task": "Register the Albertina slip. Which two readings distinguish registration from a save?"
+        },
+        {
+          "feature": "01-model-basics",
+          "example": "13-morning-handover-folder",
+          "title": "Morning handover folder",
+          "task": "Open the handover folder and match the edition, sheets and asking price."
+        }
+      ]
+    },
+    {
+      "id": "shawl",
+      "title": "One shawl, two licenses",
+      "intro": "Florentina’s first card identifies vicuña LQ-184. See what happens to its mark, price and weighing record when a second card arrives in Lucanas.",
+      "stops": [
+        {
+          "feature": "02-attributes",
+          "example": "01-lucanas-ear-mark",
+          "title": "Lucanas ear mark",
+          "task": "Read the constraint that identifies the animal."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "02-arequipa-weigh-photo",
+          "title": "Arequipa weigh photo",
+          "task": "Compare the weigh photo with its storage setting."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "03-puno-lot-spotlight",
+          "title": "Puno lot spotlight",
+          "task": "Inspect the search flag on the Puno lot."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "04-sucre-dye-note",
+          "title": "Sucre dye note",
+          "task": "Check which dye notes carry a storage policy."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "05-lucanas-agreed-price",
+          "title": "Lucanas agreed price",
+          "task": "Follow the agreed 480 soles into the retention setting."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "06-arequipa-renamed-kilos",
+          "title": "Arequipa renamed kilos",
+          "task": "Find the old column underneath the new ledger name."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "07-arequipa-ledger-reprint",
+          "title": "Arequipa ledger reprint",
+          "task": "Compare the two printings of the season’s ledger."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "08-la-paz-spoken-markup",
+          "title": "La Paz spoken markup",
+          "task": "Read the price alongside a markup spoken only at the counter."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "09-tarabuco-micron-reading",
+          "title": "Tarabuco micron reading",
+          "task": "Inspect how the micron reading crosses the storage boundary."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "10-puno-bale-code",
+          "title": "Puno bale code",
+          "task": "Check the options attached to the Puno bale code."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "11-puno-seal-and-photo",
+          "title": "Puno seal and photo",
+          "task": "Compare storage for the small seal and the weigh photo."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "12-lucanas-second-card",
+          "title": "Lucanas second card",
+          "task": "File both licenses and check which identifier remains."
+        },
+        {
+          "feature": "02-attributes",
+          "example": "13-la-paz-morning-folder",
+          "title": "La Paz morning folder",
+          "task": "Close the folder in La Paz. Separate the filed facts from the spoken markup."
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "title": "A wheel for Besançon",
+      "intro": "At the farm, Hélène has a note for 86 litres of milk and no dairy name yet. Each relationship adds a new way to find the finished wheel.",
+      "stops": [
+        {
+          "feature": "03-relationships",
+          "example": "01-plasne-milk-note",
+          "title": "Plasne milk note",
+          "task": "Connect the first milk note to the dairy and check the roll."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "02-plateau-roll",
+          "title": "Plateau roll",
+          "task": "Read back the dairy from each supplier’s own note."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "03-plasne-member-book",
+          "title": "Plasne member book",
+          "task": "Put a visiting producer beside a member in the book."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "04-plasne-morning-vat",
+          "title": "Plasne morning vat",
+          "task": "Fill the vat from one end of the relationship. Check the other end for duplicates."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "05-rousses-young-cave",
+          "title": "Rousses young cave",
+          "task": "Take a young wheel off the rack and see what the cave still owns."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "06-champagnole-spruce-board",
+          "title": "Champagnole spruce board",
+          "task": "Inspect both boards after the spruce changes hands."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "07-besancon-supper-card",
+          "title": "Besançon supper card",
+          "task": "Compare the card’s minimum buyer count with what was actually filed."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "08-poligny-jury",
+          "title": "Poligny jury",
+          "task": "Ask the jury for its wheels through a predicate."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "09-poligny-tasting-slip",
+          "title": "Poligny tasting slip",
+          "task": "Follow a tasting slip in both directions."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "10-rousses-renamed-rack",
+          "title": "Rousses renamed rack",
+          "task": "Check which relationship name the older rack used."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "11-plasne-guest-reprint",
+          "title": "Plasne guest reprint",
+          "task": "Compare the guest and member entries on a reprinted roll."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "12-rousses-aged-cave",
+          "title": "Rousses aged cave",
+          "task": "Move Claire’s wheel and check both racks."
+        },
+        {
+          "feature": "03-relationships",
+          "example": "13-besancon-morning-folder",
+          "title": "Besançon morning folder",
+          "task": "Read the surviving links on Chantal’s supper counter."
+        }
+      ]
+    },
+    {
+      "id": "rosewater",
+      "title": "The rosewater that reached Yazd",
+      "intro": "Four baskets of petals become eighteen litres in Qamsar. Learn which cards a kitchen can still trace when a clerk tears up part of the record.",
+      "stops": [
+        {
+          "feature": "04-delete-rules",
+          "example": "01-qamsar-terrace-book",
+          "title": "Qamsar terrace book",
+          "task": "Remove the terrace book and check the tickets that remain."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "02-qamsar-filled-jar",
+          "title": "Qamsar filled jar",
+          "task": "Read the filled jar after its lot has gone."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "03-qamsar-cook-slips",
+          "title": "Qamsar cook slips",
+          "task": "Tear up the cook’s record and count the related slips."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "04-qamsar-torn-slip",
+          "title": "Qamsar torn slip",
+          "task": "Tear a slip instead. Check the cook’s list."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "05-kashan-seal-chit",
+          "title": "Kashan seal chit",
+          "task": "Compare the seal and chit counts after one is removed."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "06-qamsar-copper-still",
+          "title": "Qamsar copper still",
+          "task": "Try the still’s deny rule and inspect the actual result of saving."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "07-qamsar-wall-tally",
+          "title": "Qamsar wall tally",
+          "task": "Wipe the wall tally and look for the orphaned mark."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "08-qamsar-cook-and-still",
+          "title": "Qamsar cook and still",
+          "task": "Check the still and slips after removing their cook."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "09-qamsar-correction-line",
+          "title": "Qamsar correction line",
+          "task": "Follow the correction through the linked records."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "10-yazd-wedding-tray",
+          "title": "Yazd wedding tray",
+          "task": "Void the duplicate wedding tray and check the lot on its place cards."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "11-yazd-sister-jar",
+          "title": "Yazd sister jar",
+          "task": "Remove one of the sister jars and check on the other."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "12-qamsar-blank-card",
+          "title": "Qamsar blank card",
+          "task": "Start with a blank card to test the empty case."
+        },
+        {
+          "feature": "04-delete-rules",
+          "example": "13-yazd-morning-folder",
+          "title": "Yazd morning folder",
+          "task": "Open the Yazd folder and account for the records left behind."
+        }
+      ]
+    },
+    {
+      "id": "grey-seam",
+      "title": "The warning about the grey seam",
+      "intro": "Kemal warns the carver about a grey seam in lump EB-7. Follow the pipe from Sepetçi to the bedesten to find out which workshop notes a buyer could recover.",
+      "stops": [
+        {
+          "feature": "05-transient",
+          "example": "01-sepetci-lump",
+          "title": "Sepetçi lump card",
+          "task": "Find the warning on Kemal’s card. Look for it again after filing."
+        },
+        {
+          "feature": "05-transient",
+          "example": "02-odunpazari-bowl",
+          "title": "Odunpazarı bowl",
+          "task": "Count the bowl’s openings at the bench and on a freshly read card."
+        },
+        {
+          "feature": "05-transient",
+          "example": "03-wax-whisper",
+          "title": "Wax whisper",
+          "task": "Whisper a wax instruction. Check which part belongs to the filed lot."
+        },
+        {
+          "feature": "05-transient",
+          "example": "04-stem-nick",
+          "title": "Stem nick",
+          "task": "Compare a trial nick with the lasting record of the stem wood."
+        },
+        {
+          "feature": "05-transient",
+          "example": "05-lattice-scratch",
+          "title": "Lattice scratch",
+          "task": "Follow each carving state, then see which scratch notes return."
+        },
+        {
+          "feature": "05-transient",
+          "example": "06-hide-case",
+          "title": "Hide case",
+          "task": "Reopen the case and check both temporary defaults."
+        },
+        {
+          "feature": "05-transient",
+          "example": "07-bedesten-aside",
+          "title": "Bedesten aside",
+          "task": "Type an aside while watching the context’s change flag."
+        },
+        {
+          "feature": "05-transient",
+          "example": "08-bedesten-price",
+          "title": "Bedesten price",
+          "task": "Rewrite the price with an aside still on the card."
+        },
+        {
+          "feature": "05-transient",
+          "example": "09-counter-reading",
+          "title": "Counter reading",
+          "task": "Ask the same context and a new context for the counter reading."
+        },
+        {
+          "feature": "05-transient",
+          "example": "10-twin-lumps",
+          "title": "Twin lumps",
+          "task": "Match the two lumps by code before checking the seam remarks."
+        },
+        {
+          "feature": "05-transient",
+          "example": "11-two-benches",
+          "title": "Two benches",
+          "task": "File both bench cards. Which fields belong to the wax lot and which to the stem?"
+        },
+        {
+          "feature": "05-transient",
+          "example": "12-trial-hour",
+          "title": "Trial hour",
+          "task": "Choose a trial hour, then compare the clock on the card with its stored default."
+        },
+        {
+          "feature": "05-transient",
+          "example": "13-bedesten-morning",
+          "title": "Bedesten morning folder",
+          "task": "Give the buyer the stored copy and compare it with the counter copy."
+        }
+      ]
+    },
+    {
+      "id": "mezcal",
+      "title": "SC-26 goes to Madrid",
+      "intro": "A distiller, a printer and two importers all need to read the same lot. Test the records that preserve the choices made between roast and shipment.",
+      "stops": [
+        {
+          "feature": "06-codable-and-enums",
+          "example": "01-miahuatlan-agave",
+          "title": "Miahuatlán agave",
+          "task": "Find the saved agave variety on lot SC-26."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "02-minas-roast",
+          "title": "Minas roast",
+          "task": "Extend the roast by six hours and compare the open and filed times."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "03-minas-maestra",
+          "title": "Minas maestra",
+          "task": "Sort the maestra’s signed cards by lot."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "04-minas-tina",
+          "title": "Minas tina",
+          "task": "Record a zero reading, then withdraw the sample. Compare the two receipts."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "05-minas-clay-still",
+          "title": "Minas clay still",
+          "task": "Translate the still passes for the distiller."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "06-minas-heart-cut",
+          "title": "Minas heart cut",
+          "task": "Read strength and volume for a heart cut with associated values."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "07-minas-resting-jars",
+          "title": "Minas resting jars",
+          "task": "Inspect the two seals in the order they were checked."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "08-oaxaca-aroma-flight",
+          "title": "Oaxaca aroma flight",
+          "task": "Choose roasted agave before wet clay and verify the order on the receipt."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "09-oaxaca-label-proof",
+          "title": "Oaxaca label proof",
+          "task": "Compare the decoded proof with the printer’s field names."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "10-mexico-city-allocation",
+          "title": "Mexico City allocation",
+          "task": "Check why the Mexico City allocation made the packed queue but the Paris order did not."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "11-oaxaca-flight-revision",
+          "title": "Oaxaca flight revision",
+          "task": "Resize the Madrid flight. Check that Oaxaca’s original pours stayed the same."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "12-paris-customs-envelope",
+          "title": "Paris customs envelope",
+          "task": "Pass the customs envelope to a second reader by identifier."
+        },
+        {
+          "feature": "06-codable-and-enums",
+          "example": "13-madrid-morning-folder",
+          "title": "Madrid morning folder",
+          "task": "Reopen the Madrid handover and check the complete lot as a single value."
+        }
+      ]
+    },
+    {
+      "id": "cork",
+      "title": "From Coruche bark to a Lisbon shelf",
+      "intro": "A consignment of cork crosses several desks. Some records must outlast the shift. Others belong only to a single proof tray or blending trial.",
+      "stops": [
+        {
+          "feature": "07-model-container",
+          "example": "01-coruche-bark-tally",
+          "title": "Coruche bark tally",
+          "task": "Identify where the oak tally lives."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "02-sobral-stack-book",
+          "title": "Sobral stack book",
+          "task": "Reopen the stack book from the same file."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "03-sorraia-boiling-yard",
+          "title": "Sorraia boiling yard",
+          "task": "Follow the planks that came in with the boiling record."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "04-feira-grading-archive",
+          "title": "Feira grading archive",
+          "task": "Open the grading archive and try to amend its read-only copy."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "05-feira-punching-floor",
+          "title": "Feira punching floor",
+          "task": "Check that each shelf sees its own punching records."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "06-feira-print-room",
+          "title": "Feira print room",
+          "task": "Pull a fresh impression in the print room without reopening every shelf."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "07-pinhao-bottling-line",
+          "title": "Pinhão bottling line",
+          "task": "Compare two equally named stores on the bottling line."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "08-vale-escuro-cellar-book",
+          "title": "Vale Escuro cellar book",
+          "task": "Check the pallet order at the cellar."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "09-gaia-lodge-register",
+          "title": "Gaia lodge register",
+          "task": "Arrange the lodge register by vintage."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "10-gaia-blend-trial",
+          "title": "Gaia blend trial",
+          "task": "Inspect which trial codes remain after a new read."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "11-bonfim-shelf-books",
+          "title": "Bonfim shelf books",
+          "task": "Choose the writable book that can prepare the lodge’s first price list."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "12-bonfim-till-and-stockroom",
+          "title": "Bonfim till and stockroom",
+          "task": "Sell from the till and check the old and new stockroom counts."
+        },
+        {
+          "feature": "07-model-container",
+          "example": "13-lisbon-morning-folder",
+          "title": "Lisbon morning folder",
+          "task": "Reopen the Lisbon folder. Which evening notes lasted overnight?"
+        }
+      ]
+    },
+    {
+      "id": "argan",
+      "title": "One morning at Maison d’Argane",
+      "intro": "Fadma cracks the kernels in Tamanar. A pan scorches on the way to the press. Leila needs a clean record before the tasting in Casablanca.",
+      "stops": [
+        {
+          "feature": "08-model-context",
+          "example": "01-tamanar-cracking-tally",
+          "title": "Tamanar cracking tally",
+          "task": "Try an insert before saving and check what a second desk can count."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "02-tifawin-sack-roll",
+          "title": "Tifawin sack roll",
+          "task": "Reweigh the sack, replace the split one and check the three pending lists."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "03-tifawin-roast-card",
+          "title": "Tifawin roast card",
+          "task": "Adjust Khadija’s roasting time and try rolling it back."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "04-tifawin-scorched-pan",
+          "title": "Tifawin scorched pan",
+          "task": "Discard the scorched pan and inspect the detached card."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "05-essaouira-press-autosave",
+          "title": "Essaouira press autosave",
+          "task": "Disable autosave for the press run and count the filed runs after saving."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "06-amazir-press-transaction",
+          "title": "Amazir press transaction",
+          "task": "Jam the scale midway through a transaction. Check which products reached the book."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "07-amazir-bottle-rack",
+          "title": "Amazir bottle rack",
+          "task": "Take a bottle from the rack, then put it back before confirming."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "08-zitoun-save-ledger",
+          "title": "Zitoun save ledger",
+          "task": "Check the three save receipts for a cream batch and a soap batch."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "09-zitoun-label-purge",
+          "title": "Zitoun label purge",
+          "task": "Withdraw ZT-312 from the label run and check the label numbers that remain."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "10-rahba-shelf-reprice",
+          "title": "Rahba shelf reprice",
+          "task": "Raise prices only on jars containing argan. Look for the pending changes."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "11-rahba-two-desks",
+          "title": "Rahba two desks",
+          "task": "Sell two jars at one desk and refresh the other desk’s order."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "12-medina-courier-slip",
+          "title": "Medina courier slip",
+          "task": "Look up the courier slip before and after a void."
+        },
+        {
+          "feature": "08-model-context",
+          "example": "13-casablanca-morning-folder",
+          "title": "Casablanca morning folder",
+          "task": "Pass the three identifiers to the clerk and verify the folder in a fresh context."
+        }
+      ]
+    }
+  ]
+}

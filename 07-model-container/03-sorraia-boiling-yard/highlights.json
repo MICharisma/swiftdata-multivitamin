@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "BoilingBatch.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 15,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 40,
+            "endLine": 15,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "modelcontainer",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 27,
+            "endLine": 39,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "modelcontainer-schema",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 36,
+            "endLine": 48,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "query",
+          "startLine": 58,
+          "endLine": 58,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 32,
+            "endLine": 58,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

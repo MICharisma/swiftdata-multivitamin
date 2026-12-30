@@ -1,0 +1,58 @@
+{
+  "title": "Rahba two desks",
+  "source": "JarOrder.swift",
+  "steps": [
+    {
+      "label": "Hold a copy of Nadia’s order at each desk",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Sell two jars from the counter",
+      "api": "ModelContext.save",
+      "regions": [
+        {
+          "name": "modelcontext-save",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the held quantity before a fetch can refresh it",
+      "api": "JarOrder.jars",
+      "regions": [
+        {
+          "name": "jarorder-jars",
+          "role": "primary"
+        },
+        {
+          "name": "modelcontext-save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare all three quantities",
+      "api": "ModelContext.fetch",
+      "regions": [
+        {
+          "name": "modelcontext-fetch-4",
+          "role": "primary"
+        },
+        {
+          "name": "jarorder-jars",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

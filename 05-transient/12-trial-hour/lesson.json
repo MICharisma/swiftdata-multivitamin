@@ -1,0 +1,44 @@
+{
+  "title": "Trial hour",
+  "source": "TrialFit.swift",
+  "steps": [
+    {
+      "label": "Set the bench’s opening hour as the default",
+      "api": "@Transient",
+      "regions": [
+        {
+          "name": "transient",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Calculate elapsed hours from the transient date",
+      "api": "hoursAfterOpening",
+      "regions": [
+        {
+          "name": "hoursafteropening",
+          "role": "primary"
+        },
+        {
+          "name": "transient",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Bring back the wood, reset time and recalculated duration",
+      "api": "freshFirst",
+      "regions": [
+        {
+          "name": "freshfirst",
+          "role": "primary"
+        },
+        {
+          "name": "hoursafteropening",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

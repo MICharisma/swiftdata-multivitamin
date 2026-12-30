@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "CorkStack.swift": {
+      "regions": [
+        {
+          "name": "modelconfiguration-url",
+          "startLine": 45,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 83,
+            "endLine": 46,
+            "endColumn": 95
+          }
+        },
+        {
+          "name": "modelcontext-save",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 12,
+            "endLine": 53,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "modelcontext-fetch",
+          "startLine": 57,
+          "endLine": 59,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 25,
+            "endLine": 58,
+            "endColumn": 54
+          }
+        }
+      ]
+    }
+  }
+}

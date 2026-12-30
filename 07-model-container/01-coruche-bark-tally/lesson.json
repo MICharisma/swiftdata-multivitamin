@@ -1,0 +1,58 @@
+{
+  "title": "Coruche bark tally",
+  "source": "BarkTally.swift",
+  "steps": [
+    {
+      "label": "Give the cork tally a store lasting one session",
+      "api": "ModelConfiguration",
+      "regions": [
+        {
+          "name": "modelconfiguration",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Capture the outcome of opening the book",
+      "api": "Result",
+      "regions": [
+        {
+          "name": "result",
+          "role": "primary"
+        },
+        {
+          "name": "modelconfiguration",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass a successful container to the tally screen",
+      "api": "switch",
+      "regions": [
+        {
+          "name": "switch",
+          "role": "primary"
+        },
+        {
+          "name": "result",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the storage mode back from the configuration",
+      "api": "ModelConfiguration.isStoredInMemoryOnly",
+      "regions": [
+        {
+          "name": "modelconfiguration-isstoredinmemoryonly",
+          "role": "primary"
+        },
+        {
+          "name": "switch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

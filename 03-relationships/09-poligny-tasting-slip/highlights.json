@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "TastingSlip.swift": {
+      "regions": [
+        {
+          "name": "relationship",
+          "startLine": 13,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 39,
+            "endLine": 13,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "relationship-2",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 39,
+            "endLine": 24,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "relationship-3",
+          "startLine": 86,
+          "endLine": 87,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 8,
+            "endLine": 87,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "array-count",
+          "startLine": 104,
+          "endLine": 107,
+          "focus": {
+            "startLine": 105,
+            "startColumn": 67,
+            "endLine": 105,
+            "endColumn": 78
+          }
+        }
+      ]
+    }
+  }
+}
